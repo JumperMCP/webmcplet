@@ -17,7 +17,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { validate, RELEASE } = require("./webmcplet.js");
-const { importMarkdown } = require("./markdown.js");
+const { importMarkdown, readSource } = require("./markdown.js");
 
 function options(args) {
   const out = { positional: [] };
@@ -47,7 +47,7 @@ if (command === "markdown") {
   if (opts["source-url"]) list.source_url = opts["source-url"];
   if (opts["source-revision"]) list.source_revision = opts["source-revision"];
   if (opts.license) list.license = opts.license;
-  const { doc, counts } = importMarkdown(fs.readFileSync(source, "utf8"), list);
+  const { doc, counts } = importMarkdown(readSource(source), list);
   const stars = opts["github-stars"] === "on" ? require("./github.js") : null;
   (stars ? stars.addGithubStars(doc) : Promise.resolve(null)).then(starCounts => {
     check(doc, "The imported list");
@@ -59,7 +59,7 @@ if (command === "markdown") {
 } else if (command === "check") {
   const [file] = opts.positional;
   if (!file) fail("Usage: build.cjs check list.json");
-  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  const doc = JSON.parse(readSource(file));
   check(doc, file);
   process.stderr.write(file + ": " + doc.items.length + " items in " + doc.sections.length + " sections.\n");
 } else if (command === "try") {

@@ -127,7 +127,7 @@ test("a lazy list loads once, at the first call, and retries after a failure", a
   let loads = 0, fail = true;
   const tools = W.tools(async () => { loads++; if (fail) throw new Error("offline"); return fixture(); }, { title: "Awesome Test" });
   assert.equal(loads, 0);
-  assert.match(tools[1].description, /^Search Awesome Test\./);
+  assert.match(tools[1].description, /^Search this list\./);
   assert.equal((await tools[1].execute({ query: "obs" })).code, "list_unavailable");
   fail = false;
   await tools[1].execute({ query: "obs" }); await tools[2].execute({ id: "a" });
@@ -287,4 +287,59 @@ test('follow-ups keep refs and text cleanup while counts use the current request
   const uncapped=session([{action:'answer',text:'R1',ids:['r1']}]);
   await W.assistant.ask({session:uncapped,tools,names,conversation,request:'Tell me more about it.'});
   assert.equal(uncapped.prompts[0].options.responseConstraint.anyOf.at(-1).properties.ids.maxItems,undefined);
+});
+
+test("destinations respect the allowed origin, scheme, and fragment", () => {
+  const base = "https://catalog.example/lists/";
+  assert.equal(W.safeUrl("#record", base, true), base + "#record");
+  assert.equal(W.safeUrl("records/one", base), base + "records/one");
+  assert.equal(W.safeUrl("http://docs.example/help"), "http://docs.example/help");
+  for (const raw of ["custom:record", "//elsewhere.example", "https://user@catalog.example/", "record\u202ename"])
+    assert.equal(W.safeUrl(raw, base), null);
+  assert.equal(W.safeUrl("https://elsewhere.example", base, true), null);
+  const doc = fixture();
+  doc.items[0].link = "custom:record";
+  assert.equal(W.create(doc).get({ id: "a" }).link, undefined);
+  doc.items[0].url = "custom:record";
+  assert.ok(W.validate(doc).some(message => message.includes(".url")));
+});
+
+test("multibyte prose, large overviews and one-field lookups fit the byte budget", async () => {
+  const doc = fixture();
+  doc.items[0].description = "あ".repeat(50000);
+  doc.items[0].fields.summary = ["🌱".repeat(5000)];
+  for (let n = 0; n < 250; n++) doc.sections.push({ id: "s" + n, title: "編集".repeat(80) });
+  const [sections, find, get] = W.tools(doc, {});
+  const first = await sections.execute({});
+  assert.ok(first.next_offset > 0);
+  const second = await sections.execute({ offset: first.next_offset });
+  assert.equal(second.sections[0].id, doc.sections[first.next_offset].id);
+  const hit = await find.execute({}), detail = await get.execute({ id: "a", field: "summary" });
+  for (const result of [first, second, hit, detail]) {
+    assert.equal(result.ok, true);
+    assert.ok(Buffer.byteLength(JSON.stringify(result)) <= 32768);
+  }
+  assert.equal(hit.items[0].truncated, true);
+  assert.ok(Buffer.byteLength(hit.items[0].description) <= 2048);
+  assert.deepEqual(Object.keys(detail.fields), ["summary"]);
+  assert.equal(detail.truncated, true);
+  assert.ok(Buffer.byteLength(detail.fields.summary[0]) <= 8192);
+  assert.ok(!detail.fields.summary[0].includes("�"));
+});
+
+test("list labels stay data and reserved field keys fail closed", () => {
+  const doc = fixture(); doc.list.title = "Museum fixture title";
+  doc.sections[0].title = "constructor"; doc.items[0].name = "prototype";
+  const tools = W.tools(doc, {});
+  assert.ok(tools.every(t => !t.description.includes(doc.list.title)));
+  assert.ok(!W.assistant.instructions(doc.list.title, tools).includes(doc.list.title));
+  assert.equal(W.create(doc).get({id: "a"}).name, "prototype");
+  doc.items[0].fields = JSON.parse('{"constructor":"fixture"}');
+  assert.ok(W.validate(doc).some(msg => msg.includes("is not declared")));
+  assert.deepEqual(Object.keys(Object.prototype), []);
+});
+
+test("streaming response limit applies even without a declared length", async () => {
+  assert.equal(await W.responseText(new Response("日本語"), 9), "日本語");
+  await assert.rejects(W.responseText(new Response("日本語"), 8), /byte limit/);
 });

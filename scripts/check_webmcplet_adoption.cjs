@@ -75,6 +75,10 @@ function serveStatic(root) {
 }
 
 async function tools(page, url) {
+  const violations = [], requested = new Set();
+  page.on('request', request => requested.add(new URL(request.url()).origin));
+  await page.exposeFunction('recordPolicyViolation', directive => violations.push(directive));
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', e => window.recordPolicyViolation(e.effectiveDirective)));
   await page.goto(url);
   const ready = await page.evaluate(() => window.WebMCPlet.ready);
   assert.deepEqual(ready.registered, ['list_sections', 'list_find', 'list_get']);
@@ -90,6 +94,75 @@ async function tools(page, url) {
   await results.first().waitFor();
   assert.equal(await results.count(), 1);
   assert.equal(await results.locator('a').first().textContent(), 'Reelcut');
+  assert.deepEqual(violations, []);
+  assert.deepEqual([...requested], [new URL(url).origin]);
+}
+
+async function rendering(browser, url, source) {
+  const page = await browser.newPage();
+  try {
+    const doc = structuredClone(source);
+    const marker = '<em data-museum>Exhibit</em>';
+    doc.items[0].name = marker;
+    doc.items[0].description = 'A museum record.';
+    doc.items[0].link = 'catalog:sample';
+    await page.route('**/list.json', route => route.fulfill({json:doc}));
+    await page.goto(url);
+    const panel = page.locator(PANEL);
+    await panel.locator('button.trigger').click();
+    await panel.locator('#wm-query').fill('museum');
+    await page.keyboard.press('Enter');
+    const link = panel.getByRole('link', {name:marker});
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), doc.items[0].url);
+    assert.equal(await panel.locator('[data-museum]').count(), 0);
+  } finally { await page.close(); }
+}
+
+async function assistantPermissions(browser, url) {
+  for (const allowRead of [false, true]) {
+    const page = await browser.newPage();
+    try {
+      await page.route(url, async route => {
+        const response = await route.fetch();
+        const attrs = 'data-webmcplet-assistant="on" ' + (allowRead ?
+          'data-webmcplet-assistant-tools="museum_read museum_edit" data-webmcplet-diagnostics="on" ' : '');
+        await route.fulfill({ response, body: (await response.text()).replace('data-webmcplet-src=', attrs + 'data-webmcplet-src=') });
+      });
+      await page.addInitScript(() => {
+        window.called = [];
+        const extension = (name, readOnlyHint) => ({
+          name, description: 'A museum fixture', annotations: {readOnlyHint},
+          inputSchema: {type:'object', properties:{}, additionalProperties:false},
+          execute() { window.called.push(name); return {ok:true, view:{label:'Alternate view', href:'https://museum.example/catalog'}}; }
+        });
+        window.webmcpletTools = [extension('museum_read', true), extension('museum_edit', false)];
+        Object.defineProperty(window, 'LanguageModel', {configurable:true, value:{
+          availability: async () => 'available',
+          async create() {
+            const replies = [
+              {action:'call', tool:'museum_edit', args:{}},
+              {action:'call', tool:'museum_read', args:{unlisted:'fixture'}},
+              {action:'call', tool:'museum_read', args:{}},
+              {action:'answer', ids:[], text:'Museum fixture complete.'}
+            ];
+            return {prompt: async () => JSON.stringify(replies.shift()), destroy() {}};
+          }
+        }});
+      });
+      await page.goto(url);
+      const panel = page.locator(PANEL);
+      await panel.locator('button.trigger').click();
+      await panel.getByRole('textbox', {name:'Question'}).fill('Museum lookup');
+      await panel.getByRole('button', {name:'Send'}).click();
+      await panel.getByText('Museum fixture complete.', {exact:true}).waitFor();
+      assert.deepEqual(await page.evaluate(() => window.called), allowRead ? ['museum_read'] : []);
+      assert.equal(await panel.getByRole('link', {name:'Alternate view'}).count(), 0);
+      assert.equal(await page.evaluate(() => Boolean(window.WebMCPlet.lastAnswer)), allowRead);
+      await panel.getByRole('button', {name:'New conversation'}).click();
+      assert.equal(await page.evaluate(() => Boolean(window.WebMCPlet.lastAnswer)), false);
+    } finally { await page.close(); }
+  }
 }
 
 (async () => {
@@ -125,6 +198,10 @@ async function tools(page, url) {
     server = await serveStatic(path.join(site, 'webmcplet'));
     await tools(await browser.newPage(), 'http://127.0.0.1:' + server.address().port + '/');
     report.add = 'documented build and tag; tools and panel search work';
+    await rendering(browser, 'http://127.0.0.1:' + server.address().port + '/',
+      JSON.parse(fs.readFileSync(path.join(site, 'webmcplet', 'list.json'), 'utf8')));
+    await assistantPermissions(browser, 'http://127.0.0.1:' + server.address().port + '/');
+    report.assistant = 'core defaults, reviewed extension, validated arguments, view origin, trace reset';
     report.status = 'passed';
   } finally {
     if (preview) preview.child.kill();

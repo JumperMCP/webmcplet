@@ -10,14 +10,16 @@ imported from Awesome Open\*. ([MIT license](LICENSE)) / [Releases and checksums
 
 ## Try it on your list
 
-Download WebMCPlet into an empty folder (use Node.js 18 or later). Then preview your list
+Download WebMCPlet into an empty folder (use a supported Node.js LTS and GitHub CLI). Then preview your list
 from its README:
 
 ```sh
-v=v0.3.0
+set -eu
+v=v0.3.1
 release="https://github.com/JumperMCP/webmcplet/releases/download/$v"
 curl -fSLO "$release/webmcplet-$v.tar.gz"
 curl -fSLO "$release/SHA256SUMS"
+gh release verify-asset "$v" "webmcplet-$v.tar.gz" --repo JumperMCP/webmcplet
 shasum -a 256 -c SHA256SUMS && tar -xzf "webmcplet-$v.tar.gz"
 node build.cjs try https://github.com/you/awesome-x
 ```
@@ -131,7 +133,7 @@ Follow-up questions continue the conversation: each request carries a recap of t
 3 turns (question, answer text, and its items as refs with names), and refs and items from
 earlier answers stay valid. "New conversation" starts over.
 
-A page can give the assistant its own tools by pushing definitions shaped like
+A page can give the assistant reviewed read-only tools (set `annotations.readOnlyHint: true`) by pushing definitions shaped like
 `registerTool`'s argument onto `window.webmcpletTools` and naming them in
 `data-webmcplet-assistant-tools`. A page tool's result can carry
 `view: {label, href}`, such as the page's own comparison; the answer then links to it.
@@ -210,3 +212,9 @@ node --test test/*.test.js
 `scripts/check_webmcplet_adoption.cjs` follows [Try it](#try-it-on-your-list) and
 [Add it to your site](#add-it-to-your-site) on [a hypothetical list](example/README.md)
 in Chromium.
+
+## Data and permissions
+
+Built-in WebMCP tools read list data. The optional on-device assistant uses core search and retrieval by default. Name each reviewed page extension in `data-webmcplet-assistant-tools` and declare it read-only. The host is responsible for its implementation. The diagnostic last-answer trace requires `data-webmcplet-diagnostics="on"`. New conversation clears the trace.
+
+Import sources support up to 8 MiB. Tool replies fit within 32 KiB. Long summaries and detail prose carry a truncation indicator. Use the recorded item link to read the complete upstream source. See [security reporting and upgrades](SECURITY.md).

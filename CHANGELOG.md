@@ -3,6 +3,12 @@
 Each release names the SHA-256 of `webmcplet.js`. Compare it with
 `shasum -a 256 webmcplet.js` after copying, or run `node build.cjs version`.
 
+## 0.3.1
+
+`webmcplet.js` SHA-256 `6c98c832a759881177403ac3b1b705412c6f49c55f68851286fb47022a3ae6f9`
+
+- Validate destinations, constrain assistant extensions and harden local preview and resource handling.
+
 ## 0.3.0
 
 `webmcplet.js` SHA-256 `e2283e3bc51ad7b4278ebad85341948f99e6e8eaccf2539f7add810957688dd5`
