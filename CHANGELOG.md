@@ -3,6 +3,14 @@
 Each release names the SHA-256 of `webmcplet.js`. Compare it with
 `shasum -a 256 webmcplet.js` after copying, or run `node build.cjs version`.
 
+## 0.4.0
+
+`webmcplet.js` SHA-256 `98c1a28744efd5800b1c034f622e4ee215d1db4e64c1955838d26de72ea884c1`
+
+- Filter by declared fields in the panel and open or copy recorded item details.
+- Scope Markdown imports to heading subtrees, resolve relative URLs and verify GitHub targets and SKILL.md links in a pinned checkout.
+- Emit a per-link import report and optionally read emphasis-formatted subgroup labels.
+
 ## 0.3.0
 
 `webmcplet.js` SHA-256 `e2283e3bc51ad7b4278ebad85341948f99e6e8eaccf2539f7add810957688dd5`

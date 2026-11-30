@@ -48,14 +48,35 @@ function isWebUrl(url) {
 // rows, "| [name](url) | description |". Sections come from headings; an item
 // belongs to the deepest heading above it. Relative and anchor links, such as a
 // table of contents, are skipped.
-function importMarkdown(markdown, list) {
+function importMarkdown(markdown, list, options = {}) {
+  const report = [];
+  const fields = {};
+  let base = null;
+  if (options.baseUrl) {
+    base = new URL(options.baseUrl);
+    if (!isWebUrl(base.href)) throw Error("Expected an HTTP(S) base URL");
+  }
   const sections = [], items = new Map(), stack = [];
   const counts = { entries: 0, skipped: 0 };
+  const matches = names => names && stack.some(({ section }) => names.includes(section.title) || names.includes(section.id));
   let fenced = false;
-  for (const line of markdown.split(/\r?\n/)) {
+  for (const [index, line] of markdown.split(/\r?\n/).entries()) {
+    function skipped(target, reason) {
+      counts.skipped++;
+      report.push({ line: index + 1, target, reason });
+    }
     if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; continue; }
     if (fenced) continue;
-    const heading = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+    let heading = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!heading && options.emphasisSections) {
+      const emphasis = /^(\*\*|__|\*|_)([^*_]+)\1$/.exec(line.trim());
+      const parent = stack[stack.length - (stack[stack.length - 1]?.emphasis ? 2 : 1)];
+      if (emphasis && parent && matches(options.emphasisSections)) {
+        if (stack[stack.length - 1].emphasis) stack.pop();
+        heading = [null, "#".repeat(parent.level + 1), emphasis[2]];
+        heading.emphasis = true;
+      }
+    }
     if (heading) {
       const level = heading[1].length, title = headingTitle(heading[2]);
       while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
@@ -65,7 +86,7 @@ function importMarkdown(markdown, list) {
       for (let n = 2; sections.some(s => s.id === id); n++) id = id.replace(/~\d+$/, "") + "~" + n;
       const section = { id, title, parent, used: false };
       sections.push(section);
-      stack.push({ level, section });
+      stack.push({ level, section, emphasis: !!heading.emphasis });
       continue;
     }
     let body = null, description = "";
@@ -80,19 +101,34 @@ function importMarkdown(markdown, list) {
     if (body === null) continue;
     const link = leadingLink(body);
     if (!link) continue;
-    if (!isWebUrl(link.url)) { counts.skipped++; continue; }
+    if ((options.includeSections && !matches(options.includeSections)) || matches(options.excludeSections)) continue;
+    let instructions;
+    if (!isWebUrl(link.url)) {
+      if (!link.url || /^[#?\/\\]|^[a-z][a-z0-9+.-]*:/i.test(link.url)) {
+        skipped(link.url, "Navigation or unsupported target"); continue;
+      }
+      const resolved = options.resolve ? options.resolve(link.url) : base ? { url: new URL(link.url, base).href } : null;
+      if (!resolved || !isWebUrl(resolved.url)) { skipped(link.url, options.resolve ? "Target absent at revision" : "Relative target"); continue; }
+      link.url = resolved.url;
+      instructions = resolved.instructions;
+    }
     // Badges and HTML may sit between the link and its separator.
     if (bullet) description = link.rest.replace(/^(?:\s*(?:!\[[^\]]*\]\([^)]*\)|<[^>]+>))*/, "")
       .replace(/^\s*(?:[-–—:]\s*)?/, "");
     const current = stack.length ? stack[stack.length - 1].section : null;
-    if (!current || !link.name) { counts.skipped++; continue; }
+    if (!current || !link.name) { skipped(link.url, "Missing section or name"); continue; }
     counts.entries++;
     let id;
-    try { id = normalizeUrl(link.url); } catch (_) { counts.skipped++; continue; }
+    try { id = normalizeUrl(link.url); } catch (_) { skipped(link.url, "Invalid URL"); continue; }
     current.used = true;
     const item = items.get(id);
-    if (item) { if (!item.sections.includes(current.id)) item.sections.push(current.id); continue; }
-    items.set(id, { id, name: link.name, url: link.url, description: plain(description), sections: [current.id] });
+    if (item) { if (!item.sections.includes(current.id)) item.sections.push(current.id); }
+    const record = item || { id, name: link.name, url: link.url, description: plain(description), sections: [current.id] };
+    if (instructions) {
+      fields.instructions = { type: "string", label: "Skill instructions", meaning: "Verified SKILL.md at the source revision.", display: "link" };
+      record.fields = { instructions };
+    }
+    items.set(id, record);
   }
   // Keep sections that hold items, and the ancestors of those sections.
   const kept = new Set();
@@ -109,9 +145,10 @@ function importMarkdown(markdown, list) {
         if (s.parent) out.parent = s.parent.id;
         return out;
       }),
-      fields: {},
+      fields,
       items: [...items.values()]
     },
+    report,
     counts: { entries: counts.entries, items: items.size, skipped: counts.skipped }
   };
 }
