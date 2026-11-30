@@ -3,14 +3,14 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "frames": 2990,
+  "frames": 3325,
   "watermark": null,
   "scenes": [
     {
       "id": "s01-curated",
       "component": "Curated",
       "from": 0,
-      "frames": 229,
+      "frames": 226,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -27,52 +27,52 @@
         },
         {
           "text": "Every link on it was picked",
-          "from": 77,
-          "to": 146
+          "from": 74,
+          "to": 143
         },
         {
           "text": "by a person who cared.",
-          "from": 146,
-          "to": 204
+          "from": 143,
+          "to": 201
         }
       ]
     },
     {
       "id": "s02-heritage",
       "component": "Placeholder",
-      "from": 229,
-      "frames": 222,
+      "from": 226,
+      "frames": 250,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "Since 2012, enthusiasts have built thousands of them, on every topic you can think of.",
+      "vo": "For more than a decade, enthusiasts have built thousands of them, on every topic you can think of.",
       "note": null,
-      "picture": "The window shrinks into a grid that multiplies. Counter runs 2012 to today.",
+      "picture": "The window shrinks into a grid that multiplies. Counter runs from 2012 to today.",
       "visit": [],
       "label": null,
       "captions": [
         {
-          "text": "Since 2012,",
+          "text": "For more than a decade,",
           "from": 9,
-          "to": 32
+          "to": 67
         },
         {
           "text": "enthusiasts have built thousands of them,",
-          "from": 43,
-          "to": 112
+          "from": 74,
+          "to": 143
         },
         {
           "text": "on every topic you can think of.",
-          "from": 122,
-          "to": 203
+          "from": 151,
+          "to": 232
         }
       ]
     },
     {
       "id": "s03-slop",
       "component": "Placeholder",
-      "from": 451,
-      "frames": 235,
+      "from": 476,
+      "frames": 225,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -89,52 +89,52 @@
         },
         {
           "text": "curated data like this is rare.",
-          "from": 100,
-          "to": 169
+          "from": 97,
+          "to": 167
         },
         {
           "text": "And valuable.",
-          "from": 193,
-          "to": 217
+          "from": 183,
+          "to": 206
         }
       ]
     },
     {
       "id": "s04-no-search",
       "component": "Placeholder",
-      "from": 686,
-      "frames": 224,
+      "from": 701,
+      "frames": 185,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "But the list is stuck in 2012. One long page, and no real search.",
+      "vo": "But most of them are still one long page, with no real search.",
       "note": null,
       "picture": "Cmd+F \"video editor timeline\" finds 0 on the page. Fast blurred scrolling.",
       "visit": [],
       "label": null,
       "captions": [
         {
-          "text": "But the list is stuck in 2012.",
+          "text": "But most of them are",
           "from": 9,
-          "to": 90
+          "to": 67
         },
         {
-          "text": "One long page,",
-          "from": 114,
-          "to": 148
+          "text": "still one long page,",
+          "from": 67,
+          "to": 113
         },
         {
-          "text": "and no real search.",
-          "from": 159,
-          "to": 205
+          "text": "with no real search.",
+          "from": 120,
+          "to": 167
         }
       ]
     },
     {
       "id": "s05-agent-guesses",
       "component": "Placeholder",
-      "from": 910,
-      "frames": 212,
+      "from": 886,
+      "frames": 201,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -151,21 +151,21 @@
         },
         {
           "text": "and it has to scrape the page,",
-          "from": 66,
-          "to": 146
+          "from": 63,
+          "to": 143
         },
         {
           "text": "and guess.",
-          "from": 170,
-          "to": 193
+          "from": 160,
+          "to": 183
         }
       ]
     },
     {
       "id": "s06-one-script",
       "component": "OneScript",
-      "from": 1122,
-      "frames": 232,
+      "from": 1087,
+      "frames": 217,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -182,21 +182,21 @@
         },
         {
           "text": "One script.",
-          "from": 91,
-          "to": 114
+          "from": 83,
+          "to": 106
         },
         {
           "text": "The list itself doesn't change.",
-          "from": 138,
-          "to": 195
+          "from": 123,
+          "to": 180
         }
       ]
     },
     {
       "id": "s07-search",
       "component": "Placeholder",
-      "from": 1354,
-      "frames": 176,
+      "from": 1304,
+      "frames": 173,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -213,20 +213,20 @@
         },
         {
           "text": "with filters from the list's own data.",
-          "from": 77,
-          "to": 158
+          "from": 74,
+          "to": 155
         }
       ]
     },
     {
       "id": "s08-agent-tools",
       "component": "AgentTools",
-      "from": 1530,
-      "frames": 401,
+      "from": 1477,
+      "frames": 396,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "And agents find tools right on the page, through WebMCP. They ask the list directly, and come back with answers from it. Not from a guess.",
+      "vo": "And agents find tools right on the page, through WebMCP. They call the list's own search, and come back with answers from it. Not from a guess.",
       "note": "from the list, not a guess",
       "picture": null,
       "visit": [],
@@ -244,81 +244,132 @@
         },
         {
           "text": "through WebMCP.",
-          "from": 112,
-          "to": 135
+          "from": 109,
+          "to": 132
         },
         {
-          "text": "They ask the list directly,",
-          "from": 159,
-          "to": 217
+          "text": "They call the list's own search,",
+          "from": 148,
+          "to": 218
         },
         {
           "text": "and come back with answers from it.",
-          "from": 227,
-          "to": 308
+          "from": 225,
+          "to": 306
         },
         {
           "text": "Not from a guess.",
-          "from": 318,
-          "to": 364
+          "from": 313,
+          "to": 360
+        }
+      ]
+    },
+    {
+      "id": "s08b-agent-browser",
+      "component": "AgentBrowser",
+      "from": 1873,
+      "frames": 372,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Your own agent can do this on its own. Just give it the URL. It opens the page, finds the tools, and answers from the list.",
+      "note": "just the URL",
+      "picture": null,
+      "visit": [],
+      "label": null,
+      "captions": [
+        {
+          "text": "Your own agent can do",
+          "from": 9,
+          "to": 67
+        },
+        {
+          "text": "this on its own.",
+          "from": 67,
+          "to": 113
+        },
+        {
+          "text": "Just give it the URL.",
+          "from": 129,
+          "to": 187
+        },
+        {
+          "text": "It opens the page,",
+          "from": 195,
+          "to": 241
+        },
+        {
+          "text": "finds the tools,",
+          "from": 248,
+          "to": 283
+        },
+        {
+          "text": "and answers from the list.",
+          "from": 290,
+          "to": 348
         }
       ]
     },
     {
       "id": "s09-on-device",
       "component": "Placeholder",
-      "from": 1931,
-      "frames": 339,
+      "from": 2245,
+      "frames": 360,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "Never used an agent? Chrome's built-in model runs on your own device, and uses the same tools. No account. No key.",
+      "vo": "Only using Chrome? Never used an agent? Chrome's built-in model runs on your own device, and uses the same tools. No account. No key.",
       "note": null,
       "picture": "A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.",
       "visit": [],
       "label": null,
       "captions": [
         {
-          "text": "Never used an agent?",
+          "text": "Only using Chrome?",
           "from": 9,
-          "to": 55
+          "to": 44
+        },
+        {
+          "text": "Never used an agent?",
+          "from": 51,
+          "to": 97
         },
         {
           "text": "Chrome's built-in model runs",
-          "from": 79,
-          "to": 125
+          "from": 114,
+          "to": 160
         },
         {
           "text": "on your own device,",
-          "from": 125,
-          "to": 171
+          "from": 160,
+          "to": 206
         },
         {
           "text": "and uses the same tools.",
-          "from": 182,
-          "to": 240
+          "from": 214,
+          "to": 271
         },
         {
           "text": "No account.",
-          "from": 264,
-          "to": 287
+          "from": 288,
+          "to": 311
         },
         {
           "text": "No key.",
-          "from": 297,
-          "to": 320
+          "from": 318,
+          "to": 341
         }
       ]
     },
     {
       "id": "s10-finale",
       "component": "Finale",
-      "from": 2270,
+      "from": 2605,
       "frames": 720,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "And it works for any list. Ask a real question, and get the list's own answer. Not a scraped guess. Your Awesome List keeps what makes it great, and brings it to the agentic web.",
+      "vo": "And it works for any list. Ask a real question, and get the list's own answer. Not a scraped guess. It's a win-win for curated data. The Awesome List keeps being awesome. WebMCPlet brings it to the agentic web.",
       "note": null,
       "picture": null,
       "visit": [
@@ -335,33 +386,33 @@
         },
         {
           "text": "Ask a real question,",
-          "from": 102,
-          "to": 148
+          "from": 95,
+          "to": 141
         },
         {
           "text": "and get the list's own answer.",
-          "from": 159,
-          "to": 228
+          "from": 148,
+          "to": 218
         },
         {
           "text": "Not a scraped guess.",
-          "from": 239,
-          "to": 285
+          "from": 225,
+          "to": 271
         },
         {
-          "text": "Your Awesome List keeps",
-          "from": 309,
-          "to": 355
+          "text": "It's a win-win for curated data.",
+          "from": 288,
+          "to": 357
         },
         {
-          "text": "what makes it great,",
-          "from": 355,
-          "to": 401
+          "text": "The Awesome List keeps being awesome.",
+          "from": 364,
+          "to": 434
         },
         {
-          "text": "and brings it to the agentic web.",
-          "from": 412,
-          "to": 492
+          "text": "WebMCPlet brings it to the agentic web.",
+          "from": 450,
+          "to": 531
         }
       ]
     }

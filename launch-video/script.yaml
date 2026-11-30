@@ -27,9 +27,9 @@ voice:
   # Delivery. Chatterbox defaults are exaggeration 0.5, cfg_weight 0.5; lower
   # exaggeration is calmer, lower cfg_weight is slower and more deliberate.
   exaggeration: 0.35
-  cfg_weight: 0.4
+  cfg_weight: 0.5
   temperature: 0.6
-  beats: { short: 0.35, long: 0.8 }
+  beats: { short: 0.25, long: 0.55 }
   # How names are spoken; captions keep the written form. Tune by ear.
   pronounce:
     WebMCPlet: Web M C P-let
@@ -53,8 +53,8 @@ scenes:
   - id: s02-heritage
     component: Placeholder
     pad: 0.6
-    vo: Since 2012, / enthusiasts have built thousands of them, / on every topic you can think of.
-    picture: The window shrinks into a grid that multiplies. Counter runs 2012 to today.
+    vo: For more than a decade, / enthusiasts have built thousands of them, / on every topic you can think of.
+    picture: The window shrinks into a grid that multiplies. Counter runs from 2012 to today.
 
   - id: s03-slop
     component: Placeholder
@@ -65,7 +65,7 @@ scenes:
   - id: s04-no-search
     component: Placeholder
     pad: 0.6
-    vo: But the list is stuck in 2012. // One long page, / and no real search.
+    vo: But most of them are still one long page, / with no real search.
     picture: Cmd+F "video editor timeline" finds 0 on the page. Fast blurred scrolling.
 
   - id: s05-agent-guesses
@@ -89,20 +89,26 @@ scenes:
   - id: s08-agent-tools
     component: AgentTools
     pad: 1.2
-    vo: And agents find tools right on the page, / through WebMCP. // They ask the list directly, / and come back with answers from it. / Not from a guess.
+    vo: And agents find tools right on the page, / through WebMCP. // They call the list's own search, / and come back with answers from it. / Not from a guess.
     note: from the list, not a guess
+
+  - id: s08b-agent-browser
+    component: AgentBrowser
+    pad: 0.8
+    vo: Your own agent can do this on its own. // Just give it the URL. / It opens the page, / finds the tools, / and answers from the list.
+    note: just the URL
 
   - id: s09-on-device
     component: Placeholder
     pad: 0.6
-    vo: Never used an agent? // Chrome's built-in model runs on your own device, / and uses the same tools. // No account. / No key.
+    vo: Only using Chrome? / Never used an agent? // Chrome's built-in model runs on your own device, / and uses the same tools. // No account. / No key.
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale
     component: Finale
     pad: 2.5
     minSeconds: 24   # the card wall needs time to read
-    vo: And it works for any list. // Ask a real question, / and get the list's own answer. / Not a scraped guess. // Your Awesome List keeps what makes it great, / and brings it to the agentic web.
+    vo: And it works for any list. // Ask a real question, / and get the list's own answer. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings it to the agentic web.
     # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]

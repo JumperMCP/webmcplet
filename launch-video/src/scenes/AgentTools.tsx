@@ -94,8 +94,9 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         </div>
       </Card>
 
-      <HandNote text={scene.note ?? ""} at={at(F, 0.8)} x={470} y={985} size={58} rotate={-2}
-        arrow={{ x1: 1000, y1: 1010, x2: COL - 20, y2: 800 }} />
+      {/* Notes stay above y 900: the captions own the bottom of the frame. */}
+      <HandNote text={scene.note ?? ""} at={at(F, 0.8)} x={COL + 150} y={842} size={50} rotate={-2}
+        arrow={{ x1: COL + 140, y1: 870, x2: COL + 60, y2: 836 }} />
       <Sketch width={1920} height={1080}>
         {glow > 0 && <Rough shape={{ kind: "line", x1: COL, y1: 375, x2: LEFT.x + 520, y2: LEFT.y - 40 }} stroke={colors.accent} strokeWidth={3} progress={glow} seed={45} />}
       </Sketch>
