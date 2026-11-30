@@ -6,9 +6,12 @@ permissions:
   contents: read
 jobs:
   check:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Build the example project site
         uses: ./
         with:
@@ -22,6 +25,15 @@ jobs:
       - run: npm run test:browser
       - run: node --test test/*.test.js
       - run: bash scripts/package-release.sh dist
+      - name: Retain checked release files
+        if: github.event_name == 'workflow_dispatch'
+        run: cp CHANGELOG.md dist/release-notes.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: checked-release
+          path: dist/
+          if-no-files-found: error
   publish:
     needs: check
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -29,12 +41,21 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Publish verified release
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: checked-release
+          path: dist
+      - name: Stage tested files on a draft release
+        working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          bash scripts/package-release.sh dist
-          tag=v$(node -p "require('./webmcplet.js').RELEASE")
-          gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "WebMCPlet $tag" --notes-file CHANGELOG.md
+          set -euo pipefail
+          bundles=(webmcplet-v*.tar.gz)
+          test "${#bundles[@]}" -eq 1
+          bundle=${bundles[0]}
+          [[ "$bundle" =~ ^webmcplet-(v[0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz$ ]]
+          tag=${BASH_REMATCH[1]}
+          sha256sum -c SHA256SUMS
+          gh release create "$tag" "$bundle" SHA256SUMS --repo "$GITHUB_REPOSITORY" --draft \
+            --target "$GITHUB_SHA" --title "WebMCPlet $tag" --notes-file release-notes.md

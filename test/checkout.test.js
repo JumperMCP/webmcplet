@@ -37,3 +37,25 @@ test('heading scopes, exclusion precedence, emphasized siblings and base URL', (
   assert.deepEqual(doc.items.map(i => [i.url, i.sections[0]]),
     [['https://example.org/docs/one', 'skills/crm'], ['https://example.org/docs/two', 'skills/sheets']]);
 });
+
+test("the Action stages only its manifest in a fresh checkout directory", t => {
+  const { build } = require('../scripts/action-build.cjs');
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'webmcplet-adopter-'));
+  t.after(() => fs.rmSync(temporary, {recursive:true, force:true}));
+  const root = path.join(temporary, 'list'), elsewhere = path.join(temporary, 'elsewhere');
+  fs.mkdirSync(root); fs.mkdirSync(elsewhere);
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], {encoding:'utf8'});
+  git('init','-q');
+  fs.writeFileSync(path.join(root, 'README.md'), '## Things\n- [Museum](https://museum.example/)\n- [Missing](./private-note.md)\n');
+  fs.symlinkSync(elsewhere, path.join(root, 'linked'), 'dir');
+  git('add', '.'); git('-c','user.name=Fixture','-c','user.email=fixture@example.test','commit','-qm','List');
+  const env = { GITHUB_WORKSPACE:root, GITHUB_SERVER_URL:'https://github.com', GITHUB_REPOSITORY:'example/list',
+    WM_README:'README.md', WM_URL:'https://example.org/lists/', WM_TITLE:'Museum', WM_OUT:'_site/list' };
+  build(env);
+  assert.deepEqual(fs.readdirSync(path.join(root,env.WM_OUT)).sort(), ['LICENSE','import-report.json','index.html','list.json','webmcplet.js']);
+  const report = JSON.parse(fs.readFileSync(path.join(root,env.WM_OUT,'import-report.json')));
+  assert.deepEqual(report, [{line:3, reason:'Target absent at revision'}]);
+  assert.throws(() => build(env), /empty output/);
+  assert.throws(() => build({...env, WM_OUT:'linked/list'}), /file type/);
+  assert.deepEqual(fs.readdirSync(elsewhere), []);
+});
