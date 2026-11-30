@@ -40,6 +40,18 @@ function check(doc, label) {
 
 const [command, ...rest] = process.argv.slice(2);
 const opts = options(rest);
+function importOptions() {
+  const names = key => opts[key] && opts[key].split(",").map(name => name.trim()).filter(Boolean);
+  return { baseUrl: opts["base-url"], includeSections: names("include-sections"), excludeSections: names("exclude-sections"),
+    emphasisSections: names("emphasis-sections") };
+}
+function checkout(source) {
+  if (opts["verify-checkout"] !== "on") return null;
+  return require("./checkout.cjs").readCheckout(source, opts["source-url"], opts["source-revision"]);
+}
+function saveReport(report) {
+  if (opts.report) fs.writeFileSync(opts.report, JSON.stringify(report, null, 2) + "\n");
+}
 if (command === "markdown") {
   const [source] = opts.positional;
   if (!source || !opts.title || !opts["page-url"]) fail("Usage: build.cjs markdown README.md --title TITLE --page-url URL [--out list.json]");
@@ -47,7 +59,10 @@ if (command === "markdown") {
   if (opts["source-url"]) list.source_url = opts["source-url"];
   if (opts["source-revision"]) list.source_revision = opts["source-revision"];
   if (opts.license) list.license = opts.license;
-  const { doc, counts } = importMarkdown(fs.readFileSync(source, "utf8"), list);
+  const tree = checkout(source);
+  const { doc, counts, report } = importMarkdown(tree ? tree.markdown : fs.readFileSync(source, "utf8"), list,
+    { ...importOptions(), resolve: tree?.resolve });
+  saveReport(report);
   const stars = opts["github-stars"] === "on" ? require("./github.js") : null;
   (stars ? stars.addGithubStars(doc) : Promise.resolve(null)).then(starCounts => {
     check(doc, "The imported list");
@@ -56,6 +71,17 @@ if (command === "markdown") {
     process.stderr.write(counts.items + " items from " + counts.entries + " entries in " + doc.sections.length +
       " sections; " + counts.skipped + " links skipped.\n" + (starCounts ? stars.describe(starCounts) + "\n" : ""));
   }, error => fail(error.message));
+} else if (command === "site") {
+  const [file] = opts.positional;
+  if (!file || !opts.out) fail("Usage: build.cjs site list.json --out SITE_DIRECTORY");
+  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  check(doc, file);
+  fs.mkdirSync(opts.out, { recursive: true });
+  fs.writeFileSync(path.join(opts.out, "index.html"), require("./try.js").page(doc, { published: true }));
+  fs.writeFileSync(path.join(opts.out, "list.json"), JSON.stringify(doc) + "\n");
+  for (const name of ["webmcplet.js", "LICENSE"]) {
+    fs.copyFileSync(path.join(__dirname, name), path.join(opts.out, name));
+  }
 } else if (command === "check") {
   const [file] = opts.positional;
   if (!file) fail("Usage: build.cjs check list.json");
@@ -65,8 +91,11 @@ if (command === "markdown") {
 } else if (command === "try") {
   const [source] = opts.positional;
   if (!source) fail("Usage: build.cjs try https://github.com/you/awesome-x | README.md [--port 8080]");
-  require("./try.js").tryList(source, { title: opts.title, port: Number(opts.port) || 0, assistant: opts.assistant === "on",
+  const tree = checkout(source);
+  require("./try.js").tryList(source, { tree, repository: opts["source-url"], revision: opts["source-revision"],
+    imports: { ...importOptions(), resolve: tree?.resolve }, title: opts.title, port: Number(opts.port) || 0, assistant: opts.assistant === "on",
     githubStars: opts["github-stars"] === "on" }).then(result => {
+    saveReport(result.report);
     process.stdout.write(result.counts.items + " items in " + result.sections + " sections from " + result.source + "\n" +
       (result.stars ? require("./github.js").describe(result.stars) + "\n" : "") +
       "Preview: " + result.url + "\nPress Ctrl+C to stop.\n");
@@ -75,5 +104,5 @@ if (command === "markdown") {
   const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, "webmcplet.js"))).digest("hex");
   process.stdout.write("WebMCPlet " + RELEASE + "\nwebmcplet.js SHA-256 " + hash + "\n");
 } else {
-  fail("Commands: markdown, check, try, version. See the header of build.cjs.");
+  fail("Commands: markdown, check, site, try, version. See the header of build.cjs.");
 }

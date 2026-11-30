@@ -9,6 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the example project site
+        uses: ./
+        with:
+          readme: example/README.md
+          title: Awesome Example
+          page-url: https://example.github.io/awesome-example/
+          output: _site/awesome-example
+      - run: node build.cjs check _site/awesome-example/list.json
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser

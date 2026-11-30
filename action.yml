@@ -1,0 +1,42 @@
+name: Build a WebMCPlet site
+description: Import a Markdown list and produce a static site for your existing deployment workflow.
+inputs:
+  readme:
+    description: README path relative to the checkout
+    default: README.md
+  title:
+    description: List title
+    required: true
+  page-url:
+    description: Published page URL, including the project subpath
+    required: true
+  output:
+    description: Output directory for the site
+    default: _site
+  include-sections:
+    description: Comma-separated headings or IDs to include
+    default: ''
+  exclude-sections:
+    description: Comma-separated headings or IDs to exclude
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        WM_README: ${{ inputs.readme }}
+        WM_TITLE: ${{ inputs.title }}
+        WM_URL: ${{ inputs.page-url }}
+        WM_OUT: ${{ inputs.output }}
+        WM_INCLUDE: ${{ inputs.include-sections }}
+        WM_EXCLUDE: ${{ inputs.exclude-sections }}
+      run: |
+        set -euo pipefail
+        revision=$(git rev-parse HEAD)
+        mkdir -p "$WM_OUT"
+        node "$GITHUB_ACTION_PATH/build.cjs" markdown "$WM_README" \
+          --title "$WM_TITLE" --page-url "$WM_URL" --source-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+          --source-revision "$revision" --verify-checkout on \
+          --include-sections "$WM_INCLUDE" --exclude-sections "$WM_EXCLUDE" \
+          --report "$WM_OUT/import-report.json" --out "$WM_OUT/list.json"
+        node "$GITHUB_ACTION_PATH/build.cjs" site "$WM_OUT/list.json" --out "$WM_OUT"
