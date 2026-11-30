@@ -48,6 +48,8 @@ test("the Action stages only its manifest in a fresh checkout directory", t => {
   git('init','-q');
   fs.writeFileSync(path.join(root, 'README.md'), '## Things\n- [Museum](https://museum.example/)\n- [Missing](./private-note.md)\n');
   fs.symlinkSync(elsewhere, path.join(root, 'linked'), 'dir');
+  fs.mkdirSync(path.join(root, '.github'));
+  fs.copyFileSync(path.join(root, 'README.md'), path.join(root, '.github', 'README.md'));
   git('add', '.'); git('-c','user.name=Fixture','-c','user.email=fixture@example.test','commit','-qm','List');
   const env = { GITHUB_WORKSPACE:root, GITHUB_SERVER_URL:'https://github.com', GITHUB_REPOSITORY:'example/list',
     WM_README:'README.md', WM_URL:'https://example.org/lists/', WM_TITLE:'Museum', WM_OUT:'_site/list' };
@@ -58,4 +60,7 @@ test("the Action stages only its manifest in a fresh checkout directory", t => {
   assert.throws(() => build(env), /empty output/);
   assert.throws(() => build({...env, WM_OUT:'linked/list'}), /file type/);
   assert.deepEqual(fs.readdirSync(elsewhere), []);
+  build({...env, WM_README:'.github/README.md', WM_OUT:'.preview/list'});
+  assert.ok(fs.existsSync(path.join(root, '.preview/list/index.html')));
+  assert.throws(() => build({...env, WM_OUT:'.git/preview'}), /relative path/);
 });

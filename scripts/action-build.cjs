@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 
 function workspacePath(root, input, kind) {
   const parts = input.split('/');
-  if (path.isAbsolute(input) || parts.some(p => !p || p === '..' || p.startsWith('.') || p.includes('\\'))) {
+  if (path.isAbsolute(input) || parts.some(p => !p || p === '.' || p === '..' || p.toLowerCase() === '.git' || p.includes('\\'))) {
     throw Error(kind + ' must be a relative path inside the checkout.');
   }
   let current = root;
