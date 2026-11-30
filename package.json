@@ -1,0 +1,10 @@
+{
+  "name": "webmcplet-browser-check",
+  "private": true,
+  "scripts": {
+    "test:browser": "node scripts/check_webmcplet_adoption.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
+}
