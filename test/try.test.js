@@ -52,3 +52,26 @@ test("CHANGELOG records this release with the script's SHA-256", () => {
   const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(DIR, "webmcplet.js"))).digest("hex");
   assert.equal(latest[2], hash, "webmcplet.js changed: bump RELEASE and add a CHANGELOG entry with `node build.cjs version`");
 });
+
+test("preview admits its loopback authorities, GET and HEAD, and supplies a restricted policy", async t => {
+  const preview = await tryList(path.join(DIR, "example/README.md"));
+  t.after(() => preview.server.close());
+  const { port } = new URL(preview.url);
+  const http = require("node:http");
+  function request(method, host, pathname = "/") {
+    return new Promise((resolve, reject) => {
+      const req = http.request(new URL(pathname, preview.url), { method, headers: { host } }, res => {
+        const chunks = []; res.on("data", chunk => chunks.push(chunk));
+        res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString() }));
+      });
+      req.on("error", reject); req.end();
+    });
+  }
+  const head = await request("HEAD", "localhost:" + port);
+  assert.equal(head.status, 200); assert.equal(head.body, "");
+  assert.equal(head.headers["x-content-type-options"], "nosniff");
+  assert.match(head.headers["content-security-policy"], /frame-ancestors 'none'/);
+  assert.equal((await request("GET", "museum.example:" + port)).status, 403);
+  assert.equal((await request("POST", "127.0.0.1:" + port)).status, 405);
+  assert.equal((await request("GET", "localhost:" + port, "/unknown")).status, 404);
+});

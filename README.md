@@ -14,14 +14,16 @@ imported, no telemetry.
 
 ## Try it (preview)
 
-Download WebMCPlet into an empty folder (use Node.js 18 or later). Then preview your list
+Download WebMCPlet into an empty folder (use a supported Node.js LTS and GitHub CLI). Then preview your list
 from its README:
 
 ```sh
+set -eu
 v=v0.4.0
 release="https://github.com/JumperMCP/webmcplet/releases/download/$v"
 curl -fSLO "$release/webmcplet-$v.tar.gz"
 curl -fSLO "$release/SHA256SUMS"
+gh release verify-asset "$v" "webmcplet-$v.tar.gz" --repo JumperMCP/webmcplet
 shasum -a 256 -c SHA256SUMS && tar -xzf "webmcplet-$v.tar.gz"
 node build.cjs try https://github.com/you/awesome-x
 ```
@@ -37,7 +39,7 @@ WebMCPlet runs on a page you publish, like your **GitHub Pages** site. A regular
 is not supported as it does not run scripts.
 
 1. Put `webmcplet.js`, `build.cjs`, `markdown.js`, `checkout.cjs`, `github.js` and `LICENSE` from that download in a
-   `webmcplet/` folder in your repository; `try.js` serves only the preview. Check that
+   `webmcplet/` folder in your repository; `try.js` also serves the static site generator. Check that
    the SHA-256 that `node webmcplet/build.cjs version` prints matches the release in 
    [CHANGELOG](CHANGELOG.md).
 2. Generate the list document from the README in your site's build. Read the README as a
@@ -121,7 +123,7 @@ The panel loads no other files and makes no analytics calls. The panel sits in a
 `--webmcplet-heading-font` and `--webmcplet-radius`. 
 On wide or zoomed pages, button and dialog follow the visible part of the page.
 
-The panel builds selectors for fields declared with `filter: true`. For optional string fields use `display: "link"` for a source URL or `display: "copy"` for recorded text such as a documented installation command. The copy button writes the displayed text to the clipboard.
+The panel builds selectors for fields declared with `filter: true`. For optional string fields use `display: "link"` for a source URL or `display: "copy"` for recorded text such as a documented installation command. To enable a copy button, name its field in the host script’s `data-webmcplet-copy-fields` attribute and declare a source. The visitor sees the full single-line value and source before copying.
 
 ## Assistant
 
@@ -137,7 +139,7 @@ Follow-up questions continue the conversation: each request carries a recap of t
 3 turns (question, answer text, and its items as refs with names), and refs and items from
 earlier answers stay valid. "New conversation" starts over.
 
-A page can give the assistant its own tools by pushing definitions shaped like
+A page can give the assistant reviewed read-only tools (set `annotations.readOnlyHint: true`) by pushing definitions shaped like
 `registerTool`'s argument onto `window.webmcpletTools` and naming them in
 `data-webmcplet-assistant-tools`. A page tool's result can carry
 `view: {label, href}`, such as the page's own comparison; the answer then links to it.
@@ -194,7 +196,7 @@ Use these options with `markdown` or `try`:
 | `--verify-checkout on` | Read a local README and its targets from the Git tree at `--source-revision FULL_SHA`. Supply the GitHub repository as `--source-url`. Emit file or directory links and verified sibling `SKILL.md` instructions. |
 | `--include-sections Skills`, `--exclude-sections Resources,Contributing` | Select heading subtrees by title or section ID. Exclusions take precedence. |
 | `--emphasis-sections "App Automation via Composio"` | Interpret standalone bold or italic group labels inside those sections as subheadings. |
-| `--report skips.json` | Write skipped link targets, source lines and reasons as JSON. The report covers the selected sections. |
+| `--report skips.json` | Write skipped link targets, source lines and reasons as JSON. For structured JSON, `check list.json --report review.json` flags formatting characters and copy values that need review. The Markdown CLI report includes raw targets. The Action publishes line numbers and reasons, with formatting characters identified by code point. |
 
 ### GitHub stars (optional, Stargazer)
 
@@ -221,13 +223,19 @@ in Chromium.
 
 ## GitHub Actions
 
-After checking out your Awesome List, add the build step below. It writes a static page, runtime, license, list document and import report to `_site/`. Upload that directory with your Pages deployment workflow or serve it under your existing domain.
+After checking out your Awesome List, add the build step below. It writes a static page, runtime, license, list document and import report to `_site/`. Choose a new or empty output directory. Upload that directory with your Pages deployment workflow or serve it under your existing domain.
 
 ```yaml
-- uses: JumperMCP/webmcplet@v0.4.0
+- uses: JumperMCP/webmcplet@0316f7a208a9d6ae7d071ab966e7ee5d4f9209a5 # v0.4.0
   with:
     title: Awesome X
     page-url: https://example.github.io/awesome-x/
 ```
 
 For a site with its own list adapter, run `node build.cjs site list.json --out _site` in the extracted release directory, then deploy the output. The HTML uses relative URLs for both runtime files.
+
+## Data and permissions
+
+Built-in WebMCP tools read list data. The optional on-device assistant uses core search and retrieval by default. Name each reviewed page extension in `data-webmcplet-assistant-tools` and declare it read-only. The host is responsible for its implementation. The diagnostic last-answer trace requires `data-webmcplet-diagnostics="on"`. New conversation clears the trace.
+
+Import sources support up to 8 MiB. Tool replies fit within 32 KiB. Long summaries and detail prose carry a truncation indicator. Use the recorded item link to read the complete upstream source. See [security reporting and upgrades](SECURITY.md).

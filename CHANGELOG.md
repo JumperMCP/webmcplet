@@ -5,11 +5,18 @@ Each release names the SHA-256 of `webmcplet.js`. Compare it with
 
 ## 0.4.0
 
-`webmcplet.js` SHA-256 `98c1a28744efd5800b1c034f622e4ee215d1db4e64c1955838d26de72ea884c1`
+`webmcplet.js` SHA-256 `64a518d6fa723fde3115f3dbd9e1ef7532d1877c0ab813009af411eb4cfd5cde`
 
+- Includes the v0.3.1 runtime safeguards and isolates the output published by the composite Action.
 - Filter by declared fields in the panel and open or copy recorded item details.
 - Scope Markdown imports to heading subtrees, resolve relative URLs and verify GitHub targets and SKILL.md links in a pinned checkout.
 - Emit a per-link import report and optionally read emphasis-formatted subgroup labels.
+
+## 0.3.1
+
+`webmcplet.js` SHA-256 `6c98c832a759881177403ac3b1b705412c6f49c55f68851286fb47022a3ae6f9`
+
+- Validate destinations, constrain assistant extensions and harden local preview and resource handling.
 
 ## 0.3.0
 
