@@ -1,0 +1,42 @@
+import React from "react";
+import { colors, fonts } from "../theme";
+import { Rough, Sketch } from "./Rough";
+
+// WebMCPlet's search panel, drawn: a dialog over the page with tabs.
+export const PANEL = { w: 1000, h: 640 };
+
+export const Panel: React.FC<{ tab: "Search" | "Ask"; p: number; children: React.ReactNode }> = ({ tab, p, children }) => (
+  <div style={{ position: "absolute", left: (1500 - PANEL.w) / 2, top: 90, width: PANEL.w, height: PANEL.h, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 60}px) scale(${0.94 + 0.06 * p})` }}>
+    <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 10, boxShadow: "0 20px 60px rgba(17,24,32,0.25)", padding: "24px 34px", fontFamily: fonts.mono, color: colors.ink, overflow: "hidden" }}>
+      <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 18 }}>
+        {(["Search", "Ask"] as const).map((t) => (
+          <div key={t} style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "6px 18px", borderRadius: 18,
+            background: t === tab ? colors.ink : "transparent", color: t === tab ? colors.paper : colors.inkSoft }}>{t}</div>
+        ))}
+        <div style={{ flex: 1 }} />
+        <div style={{ fontSize: 16, color: colors.inkSoft }}>WebMCPlet</div>
+      </div>
+      {children}
+    </div>
+    <Sketch width={PANEL.w} height={PANEL.h}><Rough shape={{ kind: "rect", x: 0, y: 0, w: PANEL.w, h: PANEL.h }} seed={101} strokeWidth={3} /></Sketch>
+  </div>
+);
+
+export const Field: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <div style={{ border: `2px solid ${colors.ink}`, borderRadius: 8, padding: "10px 16px", fontSize: 26, ...style }}>{children}</div>
+);
+
+export const ResultRow: React.FC<{ name: string; description: string; p: number }> = ({ name, description, p }) => (
+  <div style={{ padding: "12px 0", borderBottom: `1.5px solid ${colors.paperShade}`, opacity: p, transform: `translateY(${(1 - p) * 14}px)` }}>
+    <div style={{ fontSize: 24, fontWeight: 600, textDecoration: "underline", textDecorationColor: colors.accent, textUnderlineOffset: 5 }}>{name}</div>
+    <div style={{ fontSize: 19, color: colors.inkSoft, marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{description}</div>
+  </div>
+);
+
+/** The corner button the panel opens from. */
+export const CornerButton: React.FC<{ x: number; y: number; scale?: number; pressed?: number }> = ({ x, y, scale = 1, pressed = 0 }) => (
+  <div style={{ position: "absolute", left: x, top: y, transform: `scale(${scale * (1 - pressed * 0.08)})`, background: colors.ink, color: colors.paper, borderRadius: 30, padding: "12px 30px", fontFamily: fonts.title, boxShadow: `6px 6px 0 ${colors.accent}` }}>
+    <div style={{ fontSize: 28, fontWeight: 700 }}>Search</div>
+    <div style={{ fontSize: 15, opacity: 0.75 }}>WebMCPlet</div>
+  </div>
+);

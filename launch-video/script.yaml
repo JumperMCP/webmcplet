@@ -81,7 +81,7 @@ scenes:
     note: nothing else changes
 
   - id: s07-search
-    component: Placeholder
+    component: SearchPanel
     pad: 0.6
     vo: Visitors get a fast search, / with filters from the list's own data.
     picture: The corner button opens the panel; "video editor timeline" returns results as you type.
@@ -99,7 +99,7 @@ scenes:
     note: just the URL
 
   - id: s09-on-device
-    component: Placeholder
+    component: OnDevice
     pad: 0.6
     vo: Only using Chrome? / Never used an agent? // Chrome's built-in model runs on your own device, / using the same tools. // No account. / No key.
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
