@@ -51,25 +51,25 @@ scenes:
     note: picked by a person
 
   - id: s02-heritage
-    component: Placeholder
+    component: Heritage
     pad: 0.6
     vo: For more than a decade, / enthusiasts have built thousands of them, / on every topic you can think of.
     picture: The window shrinks into a grid that multiplies. Counter runs from 2012 to today.
 
   - id: s03-slop
-    component: Placeholder
+    component: Slop
     pad: 0.6
     vo: In a web filling up with slop, / curated data like this is rare and valuable.
     picture: Grey generic listicle windows crowd in; the inked curated windows stay crisp.
 
   - id: s04-no-search
-    component: Placeholder
+    component: NoSearch
     pad: 0.6
     vo: But most of them are still one long page, / with no real search.
     picture: Cmd+F "video editor timeline" finds 0 on the page. Fast blurred scrolling.
 
   - id: s05-agent-guesses
-    component: Placeholder
+    component: AgentGuesses
     pad: 0.6
     vo: Send an AI agent, / it has to scrape the page. // Then it guesses.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
