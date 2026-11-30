@@ -8,7 +8,7 @@
 })(typeof globalThis === "object" ? globalThis : this, function () {
   "use strict";
 
-  var RELEASE = "0.3.0"; // This script's version; CHANGELOG.md records each with its SHA-256.
+  var RELEASE = "0.4.0"; // This script's version; CHANGELOG.md records each with its SHA-256.
   var VERSION = 1; // The list document schema.
   var PAGE = 12;
   var MAX_QUERY = 160;
@@ -78,6 +78,8 @@
       if (TYPES.indexOf(field.type) === -1) problem(path + ".type", "must be one of " + TYPES.join(", "));
       if (field.search && SEARCHABLE.indexOf(field.type) === -1) problem(path + ".search", "applies to string, list and text fields");
       if (field.filter && FILTERABLE.indexOf(field.type) === -1) problem(path + ".filter", "applies to string and list fields");
+      if (field.display !== undefined && (field.type !== "string" || !["link", "copy"].includes(field.display)))
+        problem(path + ".display", "link and copy apply to string fields");
       if (field.values !== undefined && !isObject(field.values)) problem(path + ".values", "must map values to labels");
       if (field.observed_at !== undefined && !checkValue("date", field.observed_at)) problem(path + ".observed_at", "must be a date");
     });
@@ -292,7 +294,7 @@
       Object.keys(fields).forEach(function (name) {
         var field = fields[name], out = { label: field.label, type: field.type, meaning: field.meaning,
           recorded: doc.items.filter(function (item) { return (item.fields || {})[name] !== undefined; }).length };
-        ["source", "observed_at", "values"].forEach(function (key) { if (field[key] !== undefined) out[key] = field[key]; });
+        ["source", "observed_at", "values", "display"].forEach(function (key) { if (field[key] !== undefined) out[key] = field[key]; });
         if (field.search) out.searched = true;
         if (field.filter) out.filter = true;
         declared[name] = out;
@@ -704,6 +706,8 @@
     element(doc, "label", { for: "wm-section" }, form, "Section");
     var section = element(doc, "select", { id: "wm-section" }, form);
     element(doc, "option", { value: "" }, section, "All sections");
+    var fieldFilters = element(doc, "div", {}, form);
+    var controls = new Map();
     var status = element(doc, "p", { class: "status", role: "status", "aria-live": "polite" }, frame);
     var results = element(doc, "ol", { "aria-label": "Results" }, frame);
     var more = element(doc, "button", { type: "button", hidden: "" }, frame, "Show 12 more");
@@ -726,7 +730,7 @@
     var views = element(doc, "p", { class: "views", hidden: "" }, answer);
     var note = element(doc, "p", {}, element(doc, "footer", {}, frame));
     note.append("This " + label + " feature is a ");
-    element(doc, "a", { href: "https://github.com/awesomeopen/awesome-open/tree/main/webmcplet" }, note, "WebMCPlet");
+    element(doc, "a", { href: "https://github.com/JumperMCP/webmcplet" }, note, "WebMCPlet");
     note.append(" showcase. WebMCPlet gives a list\u2019s page read-only WebMCP tools, so a browser agent can search the list and read its entries as you can here, with no server. Optional: ");
     var hide = element(doc, "button", { type: "button", class: "link" }, note, "Hide the " + label + " button");
     note.append(" on this page (remains hidden until this browser\u2019s site data is cleared). List admins: to hide the button by default, use ");
@@ -748,12 +752,37 @@
       var href = item.href || link(item);
       if (href) element(doc, "a", { href: href }, li, item.name); else element(doc, "strong", {}, li, item.name);
       if (item.description) element(doc, "p", {}, li, item.description);
+      Object.entries(item.fields || {}).forEach(function (entry) {
+        var field = listDoc && (listDoc.fields || {})[entry[0]], value = entry[1];
+        if (!field || !field.display || typeof value !== "string") return;
+        if (field.display === "link") {
+          try {
+            var url = new URL(value);
+            if (url.protocol === "https:" || url.protocol === "http:")
+              element(doc, "a", { href: url.href }, element(doc, "p", {}, li), field.label);
+          } catch (_) { /* A malformed optional link leaves the primary item usable. */ }
+        } else if (field.display === "copy") {
+          var line = element(doc, "p", {}, li);
+          element(doc, "code", {}, line, value);
+          if (win.navigator.clipboard) {
+            var copy = element(doc, "button", { type: "button" }, line, "Copy " + field.label);
+            copy.addEventListener("click", async function () {
+              try { await win.navigator.clipboard.writeText(value); status.textContent = field.label + " copied."; }
+              catch (_) { status.textContent = "Select the text to copy it."; }
+            });
+          }
+        }
+      });
       if (item.sections) element(doc, "p", { class: "meta" }, li, item.sections.map(sectionTitle).join(" · "));
     }
     async function run(append) {
       if (!append) current.offset = 0;
       var args = { query: current.query, offset: current.offset };
       if (current.section) args.section = current.section;
+      var filters = Object.fromEntries(Array.from(controls).filter(function (pair) {
+        return pair[1].value !== "";
+      }).map(function (pair) { return [pair[0], pair[1].value]; }));
+      if (Object.keys(filters).length) args.filters = filters;
       status.textContent = "Searching…";
       var result = await find.execute(args);
       if (!result.ok) { status.textContent = result.message; return; }
@@ -774,6 +803,24 @@
         var depth = 0;
         for (var p = s.parent; p; p = (listDoc.sections.find(function (x) { return x.id === p; }) || {}).parent) depth++;
         element(doc, "option", { value: s.id }, section, " ".repeat(depth) + s.title);
+      });
+      Object.entries(listDoc.fields || {}).forEach(function (entry) {
+        var name = entry[0], field = entry[1];
+        if (!field.filter) return;
+        var values = new Set();
+        listDoc.items.forEach(function (item) {
+          var value = (item.fields || {})[name];
+          if (typeof value === "string") values.add(value);
+          else if (Array.isArray(value)) value.forEach(function (v) { values.add(v); });
+        });
+        if (!values.size) return;
+        var label = element(doc, "label", {}, fieldFilters, field.label);
+        var select = element(doc, "select", {}, label);
+        element(doc, "option", { value: "" }, select, "All");
+        Array.from(values).sort(compareText).forEach(function (value) {
+          element(doc, "option", { value: value }, select, (field.values || {})[value] || value);
+        });
+        controls.set(name, select);
       });
       status.textContent = listDoc.items.length + " items in " + listDoc.sections.length + " sections.";
       refreshModel();
@@ -925,6 +972,7 @@
       event.preventDefault(); current.query = query.value; current.section = section.value; run(false);
     });
     section.addEventListener("change", function () { current.query = query.value; current.section = section.value; run(false); });
+    fieldFilters.addEventListener("change", function () { current.query = query.value; current.section = section.value; run(false); });
     more.addEventListener("click", function () { run(true); });
     hide.addEventListener("click", function () {
       try { win.localStorage.setItem(hiddenKey(win), "1"); } catch (_) { /* Hidden for this page view only. */ }
