@@ -69,6 +69,10 @@ stills and render run first, builds the list data when it is missing.
   the script puts them. `voice.pronounce` fixes names (WebMCPlet), and
   `exaggeration`, `cfg_weight` and `temperature` set the delivery, per scene too. For your own voice, save
   `public/voice/<scene>.wav` and set `recorded: true` on that scene.
+  `voice.polish` runs each finished line through ffmpeg (rumble cut, less boxy
+  low mids, more presence and air, loudness to -16 LUFS). It is a stopgap for a
+  muffled reference recording; a cleaner recording is the real fix. It needs
+  `ffmpeg` on PATH (`brew install ffmpeg`), and is skipped with a warning without it.
 - **Timing**: a scene lasts as long as its line plus `pad`. Scene animations are
   timed as fractions of their scene, so a rewritten line re-times its scene.
 - **Captions**: burned in from the script text, one per phrase (long phrases

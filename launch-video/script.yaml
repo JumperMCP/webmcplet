@@ -30,6 +30,16 @@ voice:
   cfg_weight: 0.5
   temperature: 0.6
   beats: { short: 0.2, long: 0.5 }
+  # Clean-up pass on each finished line, a stopgap for a muffled reference
+  # recording (a cleaner recording is the real fix). Needs ffmpeg on PATH
+  # (brew install ffmpeg); skipped with a warning without it. `polish: false`
+  # turns it off. Gains in dB; loudness in LUFS (-16 is usual for web video).
+  polish:
+    highpass: 80        # cut rumble below this many Hz
+    mud: -2             # dip around 300 Hz, where a small room sounds boxy
+    presence: 3         # lift around 3 kHz, for clearer consonants
+    air: 4              # high shelf from 8 kHz, against the muffled sound
+    loudness: -16
   # How names are spoken; captions keep the written form. Tune by ear.
   pronounce:
     WebMCPlet: Web M C P-let
@@ -77,8 +87,8 @@ scenes:
   - id: s06-one-script
     component: OneScript
     pad: 1.2
-    vo: WebMCPlet adds the missing pieces. // One script. // The list itself doesn't change.
-    note: nothing else changes
+    vo: All the list's maintainer has to do / is add one script, / WebMCPlet. // It brings search for you, / WebMCP tools for your AI agent. // The list itself does not change.
+    note: the list itself does not change
 
   - id: s07-search
     component: SearchPanel
@@ -95,7 +105,7 @@ scenes:
   - id: s08b-agent-browser
     component: AgentBrowser
     pad: 0.8
-    vo: Your own agent can do this on its own. // Just give it the URL. / It opens the page, / finds the tools, / answers from the list.
+    vo: Your own agent can do this on its own. // Just give it the URL. / It finds the tools, / answers from the list.
     note: just the URL
 
   - id: s09-on-device

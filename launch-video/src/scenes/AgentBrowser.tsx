@@ -24,8 +24,7 @@ const Bubble: React.FC<{ y: number; who: "you" | "agent"; p: number; children: R
   </div>
 );
 
-// Scene 8b: a generic AI chat with its own browser gets only a URL, opens the
-// page, finds the WebMCP tools and answers. No real product is depicted.
+// Scene 8b: a generic AI chat with its own browser gets only a URL, finds the WebMCP tools and answers. No real product is depicted.
 export const AgentBrowser: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -41,6 +40,10 @@ export const AgentBrowser: React.FC<SceneProps> = ({ scene }) => {
       { f: at(F, 0.55), x: 1250, y: 330, zoom: 1.5 },
       { f: at(F, 0.7), x: 960, y: 540, zoom: 1 },
     ]}>
+      {/* The agent's own browser, spawned by the agent: it comes out from behind the chat. */}
+      <BrowserWindow {...PANE} url={url} seed={83} style={{ opacity: s(0.2), transform: `translateX(${(s(0.2) - 1) * 700}px) scale(${0.6 + 0.4 * s(0.2)})`, transformOrigin: "0 50%" }}>
+        <div style={{ transform: "scale(0.85)", transformOrigin: "0 0", width: "118%" }}><ListPage /></div>
+      </BrowserWindow>
       {/* The chat. */}
       <div style={{ position: "absolute", left: CHAT.x, top: CHAT.y, width: CHAT.w, height: CHAT.h }}>
         <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 6 }} />
@@ -48,7 +51,7 @@ export const AgentBrowser: React.FC<SceneProps> = ({ scene }) => {
         <Bubble y={80} who="you" p={s(0.02)}>
           find a video editor with a timeline on <span style={{ fontFamily: fonts.mono, fontSize: 21 }}>{url.slice(0, typed)}</span>
         </Bubble>
-        <Bubble y={260} who="agent" p={s(0.24)}>opening the page in my browser…</Bubble>
+        <Bubble y={260} who="agent" p={s(0.24)}>checking the page for WebMCP tools…</Bubble>
         <Bubble y={370} who="agent" p={s(0.4)}>the page offers 3 tools. calling {q.call.tool}</Bubble>
         <Bubble y={480} who="agent" p={s(0.62)}>
           From the list: <b>{q.items[0].name}</b> and <b>{q.items[1].name}</b> ↗
@@ -56,10 +59,6 @@ export const AgentBrowser: React.FC<SceneProps> = ({ scene }) => {
         <Sketch width={CHAT.w} height={CHAT.h}><Rough shape={{ kind: "rect", x: 0, y: 0, w: CHAT.w, h: CHAT.h }} seed={81} strokeWidth={3} /></Sketch>
       </div>
 
-      {/* The agent's own browser. */}
-      <BrowserWindow {...PANE} url={url} seed={83} style={{ opacity: s(0.2), transform: `translateX(${(1 - s(0.2)) * 120}px)` }}>
-        <div style={{ transform: "scale(0.85)", transformOrigin: "0 0", width: "118%" }}><ListPage /></div>
-      </BrowserWindow>
       <div style={{ position: "absolute", left: PANE.x + PANE.w - 420, top: PANE.y + 84, transform: `scale(${tools})`, transformOrigin: "100% 0",
         background: colors.code, color: colors.codeText, padding: "12px 18px", borderRadius: 8, fontFamily: fonts.mono, fontSize: 20, lineHeight: 1.6,
         boxShadow: calling ? `0 0 ${20 * calling}px ${colors.accent}` : undefined }}>

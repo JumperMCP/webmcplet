@@ -49,7 +49,8 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
         <div style={{ position: "absolute", inset: 0, background: colors.code, borderRadius: 6, padding: "34px 40px", fontFamily: fonts.mono, fontSize: 25, lineHeight: 1.75, color: colors.codeText }}>
           <div style={{ opacity: 0.55 }}>{`<h1>${data.list.title}</h1>`}</div>
           <div style={{ opacity: 0.55 }}>{`<ul> … ${data.list.items} entries, untouched … </ul>`}</div>
-          <div style={{ marginTop: 18, whiteSpace: "pre" }}>
+          <div style={{ marginTop: 18, opacity: 0.55 }}>{"<!-- the maintainer adds one line -->"}</div>
+          <div style={{ whiteSpace: "pre" }}>
             <span style={{ background: typed > 0 ? colors.accentMisprint : undefined }}>{TAG.slice(0, typed)}</span>
             <span style={{ opacity: Math.floor(frame / 8) % 2 ? 1 : 0 }}>▌</span>
           </div>
@@ -57,11 +58,11 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
         <Sketch width={CODE.w} height={CODE.h}>
           <Rough shape={{ kind: "rect", x: 0, y: 0, w: CODE.w, h: CODE.h }} stroke={colors.ink} strokeWidth={3} seed={21} />
         </Sketch>
-        <div style={{ position: "absolute", left: 14, top: -46, fontFamily: fonts.hand, fontSize: 44, color: colors.ink, transform: "rotate(-2deg)" }}>index.html</div>
+        <div style={{ position: "absolute", left: 14, top: -46, fontFamily: fonts.hand, fontSize: 44, color: colors.ink, transform: "rotate(-2deg)", background: colors.paper, padding: "0 12px" }}>index.html</div>
       </div>
 
-      <HandNote text={scene.note ?? ""} at={at(F, 0.72)} x={btn.x - 640} y={btn.y - 210} size={64}
-        arrow={{ x1: btn.x - 300, y1: btn.y - 140, x2: btn.x - 470, y2: btn.y - 330 }} />
+      <HandNote text={scene.note ?? ""} at={at(F, 0.72)} x={btn.x - 820} y={btn.y - 210} size={64}
+        arrow={{ x1: btn.x - 520, y1: btn.y - 225, x2: btn.x - 640, y2: btn.y - 380 }} />
     </Camera>
   );
 };

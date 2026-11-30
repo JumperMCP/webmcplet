@@ -19,8 +19,14 @@
 //               `temperature` calibrate delivery, per line too (scene `voice:`)
 //   kokoro      Kokoro (Apache-2.0) inside Node; `name` is a Kokoro voice id
 //
+// Polish (script.yaml `voice.polish`): an ffmpeg pass on each finished line,
+// rumble cut, a dip in the boxy low mids, presence and air lifts, then loudness
+// normalisation. A stopgap for a muffled reference recording. Changing it
+// re-filters the lines without re-speaking them (phrases stay cached).
+//
 // To use a recording for a scene, save it as public/voice/<scene>.wav and set
 // `recorded: true` on that scene; this script then leaves it alone.
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { at, readJson, readScript, sha256, writeJson } from "./lib.mjs";
 import { phrases, spoken } from "./phrases.mjs";
@@ -87,6 +93,31 @@ const wavSeconds = (file) => { const w = readWav(fs.readFileSync(file)); return 
 
 const base = script.voice;
 const beats = { short: 0.35, long: 0.8, ...(base.beats || {}) };
+const polish = base.polish === false ? null : { highpass: 80, mud: -2, presence: 3, air: 4, loudness: -16, ...(base.polish || {}) };
+let ffmpegMissing = false;
+
+// Filters a finished line in place. Length is unchanged, so caption timing holds.
+function polishWav(file) {
+  if (!polish || ffmpegMissing) return;
+  const rate = readWav(fs.readFileSync(file)).fmt.readUInt32LE(4);
+  const af = [
+    `highpass=f=${polish.highpass}`,
+    `equalizer=f=300:t=q:w=1:g=${polish.mud}`,
+    `equalizer=f=3000:t=q:w=1:g=${polish.presence}`,
+    `highshelf=f=8000:g=${polish.air}`,
+    `loudnorm=I=${polish.loudness}:TP=-1.5:LRA=11`,
+  ].join(",");
+  const tmp = `${cacheDir}/polish-tmp.wav`;
+  const r = spawnSync(polish.ffmpeg || "ffmpeg", ["-y", "-loglevel", "error", "-i", file, "-af", af, "-ar", String(rate), "-c:a", "pcm_s16le", tmp], { stdio: ["ignore", "inherit", "inherit"] });
+  if (r.error?.code === "ENOENT") {
+    ffmpegMissing = true;
+    console.warn("voice.polish: ffmpeg not found, lines are left unfiltered (brew install ffmpeg, or set polish: false)");
+    return;
+  }
+  if (r.status !== 0) throw new Error(`ffmpeg failed on ${file}`);
+  fs.copyFileSync(tmp, file);
+}
+
 const speak = engines[base.engine];
 if (!speak) throw new Error(`Unknown voice engine "${base.engine}"; use chatterbox or kokoro.`);
 
@@ -97,9 +128,9 @@ for (const scene of script.scenes) {
     continue;
   }
   const v = { ...base, ...(scene.voice || {}) };
-  delete v.beats; delete v.pronounce;
+  delete v.beats; delete v.pronounce; delete v.polish;
   const parts = phrases(scene.vo);
-  const sceneHash = sha256(JSON.stringify([parts, v, beats, base.pronounce]));
+  const sceneHash = sha256(JSON.stringify([parts, v, beats, base.pronounce, polish]));
   if (!all && manifest[scene.id]?.hash === sceneHash && fs.existsSync(file)) continue;
 
   let fmt, pcm = [], t = 0;
@@ -125,6 +156,7 @@ for (const scene of script.scenes) {
     }
   }
   fs.writeFileSync(file, writeWav(fmt, Buffer.concat(pcm)));
+  polishWav(file);
   manifest[scene.id] = { file: `voice/${scene.id}.wav`, seconds: t, hash: sceneHash, segments };
   console.log(`wrote ${scene.id}.wav (${t.toFixed(1)} s, ${parts.length} phrases)`);
 }
