@@ -62,11 +62,15 @@ Each stage reads files and writes files, so any one can be re-run alone.
   cloning the owner's own "British female" reference voice with a fixed seed
   (about 12 s per line). Set `voice.engine: kokoro` in `script.yaml` to use
   [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) inside Node instead,
-  with no server. Only changed lines are regenerated. For your own voice, save
+  with no server. Each line is split at its beat marks (` / ` short, ` // ` long); every phrase is
+  spoken on its own, cached, and joined with exact silence, so pauses land where
+  the script puts them. `voice.pronounce` fixes names (WebMCPlet), and
+  `exaggeration`, `cfg_weight` and `temperature` set the delivery, per scene too. For your own voice, save
   `public/voice/<scene>.wav` and set `recorded: true` on that scene.
 - **Timing**: a scene lasts as long as its line plus `pad`. Scene animations are
   timed as fractions of their scene, so a rewritten line re-times its scene.
-- **Captions**: burned in from the script text, chunked and timed by word share.
+- **Captions**: burned in from the script text, one per phrase (long phrases
+  split), timed from the spoken phrases.
 
 ## Layout
 
@@ -76,7 +80,8 @@ Each stage reads files and writes files, so any one can be re-run alone.
 - `src/components/`: `Rough` (hand-drawn shapes with rough.js that "boil" every 4
   frames), `BrowserWindow`, `ListPage`, `Camera` (eased zoom and pan between
   shots), `HandNote`, `Caption`, `Paper` (grain), `Watermark`.
-- `src/theme.ts`: paper and ink colours, the one accent, fonts (Caveat, IBM Plex
+- `src/theme.ts`: colours from the Awesome Open\* site tokens (mist, white, ink,
+  Prussian), the one pink accent, fonts (Caveat, IBM Plex
   Mono, Space Grotesk from Google Fonts, OFL).
 
 ## Assets

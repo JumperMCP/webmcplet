@@ -2,19 +2,21 @@ import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
 import { loadFont as loadGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 
-// One accent, used only for what the viewer should look at.
+// Colours from the Awesome Open* site tokens (site/design/tokens.css): mist and
+// white paper, dark ink, Prussian blue for code and tool surfaces. One riso-pink
+// accent, used only for what the viewer should look at.
 export const colors = {
-  paper: "#f2ede1",
-  paperShade: "#e6dfcf",
-  ink: "#1d1b18",
-  inkSoft: "#5b564d",
-  rule: "#b9b1a0",
+  paper: "#F0F5F8", // --rs-mist
+  paperShade: "#D9EEF8", // --rs-trace
+  ink: "#111820", // --rs-ink
+  inkSoft: "#465665", // --rs-muted
+  rule: "#A9BCCB",
   accent: "#ff4f7b", // riso fluorescent pink
   accentMisprint: "rgba(255, 79, 123, 0.35)",
-  page: "#fbf9f3",
-  code: "#24221f",
-  codeText: "#efe9dc",
-  slop: "#9c9a95",
+  page: "#FFFFFF", // --rs-paper
+  code: "#0B2546", // --rs-blueprint (Prussian)
+  codeText: "#F0F5F8",
+  slop: "#8E9AA5",
 };
 
 export const fonts = {

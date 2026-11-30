@@ -1,24 +1,45 @@
 // Stage: timeline. Joins script.yaml with the voice manifest into
 // src/generated/timeline.json: each scene's start and length in frames, its
 // voice file, and caption chunks. Scenes without a WAV get an estimated length
-// (2.6 words per second), so the video previews before any voice exists.
+// (2.6 words per second plus beats), so the video previews before any voice exists.
+// A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`.
 import fs from "node:fs";
 import { at, readJson, readScript, writeJson } from "./lib.mjs";
+import { phrases, written } from "./phrases.mjs";
 
 const WORDS_PER_SECOND = 2.6;
 const LEAD_IN = 0.3; // seconds of picture before the line starts
+const MAX_WORDS = 7; // per caption
 const script = readScript();
 const manifest = readJson(at("public", "voice", "manifest.json"), {});
 const fps = script.fps;
+const beats = { short: 0.35, long: 0.8, ...(script.voice?.beats || {}) };
+const words = (t) => t.split(/\s+/).filter(Boolean);
 
-// Caption chunks: break the line at punctuation, then at about 7 words, and time
-// each chunk by its share of the words.
-function chunks(text) {
-  const parts = text.match(/[^.,?!]+[.,?!]?/g).map((s) => s.trim()).filter(Boolean);
+// Phrase timings: from the voice manifest, or estimated.
+function timedPhrases(scene, voice) {
+  if (voice?.segments) return { list: voice.segments, speech: voice.seconds };
+  let t = 0;
+  const list = phrases(scene.vo).map((p) => {
+    const s = { text: p.text, start: t, end: t + words(p.text).length / WORDS_PER_SECOND };
+    t = s.end + (p.pause ? beats[p.pause] : 0);
+    return s;
+  });
+  return { list, speech: voice?.seconds ?? t };
+}
+
+// Captions: one per phrase, long phrases split into chunks timed by word share.
+function captionsFor(list) {
   const out = [];
-  for (const p of parts) {
-    const words = p.split(/\s+/);
-    for (let i = 0; i < words.length; i += 7) out.push(words.slice(i, i + 7).join(" "));
+  for (const seg of list) {
+    const w = words(seg.text);
+    const n = Math.ceil(w.length / MAX_WORDS);
+    const per = Math.ceil(w.length / n);
+    for (let i = 0; i < w.length; i += per) {
+      const a = seg.start + (i / w.length) * (seg.end - seg.start);
+      const b = seg.start + (Math.min(w.length, i + per) / w.length) * (seg.end - seg.start);
+      out.push({ text: w.slice(i, i + per).join(" "), from: Math.round((LEAD_IN + a) * fps), to: Math.round((LEAD_IN + b) * fps) });
+    }
   }
   return out;
 }
@@ -27,22 +48,14 @@ let start = 0;
 const scenes = script.scenes.map((scene) => {
   const voice = manifest[scene.id];
   const hasWav = voice && fs.existsSync(at("public", voice.file));
-  const words = scene.vo.split(/\s+/).length;
-  const speech = hasWav ? voice.seconds : words / WORDS_PER_SECOND;
-  const frames = Math.ceil((LEAD_IN + speech + (scene.pad ?? 0.6)) * fps);
-  const parts = chunks(scene.vo);
-  const total = parts.reduce((n, c) => n + c.split(/\s+/).length, 0);
-  let t = LEAD_IN * fps;
-  const captions = parts.map((text) => {
-    const len = (text.split(/\s+/).length / total) * speech * fps;
-    const c = { text, from: Math.round(t), to: Math.round(t + len) };
-    t += len;
-    return c;
-  });
+  const { list, speech } = timedPhrases(scene, hasWav ? voice : null);
+  const seconds = Math.max(LEAD_IN + speech + (scene.pad ?? 0.6), scene.minSeconds ?? 0);
+  const frames = Math.ceil(seconds * fps);
   const out = {
     id: scene.id, component: scene.component, from: start, frames,
     voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
-    vo: scene.vo, note: scene.note ?? null, picture: scene.picture ?? null, visit: scene.visit ?? [], label: scene.label ?? null, captions,
+    vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
+    visit: scene.visit ?? [], label: scene.label ?? null, captions: captionsFor(list),
   };
   start += frames;
   return out;

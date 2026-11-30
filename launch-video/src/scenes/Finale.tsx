@@ -91,7 +91,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
                 “{e.question}”
               </div>
               {/* Before: a generic scraped answer, never a named product. */}
-              <div style={{ position: "absolute", left: bx, top: p.y + 30, width: w, opacity: before * (1 - after * 0.6), fontFamily: fonts.mono, fontSize: 10.5, lineHeight: 1.35, color: colors.slop, background: "#ecebe7", padding: "6px 8px", transform: "rotate(1deg)" }}>
+              <div style={{ position: "absolute", left: bx, top: p.y + 30, width: w, opacity: before * (1 - after * 0.6), fontFamily: fonts.mono, fontSize: 10.5, lineHeight: 1.35, color: colors.slop, background: colors.paper, padding: "6px 8px", transform: "rotate(1deg)" }}>
                 scraped page text: nav · {e.name} · menu · edit on GitHub · contributing · … maybe one of these? … (no answer)
                 <Sketch width={w + 16} height={60}>
                   <Rough shape={{ kind: "line", x1: 0, y1: 30, x2: w + 10, y2: 22 }} stroke={colors.accent} strokeWidth={3} progress={strike} seed={70 + k} />

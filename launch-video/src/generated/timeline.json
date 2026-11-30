@@ -3,14 +3,14 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "frames": 2450,
+  "frames": 2990,
   "watermark": null,
   "scenes": [
     {
       "id": "s01-curated",
       "component": "Curated",
       "from": 0,
-      "frames": 218,
+      "frames": 229,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -26,22 +26,22 @@
           "to": 67
         },
         {
-          "text": "Every link on it was picked by",
-          "from": 67,
-          "to": 147
+          "text": "Every link on it was picked",
+          "from": 77,
+          "to": 146
         },
         {
-          "text": "a person who cared.",
-          "from": 147,
-          "to": 194
+          "text": "by a person who cared.",
+          "from": 146,
+          "to": 204
         }
       ]
     },
     {
       "id": "s02-heritage",
       "component": "Placeholder",
-      "from": 218,
-      "frames": 201,
+      "from": 229,
+      "frames": 222,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -58,57 +58,52 @@
         },
         {
           "text": "enthusiasts have built thousands of them,",
-          "from": 32,
-          "to": 101
+          "from": 43,
+          "to": 112
         },
         {
           "text": "on every topic you can think of.",
-          "from": 101,
-          "to": 182
+          "from": 122,
+          "to": 203
         }
       ]
     },
     {
       "id": "s03-slop",
       "component": "Placeholder",
-      "from": 419,
-      "frames": 212,
+      "from": 451,
+      "frames": 235,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "In a web filling up with generated filler, curated data like this is rare. And valuable.",
+      "vo": "In a web filling up with slop, curated data like this is rare. And valuable.",
       "note": null,
       "picture": "Grey generic listicle windows crowd in; the inked curated windows stay crisp.",
       "visit": [],
       "label": null,
       "captions": [
         {
-          "text": "In a web filling up with generated",
+          "text": "In a web filling up with slop,",
           "from": 9,
           "to": 90
         },
         {
-          "text": "filler,",
-          "from": 90,
-          "to": 101
-        },
-        {
           "text": "curated data like this is rare.",
-          "from": 101,
-          "to": 171
+          "from": 100,
+          "to": 169
         },
         {
           "text": "And valuable.",
-          "from": 171,
-          "to": 194
+          "from": 193,
+          "to": 217
         }
       ]
     },
     {
       "id": "s04-no-search",
       "component": "Placeholder",
-      "from": 631,
-      "frames": 189,
+      "from": 686,
+      "frames": 224,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -125,25 +120,25 @@
         },
         {
           "text": "One long page,",
-          "from": 90,
-          "to": 124
+          "from": 114,
+          "to": 148
         },
         {
           "text": "and no real search.",
-          "from": 124,
-          "to": 171
+          "from": 159,
+          "to": 205
         }
       ]
     },
     {
       "id": "s05-agent-guesses",
       "component": "Placeholder",
-      "from": 820,
-      "frames": 177,
+      "from": 910,
+      "frames": 212,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "Send an AI agent, and it has to scrape the page and guess.",
+      "vo": "Send an AI agent, and it has to scrape the page, and guess.",
       "note": null,
       "picture": "An agent cursor chews raw HTML and returns a made-up project, struck through in red.",
       "visit": [],
@@ -155,22 +150,22 @@
           "to": 55
         },
         {
-          "text": "and it has to scrape the page",
-          "from": 55,
-          "to": 136
+          "text": "and it has to scrape the page,",
+          "from": 66,
+          "to": 146
         },
         {
           "text": "and guess.",
-          "from": 136,
-          "to": 159
+          "from": 170,
+          "to": 193
         }
       ]
     },
     {
       "id": "s06-one-script",
       "component": "OneScript",
-      "from": 997,
-      "frames": 184,
+      "from": 1122,
+      "frames": 232,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -187,21 +182,21 @@
         },
         {
           "text": "One script.",
-          "from": 67,
-          "to": 90
+          "from": 91,
+          "to": 114
         },
         {
           "text": "The list itself doesn't change.",
-          "from": 90,
-          "to": 147
+          "from": 138,
+          "to": 195
         }
       ]
     },
     {
       "id": "s07-search",
       "component": "Placeholder",
-      "from": 1181,
-      "frames": 166,
+      "from": 1354,
+      "frames": 176,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
@@ -218,66 +213,66 @@
         },
         {
           "text": "with filters from the list's own data.",
-          "from": 67,
-          "to": 147
+          "from": 77,
+          "to": 158
         }
       ]
     },
     {
       "id": "s08-agent-tools",
       "component": "AgentTools",
-      "from": 1347,
-      "frames": 345,
+      "from": 1530,
+      "frames": 401,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "And agents find tools right on the page, through WebMCP. They ask the list directly, and come back with answers from it, not from a guess.",
+      "vo": "And agents find tools right on the page, through WebMCP. They ask the list directly, and come back with answers from it. Not from a guess.",
       "note": "from the list, not a guess",
       "picture": null,
       "visit": [],
       "label": null,
       "captions": [
         {
-          "text": "And agents find tools right on the",
+          "text": "And agents find tools",
           "from": 9,
-          "to": 90
+          "to": 55
         },
         {
-          "text": "page,",
-          "from": 90,
+          "text": "right on the page,",
+          "from": 55,
           "to": 101
         },
         {
           "text": "through WebMCP.",
-          "from": 101,
-          "to": 124
+          "from": 112,
+          "to": 135
         },
         {
           "text": "They ask the list directly,",
-          "from": 124,
-          "to": 182
+          "from": 159,
+          "to": 217
         },
         {
-          "text": "and come back with answers from it,",
-          "from": 182,
-          "to": 263
+          "text": "and come back with answers from it.",
+          "from": 227,
+          "to": 308
         },
         {
-          "text": "not from a guess.",
-          "from": 263,
-          "to": 309
+          "text": "Not from a guess.",
+          "from": 318,
+          "to": 364
         }
       ]
     },
     {
       "id": "s09-on-device",
       "component": "Placeholder",
-      "from": 1692,
-      "frames": 270,
+      "from": 1931,
+      "frames": 339,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "Never used an agent? Chrome's built-in model runs on your own device and uses the same tools. No account. No key.",
+      "vo": "Never used an agent? Chrome's built-in model runs on your own device, and uses the same tools. No account. No key.",
       "note": null,
       "picture": "A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.",
       "visit": [],
@@ -289,36 +284,41 @@
           "to": 55
         },
         {
-          "text": "Chrome's built-in model runs on your own",
-          "from": 55,
-          "to": 136
+          "text": "Chrome's built-in model runs",
+          "from": 79,
+          "to": 125
         },
         {
-          "text": "device and uses the same tools.",
-          "from": 136,
-          "to": 205
+          "text": "on your own device,",
+          "from": 125,
+          "to": 171
+        },
+        {
+          "text": "and uses the same tools.",
+          "from": 182,
+          "to": 240
         },
         {
           "text": "No account.",
-          "from": 205,
-          "to": 228
+          "from": 264,
+          "to": 287
         },
         {
           "text": "No key.",
-          "from": 228,
-          "to": 251
+          "from": 297,
+          "to": 320
         }
       ]
     },
     {
       "id": "s10-finale",
       "component": "Finale",
-      "from": 1962,
-      "frames": 488,
+      "from": 2270,
+      "frames": 720,
       "voice": null,
       "voiceFrom": 9,
       "estimated": true,
-      "vo": "And it works for any list. Ask a real question, and get the list's own answer, not a scraped guess. Your Awesome List keeps what makes it great, and brings it to the agentic web.",
+      "vo": "And it works for any list. Ask a real question, and get the list's own answer. Not a scraped guess. Your Awesome List keeps what makes it great, and brings it to the agentic web.",
       "note": null,
       "picture": null,
       "visit": [
@@ -335,33 +335,33 @@
         },
         {
           "text": "Ask a real question,",
-          "from": 78,
-          "to": 124
+          "from": 102,
+          "to": 148
         },
         {
-          "text": "and get the list's own answer,",
-          "from": 124,
-          "to": 194
+          "text": "and get the list's own answer.",
+          "from": 159,
+          "to": 228
         },
         {
-          "text": "not a scraped guess.",
-          "from": 194,
-          "to": 240
+          "text": "Not a scraped guess.",
+          "from": 239,
+          "to": 285
         },
         {
-          "text": "Your Awesome List keeps what makes it",
-          "from": 240,
-          "to": 321
+          "text": "Your Awesome List keeps",
+          "from": 309,
+          "to": 355
         },
         {
-          "text": "great,",
-          "from": 321,
-          "to": 332
+          "text": "what makes it great,",
+          "from": 355,
+          "to": 401
         },
         {
           "text": "and brings it to the agentic web.",
-          "from": 332,
-          "to": 413
+          "from": 412,
+          "to": 492
         }
       ]
     }
