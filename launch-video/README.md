@@ -1,0 +1,70 @@
+# WebMCPlet launch video
+
+The launch video, rendered from code with [Remotion](https://www.remotion.dev/).
+Every frame comes from files in this folder: the script, list data computed with
+WebMCPlet itself, and a generated (or recorded) voice-over. To change the video,
+edit a file and render again.
+
+## Quick start (macOS)
+
+Needs Node.js 20 or later (`brew install node`).
+
+```sh
+cd launch-video
+npm install          # Remotion, rough.js, and Kokoro for the voice
+npm run voice        # speak each line locally (downloads the voice model once)
+npm run studio       # preview in the browser, scrub, hot reload
+npm run render       # out/webmcplet-launch.mp4, 1920x1080, 30 fps
+```
+
+Without `npm run voice` the video still previews and renders, silent, with each
+scene's length estimated from its word count.
+
+## Stages
+
+Each stage reads files and writes files, so any one can be re-run alone.
+
+| Stage | Command | Reads | Writes |
+| --- | --- | --- | --- |
+| Script | edit by hand | | `script.yaml` |
+| Data | `npm run data` | pinned Awesome Open\* README, `../build.cjs`, `../webmcplet.js` | `src/generated/data.json` (committed) |
+| Voice | `npm run voice` | `script.yaml` | `public/voice/*.wav` (ignored), `public/voice/manifest.json` |
+| Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, voice manifest | `src/generated/timeline.json` (committed) |
+| Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png` |
+| Render | `npm run render` | everything above | `out/webmcplet-launch.mp4` |
+
+- **Script** (`script.yaml`): one entry per scene: the component that draws it, the
+  voice-over line, an optional handwritten note, and for scenes not animated yet a
+  `picture` description shown on a storyboard panel.
+- **Data**: the list is built from a pinned revision of the Awesome Open\* README
+  by WebMCPlet's own `build.cjs markdown`. Queries in `script.yaml` run through
+  WebMCPlet's real `find`, and the exact-phrase count shows what Cmd+F would find.
+  The tool call and result JSON on screen are these results.
+- **Voice**: [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) runs locally
+  with no account. Only changed lines are regenerated. For your own voice, save
+  `public/voice/<scene>.wav` and set `recorded: true` on that scene.
+- **Timing**: a scene lasts as long as its line plus `pad`. Scene animations are
+  timed as fractions of their scene, so a rewritten line re-times its scene.
+- **Captions**: burned in from the script text, chunked and timed by word share.
+
+## Layout
+
+- `src/Video.tsx`: the scene sequence, captions, voice and watermark.
+- `src/scenes/`: one component per animated scene (`Curated`, `OneScript`,
+  `AgentTools`) and `Placeholder` for storyboard panels.
+- `src/components/`: `Rough` (hand-drawn shapes with rough.js that "boil" every 4
+  frames), `BrowserWindow`, `ListPage`, `Camera` (eased zoom and pan between
+  shots), `HandNote`, `Caption`, `Paper` (grain), `Watermark`.
+- `src/theme.ts`: paper and ink colours, the one accent, fonts (Caveat, IBM Plex
+  Mono, Space Grotesk from Google Fonts, OFL).
+
+## Assets
+
+- `public/brand/awesome-topic.png`: the Awesome Lists logo from
+  [github/explore](https://github.com/github/explore/tree/main/topics/awesome),
+  CC-BY-4.0.
+- `public/brand/jumper01_256.png`: the Jumper MCP watermark. Add it from the
+  jumpermcp.dev repository; the watermark is skipped while the file is missing.
+
+Remotion is free for individuals and companies of up to three people
+([licence](https://www.remotion.dev/license)).

@@ -1,0 +1,335 @@
+{
+  "generatedBy": "scripts/timeline.mjs",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 2297,
+  "watermark": null,
+  "scenes": [
+    {
+      "id": "s01-curated",
+      "component": "Curated",
+      "from": 0,
+      "frames": 218,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "This is an Awesome List. Every link on it was picked by a person who cared.",
+      "note": "picked by a person",
+      "picture": null,
+      "captions": [
+        {
+          "text": "This is an Awesome List.",
+          "from": 9,
+          "to": 67
+        },
+        {
+          "text": "Every link on it was picked by",
+          "from": 67,
+          "to": 147
+        },
+        {
+          "text": "a person who cared.",
+          "from": 147,
+          "to": 194
+        }
+      ]
+    },
+    {
+      "id": "s02-heritage",
+      "component": "Placeholder",
+      "from": 218,
+      "frames": 201,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Since 2012, enthusiasts have built thousands of them, on every topic you can think of.",
+      "note": null,
+      "picture": "The window shrinks into a grid that multiplies. Counter runs 2012 to today.",
+      "captions": [
+        {
+          "text": "Since 2012,",
+          "from": 9,
+          "to": 32
+        },
+        {
+          "text": "enthusiasts have built thousands of them,",
+          "from": 32,
+          "to": 101
+        },
+        {
+          "text": "on every topic you can think of.",
+          "from": 101,
+          "to": 182
+        }
+      ]
+    },
+    {
+      "id": "s03-slop",
+      "component": "Placeholder",
+      "from": 419,
+      "frames": 212,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "In a web filling up with generated filler, curated data like this is rare. And valuable.",
+      "note": null,
+      "picture": "Grey generic listicle windows crowd in; the inked curated windows stay crisp.",
+      "captions": [
+        {
+          "text": "In a web filling up with generated",
+          "from": 9,
+          "to": 90
+        },
+        {
+          "text": "filler,",
+          "from": 90,
+          "to": 101
+        },
+        {
+          "text": "curated data like this is rare.",
+          "from": 101,
+          "to": 171
+        },
+        {
+          "text": "And valuable.",
+          "from": 171,
+          "to": 194
+        }
+      ]
+    },
+    {
+      "id": "s04-no-search",
+      "component": "Placeholder",
+      "from": 631,
+      "frames": 189,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "But the list is stuck in 2012. One long page, and no real search.",
+      "note": null,
+      "picture": "Cmd+F \"video editor timeline\" finds 0 on the page. Fast blurred scrolling.",
+      "captions": [
+        {
+          "text": "But the list is stuck in 2012.",
+          "from": 9,
+          "to": 90
+        },
+        {
+          "text": "One long page,",
+          "from": 90,
+          "to": 124
+        },
+        {
+          "text": "and no real search.",
+          "from": 124,
+          "to": 171
+        }
+      ]
+    },
+    {
+      "id": "s05-agent-guesses",
+      "component": "Placeholder",
+      "from": 820,
+      "frames": 177,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Send an AI agent, and it has to scrape the page and guess.",
+      "note": null,
+      "picture": "An agent cursor chews raw HTML and returns a made-up project, struck through in red.",
+      "captions": [
+        {
+          "text": "Send an AI agent,",
+          "from": 9,
+          "to": 55
+        },
+        {
+          "text": "and it has to scrape the page",
+          "from": 55,
+          "to": 136
+        },
+        {
+          "text": "and guess.",
+          "from": 136,
+          "to": 159
+        }
+      ]
+    },
+    {
+      "id": "s06-one-script",
+      "component": "OneScript",
+      "from": 997,
+      "frames": 184,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "WebMCPlet adds the missing pieces. One script. The list itself doesn't change.",
+      "note": "nothing else changes",
+      "picture": null,
+      "captions": [
+        {
+          "text": "WebMCPlet adds the missing pieces.",
+          "from": 9,
+          "to": 67
+        },
+        {
+          "text": "One script.",
+          "from": 67,
+          "to": 90
+        },
+        {
+          "text": "The list itself doesn't change.",
+          "from": 90,
+          "to": 147
+        }
+      ]
+    },
+    {
+      "id": "s07-search",
+      "component": "Placeholder",
+      "from": 1181,
+      "frames": 166,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Visitors get a fast search, with filters from the list's own data.",
+      "note": null,
+      "picture": "The corner button opens the panel; \"video editor timeline\" returns results as you type.",
+      "captions": [
+        {
+          "text": "Visitors get a fast search,",
+          "from": 9,
+          "to": 67
+        },
+        {
+          "text": "with filters from the list's own data.",
+          "from": 67,
+          "to": 147
+        }
+      ]
+    },
+    {
+      "id": "s08-agent-tools",
+      "component": "AgentTools",
+      "from": 1347,
+      "frames": 345,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "And agents find tools right on the page, through WebMCP. They ask the list directly, and come back with answers from it, not from a guess.",
+      "note": "from the list, not a guess",
+      "picture": null,
+      "captions": [
+        {
+          "text": "And agents find tools right on the",
+          "from": 9,
+          "to": 90
+        },
+        {
+          "text": "page,",
+          "from": 90,
+          "to": 101
+        },
+        {
+          "text": "through WebMCP.",
+          "from": 101,
+          "to": 124
+        },
+        {
+          "text": "They ask the list directly,",
+          "from": 124,
+          "to": 182
+        },
+        {
+          "text": "and come back with answers from it,",
+          "from": 182,
+          "to": 263
+        },
+        {
+          "text": "not from a guess.",
+          "from": 263,
+          "to": 309
+        }
+      ]
+    },
+    {
+      "id": "s09-on-device",
+      "component": "Placeholder",
+      "from": 1692,
+      "frames": 270,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Never used an agent? Chrome's built-in model runs on your own device and uses the same tools. No account. No key.",
+      "note": null,
+      "picture": "A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.",
+      "captions": [
+        {
+          "text": "Never used an agent?",
+          "from": 9,
+          "to": 55
+        },
+        {
+          "text": "Chrome's built-in model runs on your own",
+          "from": 55,
+          "to": 136
+        },
+        {
+          "text": "device and uses the same tools.",
+          "from": 136,
+          "to": 205
+        },
+        {
+          "text": "No account.",
+          "from": 205,
+          "to": 228
+        },
+        {
+          "text": "No key.",
+          "from": 228,
+          "to": 251
+        }
+      ]
+    },
+    {
+      "id": "s10-end",
+      "component": "Placeholder",
+      "from": 1962,
+      "frames": 335,
+      "voice": null,
+      "voiceFrom": 9,
+      "estimated": true,
+      "vo": "Your Awesome List keeps what makes it great, and brings it to the agentic web. Try it on your list with one command.",
+      "note": null,
+      "picture": "The grid returns; each window gets its Search button. End card with repo URL and the try command.",
+      "captions": [
+        {
+          "text": "Your Awesome List keeps what makes it",
+          "from": 9,
+          "to": 90
+        },
+        {
+          "text": "great,",
+          "from": 90,
+          "to": 101
+        },
+        {
+          "text": "and brings it to the agentic web.",
+          "from": 101,
+          "to": 182
+        },
+        {
+          "text": "Try it on your list with one",
+          "from": 182,
+          "to": 263
+        },
+        {
+          "text": "command.",
+          "from": 263,
+          "to": 274
+        }
+      ]
+    }
+  ]
+}

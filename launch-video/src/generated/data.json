@@ -1,0 +1,1813 @@
+{
+  "generatedBy": "scripts/data.mjs",
+  "webmcpletRelease": "0.4.0",
+  "list": {
+    "title": "Awesome Open*",
+    "repo": "awesomeopen/awesome-open",
+    "revision": "97c4e44432f99749acfc15950728102157fbcdf8",
+    "pageUrl": "https://awesomeopen.github.io/awesome-open/",
+    "readmeSha256": "6bc1afb151a3e5a14c974b616b2e2c95e02e2ab7d77806583b9ecbb8cb9bdb4f",
+    "items": 604,
+    "sections": [
+      {
+        "id": "ai",
+        "title": "AI",
+        "items": 81,
+        "sample": [
+          {
+            "id": "github.com/minimax-ai/openagentcore",
+            "name": "OpenAgentCore",
+            "description": "Self-hosted implementation of the OpenAI Agents API with multiple agent harnesses.",
+            "url": "https://github.com/MiniMax-AI/OpenAgentCore",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/zeekk0/openamika",
+            "name": "OpenAmika",
+            "description": "AI companion with a Live2D avatar, voice and text conversations, persistent memory, and local or hosted language models.",
+            "url": "https://github.com/zeekk0/OpenAmika",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/rehan-remade/open-annie",
+            "name": "open-annie",
+            "description": "Browser-based 3D character that combines spoken AI conversations with model-directed facial expressions and gestures.",
+            "url": "https://github.com/rehan-remade/open-annie",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/optima-cityu/openarchevo",
+            "name": "OpenArchEvo",
+            "description": "Neural architecture search framework that combines LLM-written model programs with population-based evolution.",
+            "url": "https://github.com/Optima-CityU/OpenArchEvo",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/laion-ai/open-assistant",
+            "name": "OpenAssistant",
+            "description": "Chat assistant that handles tasks, interacts with external systems, and retrieves information.",
+            "url": "https://github.com/LAION-AI/Open-Assistant",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/hyunwoo137/openattention",
+            "name": "OpenAttention",
+            "description": "Sparse-attention implementation that combines selected key-value tokens with cluster proxies during language-model inference.",
+            "url": "https://github.com/hyunwoo137/OpenAttention",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/zai-org/open-autoglm",
+            "name": "Open-AutoGLM",
+            "description": "AI models and framework for phone automation.",
+            "url": "https://github.com/zai-org/Open-AutoGLM",
+            "sections": [
+              "ai"
+            ]
+          },
+          {
+            "id": "github.com/copilotkit/openbot",
+            "name": "OpenBot",
+            "description": "Self-hostable workspace for AI coworkers with browsers, files, tools, and interactive results.",
+            "url": "https://github.com/CopilotKit/OpenBot",
+            "sections": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dev-tools",
+        "title": "Dev Tools",
+        "items": 61,
+        "sample": [
+          {
+            "id": "github.com/anomalyco/opencode",
+            "name": "OpenCode",
+            "description": "AI coding agent for the terminal.",
+            "url": "https://github.com/anomalyco/opencode",
+            "sections": [
+              "ai",
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/openhands/openhands",
+            "name": "OpenHands",
+            "description": "AI agents for software development.",
+            "url": "https://github.com/OpenHands/OpenHands",
+            "sections": [
+              "ai",
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/openresponses/openresponses",
+            "name": "Open Responses",
+            "description": "Specification and compliance-testing tools for interoperable language-model APIs, including streaming responses and tool calls.",
+            "url": "https://github.com/openresponses/openresponses",
+            "sections": [
+              "ai",
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/mvschwarz/openrig",
+            "name": "OpenRig",
+            "description": "Local system for coordinating AI coding agents in persistent teams with shared context, messaging, and terminal-based management.",
+            "url": "https://github.com/mvschwarz/openrig",
+            "sections": [
+              "ai",
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "openrouter.ai/docs/quickstart",
+            "name": "OpenRouter",
+            "description": "Unified API for accessing language models from multiple providers.",
+            "url": "https://openrouter.ai/docs/quickstart",
+            "sections": [
+              "ai",
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/sindresorhus/open",
+            "name": "open",
+            "description": "Node.js library for opening URLs, files, and applications across operating systems.",
+            "url": "https://github.com/sindresorhus/open",
+            "sections": [
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/cypherstack/openalias",
+            "name": "openalias",
+            "description": "Dart library for parsing OpenAlias records and resolving recipients with locally validated DNSSEC.",
+            "url": "https://github.com/cypherstack/openalias",
+            "sections": [
+              "dev-tools"
+            ]
+          },
+          {
+            "id": "github.com/openapitools/openapi-generator",
+            "name": "OpenAPI Generator",
+            "description": "Generate client libraries, server stubs, and documentation from OpenAPI specifications.",
+            "url": "https://github.com/OpenAPITools/openapi-generator",
+            "sections": [
+              "dev-tools"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "infrastructure",
+        "title": "Infrastructure",
+        "items": 33,
+        "sample": [
+          {
+            "id": "github.com/openbao/openbao",
+            "name": "OpenBao",
+            "description": "Manage, store, and distribute secrets, certificates, and encryption keys.",
+            "url": "https://github.com/openbao/openbao",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/openchoreo/openchoreo",
+            "name": "OpenChoreo",
+            "description": "Internal developer platform for Kubernetes.",
+            "url": "https://github.com/openchoreo/openchoreo",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/open-cluster-management-io/ocm",
+            "name": "Open Cluster Management",
+            "description": "Manage applications and workloads across Kubernetes clusters.",
+            "url": "https://github.com/open-cluster-management-io/ocm",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/elliothux/open-compute",
+            "name": "open-compute",
+            "description": "Self-hosted platform for Cloudflare Workers-compatible applications with storage, queues, workflows, and scheduled tasks.",
+            "url": "https://github.com/elliothux/open-compute",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/opencost/opencost",
+            "name": "OpenCost",
+            "description": "Monitor Kubernetes workload and cloud costs.",
+            "url": "https://github.com/opencost/opencost",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/coastalwebdesigns/opendocker",
+            "name": "OpenDocker",
+            "description": "Read-only terminal interface for viewing Docker containers, streaming logs, and inspecting images and volumes.",
+            "url": "https://github.com/coastalwebdesigns/opendocker",
+            "sections": [
+              "infrastructure"
+            ]
+          },
+          {
+            "id": "github.com/openebs/openebs",
+            "name": "OpenEBS",
+            "description": "Persistent storage for stateful applications on Kubernetes.",
+            "url": "https://github.com/openebs/openebs",
+            "sections": [
+              "infrastructure",
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/openelb/openelb",
+            "name": "OpenELB",
+            "description": "Load balancer for Kubernetes in bare-metal, edge, and virtualized environments.",
+            "url": "https://github.com/openelb/openelb",
+            "sections": [
+              "infrastructure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dbs-search",
+        "title": "DBs & Search",
+        "items": 12,
+        "sample": [
+          {
+            "id": "github.com/opensearch-project/opensearch",
+            "name": "OpenSearch",
+            "description": "Distributed search and analytics engine with a REST API.",
+            "url": "https://github.com/opensearch-project/OpenSearch",
+            "sections": [
+              "infrastructure",
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/apache/opendal",
+            "name": "OpenDAL",
+            "description": "Data access library with a unified interface to storage services.",
+            "url": "https://github.com/apache/opendal",
+            "sections": [
+              "dbs-search",
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/opendatadiscovery/odd-platform",
+            "name": "OpenDataDiscovery Platform",
+            "description": "Data catalog and observability platform with lineage, quality monitoring, metadata management, and collaboration.",
+            "url": "https://github.com/opendatadiscovery/odd-platform",
+            "sections": [
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/opengauss-mirror/opengauss-server",
+            "name": "openGauss",
+            "description": "Relational database management system.",
+            "url": "https://github.com/opengauss-mirror/openGauss-server",
+            "sections": [
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/opengemini/opengemini",
+            "name": "openGemini",
+            "description": "Distributed time-series database.",
+            "url": "https://github.com/openGemini/openGemini",
+            "sections": [
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/openlineage/openlineage",
+            "name": "OpenLineage",
+            "description": "Libraries and integrations for collecting data-lineage metadata.",
+            "url": "https://github.com/OpenLineage/OpenLineage",
+            "sections": [
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/openlookeng/hetu-core",
+            "name": "openLooKeng",
+            "description": "SQL analytics engine for querying distributed data sources.",
+            "url": "https://github.com/openlookeng/hetu-core",
+            "sections": [
+              "dbs-search"
+            ]
+          },
+          {
+            "id": "github.com/open-metadata/openmetadata",
+            "name": "OpenMetadata",
+            "description": "Data catalog and metadata platform for discovery and governance.",
+            "url": "https://github.com/open-metadata/OpenMetadata",
+            "sections": [
+              "dbs-search",
+              "knowledge"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "items": 20,
+        "sample": [
+          {
+            "id": "openbox.ai",
+            "name": "OpenBox",
+            "description": "Runtime governance platform for monitoring AI-agent actions and enforcing identity, authorization, and policy checks.",
+            "url": "https://www.openbox.ai/",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "github.com/thinkst/opencanary",
+            "name": "OpenCanary",
+            "description": "Modular network honeypot.",
+            "url": "https://github.com/thinkst/opencanary",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "infradead.org/openconnect",
+            "name": "OpenConnect",
+            "description": "Multi-protocol SSL VPN client.",
+            "url": "https://www.infradead.org/openconnect",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "github.com/opencti-platform/opencti",
+            "name": "OpenCTI",
+            "description": "Cyber threat intelligence platform.",
+            "url": "https://github.com/OpenCTI-Platform/opencti",
+            "sections": [
+              "security",
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/openfheorg/openfhe-development",
+            "name": "OpenFHE",
+            "description": "C++ library for computing on encrypted data with fully homomorphic encryption and multiparty extensions.",
+            "url": "https://github.com/openfheorg/openfhe-development",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "github.com/opengrep/opengrep",
+            "name": "Opengrep",
+            "description": "Static analysis engine for finding code patterns and security vulnerabilities.",
+            "url": "https://github.com/opengrep/opengrep",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "github.com/open-keychain/open-keychain",
+            "name": "OpenKeychain",
+            "description": "OpenPGP encryption and key management for Android.",
+            "url": "https://github.com/open-keychain/open-keychain",
+            "sections": [
+              "security"
+            ]
+          },
+          {
+            "id": "github.com/openpgpjs/openpgpjs",
+            "name": "OpenPGP.js",
+            "description": "OpenPGP implementation for JavaScript.",
+            "url": "https://github.com/openpgpjs/openpgpjs",
+            "sections": [
+              "security"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "networking",
+        "title": "Networking",
+        "items": 20,
+        "sample": [
+          {
+            "id": "github.com/openvpn/openvpn",
+            "name": "OpenVPN",
+            "description": "VPN daemon for encrypted network tunnels.",
+            "url": "https://github.com/OpenVPN/openvpn",
+            "sections": [
+              "security",
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/open5gs/open5gs",
+            "name": "Open5GS",
+            "description": "Implementation of 5G Core and LTE evolved packet core networks.",
+            "url": "https://github.com/open5gs/open5gs",
+            "sections": [
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/vernesong/openclash",
+            "name": "OpenClash",
+            "description": "Mihomo (Clash) client for rule-based proxy routing on OpenWrt.",
+            "url": "https://github.com/vernesong/OpenClash",
+            "sections": [
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/trusteddomainproject/opendkim",
+            "name": "OpenDKIM",
+            "description": "DKIM library and mail filter for signing and verifying email.",
+            "url": "https://github.com/trusteddomainproject/OpenDKIM",
+            "sections": [
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/trusteddomainproject/opendmarc",
+            "name": "OpenDMARC",
+            "description": "DMARC library and mail filter for email authentication.",
+            "url": "https://github.com/trusteddomainproject/OpenDMARC",
+            "sections": [
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/igniterealtime/openfire",
+            "name": "Openfire",
+            "description": "XMPP server for real-time messaging.",
+            "url": "https://github.com/igniterealtime/Openfire",
+            "sections": [
+              "networking",
+              "socials"
+            ]
+          },
+          {
+            "id": "openldap.org/software",
+            "name": "OpenLDAP",
+            "description": "LDAP directory software suite.",
+            "url": "https://www.openldap.org/software",
+            "sections": [
+              "networking"
+            ]
+          },
+          {
+            "id": "github.com/ofgrenudo/opennac",
+            "name": "openNAC",
+            "description": "Network-access-control development stack with FreeRADIUS, PostgreSQL, and Active Directory integration.",
+            "url": "https://github.com/ofgrenudo/openNAC",
+            "sections": [
+              "networking"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "productivity",
+        "title": "Productivity",
+        "items": 43,
+        "sample": [
+          {
+            "id": "github.com/openboard-org/openboard",
+            "name": "OpenBoard",
+            "description": "Interactive whiteboard for classrooms.",
+            "url": "https://github.com/OpenBoard-org/OpenBoard",
+            "sections": [
+              "productivity",
+              "education"
+            ]
+          },
+          {
+            "id": "opencal.link",
+            "name": "OpenCal",
+            "description": "Scheduling service that combines calendar availability into a shareable link for arranging meetings.",
+            "url": "https://opencal.link/",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/prasanthsasikumar/openclicky",
+            "name": "OpenClicky",
+            "description": "macOS dictation and voice companion with screen-aware answers and task handoff to a Codex agent.",
+            "url": "https://github.com/prasanthsasikumar/openclicky",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/ganeshmshetty/openclip",
+            "name": "OpenClip",
+            "description": "Programmable text utility for macOS.",
+            "url": "https://github.com/ganeshmshetty/openclip",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/chrisglaske/opendeck",
+            "name": "OpenDeck",
+            "description": "Browser-based presentation editor with local storage, slide templates, and standalone HTML export.",
+            "url": "https://github.com/chrisglaske/opendeck",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/corentinravoux/opendeck",
+            "name": "opendeck",
+            "description": "Local slide editor with visual layout controls, image management, version history, and HTML or PDF export.",
+            "url": "https://github.com/corentinravoux/opendeck",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/hkumarsaikia/opendictate",
+            "name": "OpenDictate",
+            "description": "Linux voice dictation with local Whisper transcription and cloud AI providers.",
+            "url": "https://github.com/hkumarsaikia/OpenDictate",
+            "sections": [
+              "productivity"
+            ]
+          },
+          {
+            "id": "github.com/simonliu-ai-product/open-doc",
+            "name": "open-doc",
+            "description": "React-based document framework with paginated layouts, outlines, tables of contents, and PDF export.",
+            "url": "https://github.com/simonliu-ai-product/open-doc",
+            "sections": [
+              "productivity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "commerce",
+        "title": "Commerce",
+        "items": 29,
+        "sample": [
+          {
+            "id": "github.com/opf/openproject",
+            "name": "OpenProject",
+            "description": "Project and portfolio management with Gantt charts, issue tracking, and agile planning.",
+            "url": "https://github.com/opf/openproject",
+            "sections": [
+              "productivity",
+              "commerce"
+            ]
+          },
+          {
+            "id": "github.com/opensignlabs/opensign",
+            "name": "OpenSign",
+            "description": "Document signing and electronic signature workflows.",
+            "url": "https://github.com/OpenSignLabs/OpenSign",
+            "sections": [
+              "productivity",
+              "commerce"
+            ]
+          },
+          {
+            "id": "github.com/xenetdev/openaeo",
+            "name": "OpenAEO",
+            "description": "Tracks brand mentions and citations across AI-generated answers and audits websites for AI crawler visibility.",
+            "url": "https://github.com/XenetDev/openaeo",
+            "sections": [
+              "commerce"
+            ]
+          },
+          {
+            "id": "github.com/openboxes/openboxes",
+            "name": "OpenBoxes",
+            "description": "Warehouse inventory and stock movement management for healthcare facilities.",
+            "url": "https://github.com/openboxes/openboxes",
+            "sections": [
+              "commerce",
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/krunalcodes/opencadence",
+            "name": "OpenCadence",
+            "description": "Web and API scaffolds for a self-hosted email marketing and outreach application; sending features are planned.",
+            "url": "https://github.com/krunalcodes/OpenCadence",
+            "sections": [
+              "commerce"
+            ]
+          },
+          {
+            "id": "github.com/opencart/opencart",
+            "name": "OpenCart",
+            "description": "PHP shopping cart and online store platform.",
+            "url": "https://github.com/opencart/opencart",
+            "sections": [
+              "commerce"
+            ]
+          },
+          {
+            "id": "github.com/opencfp/opencfp",
+            "name": "OpenCFP",
+            "description": "Conference talk submission system.",
+            "url": "https://github.com/opencfp/opencfp",
+            "sections": [
+              "commerce"
+            ]
+          },
+          {
+            "id": "openconcerto.org",
+            "name": "OpenConcerto",
+            "description": "Business management software for sales, purchasing, inventory, and accounting.",
+            "url": "https://www.openconcerto.org",
+            "sections": [
+              "commerce"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "title": "Knowledge",
+        "items": 23,
+        "sample": [
+          {
+            "id": "github.com/lfnovo/open-notebook",
+            "name": "Open Notebook",
+            "description": "NotebookLM-style research notebook with flexible model support.",
+            "url": "https://github.com/lfnovo/open-notebook",
+            "sections": [
+              "ai",
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/open-metadata/openmetadata",
+            "name": "OpenMetadata",
+            "description": "Data catalog and metadata platform for discovery and governance.",
+            "url": "https://github.com/open-metadata/OpenMetadata",
+            "sections": [
+              "dbs-search",
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/opencti-platform/opencti",
+            "name": "OpenCTI",
+            "description": "Cyber threat intelligence platform.",
+            "url": "https://github.com/OpenCTI-Platform/opencti",
+            "sections": [
+              "security",
+              "knowledge"
+            ]
+          },
+          {
+            "id": "opentodolist.rpdev.net",
+            "name": "OpenTodoList",
+            "description": "Tasks, notes, images, and recipes with local storage and optional synchronization.",
+            "url": "https://opentodolist.rpdev.net",
+            "sections": [
+              "productivity",
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/adamsilverstein/open-ancestry",
+            "name": "open-ancestry",
+            "description": "Local family-tree application for importing, browsing, searching, editing, and exporting GEDCOM records.",
+            "url": "https://github.com/adamsilverstein/open-ancestry",
+            "sections": [
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/techjiang/openblog",
+            "name": "OpenBlog",
+            "description": "PHP blogging system with article, category, tag, comment, media, and site administration.",
+            "url": "https://github.com/techjiang/OpenBlog",
+            "sections": [
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/evan-buss/openbooks",
+            "name": "openbooks",
+            "description": "Web and command-line interfaces for searching and downloading ebooks over IRC.",
+            "url": "https://github.com/evan-buss/openbooks",
+            "sections": [
+              "knowledge"
+            ]
+          },
+          {
+            "id": "github.com/alkacon/opencms-core",
+            "name": "OpenCms",
+            "description": "Java content management system.",
+            "url": "https://github.com/alkacon/opencms-core",
+            "sections": [
+              "knowledge"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "socials",
+        "title": "Socials",
+        "items": 18,
+        "sample": [
+          {
+            "id": "github.com/igniterealtime/openfire",
+            "name": "Openfire",
+            "description": "XMPP server for real-time messaging.",
+            "url": "https://github.com/igniterealtime/Openfire",
+            "sections": [
+              "networking",
+              "socials"
+            ]
+          },
+          {
+            "id": "github.com/opensips/opensips",
+            "name": "OpenSIPS",
+            "description": "SIP server for voice and real-time communications.",
+            "url": "https://github.com/OpenSIPS/opensips",
+            "sections": [
+              "networking",
+              "socials"
+            ]
+          },
+          {
+            "id": "github.com/open-chat-labs/open-chat",
+            "name": "OpenChat",
+            "description": "Chat application running on the Internet Computer.",
+            "url": "https://github.com/open-chat-labs/open-chat",
+            "sections": [
+              "socials"
+            ]
+          },
+          {
+            "id": "git.opengrind.org/open-grind/open-grind",
+            "name": "Open Grind",
+            "description": "Cross-platform unofficial client for Grindr.",
+            "url": "https://git.opengrind.org/open-grind/open-grind",
+            "sections": [
+              "socials"
+            ]
+          },
+          {
+            "id": "github.com/openimsdk/open-im-server",
+            "name": "OpenIM",
+            "description": "Instant messaging server and infrastructure for chat applications.",
+            "url": "https://github.com/openimsdk/open-im-server",
+            "sections": [
+              "socials"
+            ]
+          },
+          {
+            "id": "github.com/solucetechnologies/openmailbox",
+            "name": "Open Mailbox",
+            "description": "Email client for iOS and Android with a unified inbox and direct IMAP and SMTP connections to mail providers.",
+            "url": "https://github.com/SoluceTechnologies/openmailbox",
+            "sections": [
+              "socials"
+            ]
+          },
+          {
+            "id": "openmeet.net",
+            "name": "OpenMeet",
+            "description": "Community platform for creating groups, organizing events, and managing attendance.",
+            "url": "https://openmeet.net/",
+            "sections": [
+              "socials"
+            ]
+          },
+          {
+            "id": "openmeetings.apache.org",
+            "name": "OpenMeetings",
+            "description": "Video conferencing, instant messaging, shared whiteboards, and document collaboration.",
+            "url": "https://openmeetings.apache.org",
+            "sections": [
+              "socials"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "creative",
+        "title": "Creative",
+        "items": 63,
+        "sample": [
+          {
+            "id": "github.com/obsproject/obs-studio",
+            "name": "OBS Studio",
+            "description": "Live streaming and screen recording.",
+            "url": "https://github.com/obsproject/obs-studio",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "github.com/kcat/openal-soft",
+            "name": "OpenAL Soft",
+            "description": "Cross-platform implementation of the OpenAL 3D audio API.",
+            "url": "https://github.com/kcat/openal-soft",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "openart.ai",
+            "name": "OpenArt",
+            "description": "Hosted AI platform for generating and editing images and videos, with reusable characters and multi-model creative workflows.",
+            "url": "https://openart.ai/",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "github.com/assimp/assimp",
+            "name": "Open Asset Import Library",
+            "description": "C and C++ library for importing, exporting, and post-processing 3D models through a shared scene representation.",
+            "url": "https://github.com/assimp/assimp",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "openaudible.org",
+            "name": "OpenAudible",
+            "description": "Desktop audiobook manager for downloading, organizing, playing, and converting Audible libraries.",
+            "url": "https://openaudible.org",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "github.com/gptchatly/openbrender",
+            "name": "OpenBRender",
+            "description": "Browser-based scientific figure editor with vector artwork, editable charts, statistical comparisons, portable projects, and image and PDF export.",
+            "url": "https://github.com/GPTchatly/OpenBRender",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "github.com/icosa-foundation/open-brush",
+            "name": "Open Brush",
+            "description": "Virtual reality painting application descended from Tilt Brush.",
+            "url": "https://github.com/icosa-foundation/open-brush",
+            "sections": [
+              "creative"
+            ]
+          },
+          {
+            "id": "opencamera.org.uk",
+            "name": "Open Camera",
+            "description": "Android camera application with manual controls, RAW capture, HDR, panoramas, and video recording.",
+            "url": "https://opencamera.org.uk/",
+            "sections": [
+              "creative"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gaming",
+        "title": "Gaming",
+        "items": 44,
+        "sample": [
+          {
+            "id": "github.com/sfttech/openage",
+            "name": "openage",
+            "description": "Reimplementation of the Genie engine used by Age of Empires games.",
+            "url": "https://github.com/SFTtech/openage",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/openapoc/openapoc",
+            "name": "OpenApoc",
+            "description": "Reimplementation of the X-COM: Apocalypse engine.",
+            "url": "https://github.com/OpenApoc/OpenApoc",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/openarena/engine",
+            "name": "OpenArena",
+            "description": "Arena shooter engine based on ioquake3.",
+            "url": "https://github.com/OpenArena/engine",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/dcurrent/openbor",
+            "name": "OpenBOR",
+            "description": "Sprite-based engine for side-scrolling games.",
+            "url": "https://github.com/DCurrent/openbor",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/leezer3/openbve",
+            "name": "OpenBVE",
+            "description": "Train-driving simulator with 3D cabs and detailed vehicle physics.",
+            "url": "https://github.com/leezer3/OpenBVE",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/ultimabear/openchaos",
+            "name": "OpenChaos",
+            "description": "Modernized Urban Chaos game engine for Windows, macOS, and Linux, requiring the original game's data.",
+            "url": "https://github.com/UltimaBeaR/OpenChaos",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/openclonk/openclonk",
+            "name": "OpenClonk",
+            "description": "Multiplayer action game featuring small, nimble humanoids.",
+            "url": "https://github.com/openclonk/openclonk",
+            "sections": [
+              "gaming"
+            ]
+          },
+          {
+            "id": "github.com/attilatorda/open-codenames",
+            "name": "Open Codenames",
+            "description": "Picture-based Codenames game for Windows and browsers with language-model teammates and opponents.",
+            "url": "https://github.com/attilatorda/open-codenames",
+            "sections": [
+              "gaming"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "Hardware",
+        "items": 34,
+        "sample": [
+          {
+            "id": "github.com/open62541/open62541",
+            "name": "open62541",
+            "description": "C implementation of OPC UA for industrial clients and servers.",
+            "url": "https://github.com/open62541/open62541",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/a-funk/open-appleremote",
+            "name": "open-appleremote",
+            "description": "Python tools for decoding first-generation Apple Siri Remote touch, button, and gesture input on Linux.",
+            "url": "https://github.com/a-funk/open-appleremote",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/cpc/openasip",
+            "name": "OpenASIP",
+            "description": "Toolset for designing and programming customized instruction-set processors and generating processor RTL.",
+            "url": "https://github.com/cpc/openasip",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/openbionics/prosthetic-hands",
+            "name": "OpenBionics",
+            "description": "Arduino control software and MATLAB kinematics for prosthetic hands.",
+            "url": "https://github.com/OpenBionics/Prosthetic-Hands",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/ob-f/openbot",
+            "name": "OpenBot",
+            "description": "Smartphone-powered robotics with person following and autonomous navigation.",
+            "url": "https://github.com/ob-f/OpenBot",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/opencarlink-cmd/opencarlink",
+            "name": "OpenCarLink",
+            "description": "Early-development Android car head-unit app for phone projection and screen-mirroring protocols.",
+            "url": "https://github.com/opencarlink-cmd/OpenCarLink",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/petoicamp/opencat-quadruped-robot",
+            "name": "OpenCat",
+            "description": "Framework for building and programming quadruped robots.",
+            "url": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot",
+            "sections": [
+              "hardware"
+            ]
+          },
+          {
+            "id": "github.com/janri3d/opendashboard",
+            "name": "OpenDashboard",
+            "description": "Android car-head-unit dashboard and launcher with app tiles, radio controls, and vehicle-data integrations.",
+            "url": "https://github.com/JanRi3D/OpenDashboard",
+            "sections": [
+              "hardware"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "science",
+        "title": "Science",
+        "items": 48,
+        "sample": [
+          {
+            "id": "github.com/isl-org/open3d",
+            "name": "Open3D",
+            "description": "C++ and Python library for processing, reconstructing, and visualizing 3D data.",
+            "url": "https://github.com/isl-org/Open3D",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/openbabel/openbabel",
+            "name": "Open Babel",
+            "description": "Convert, search, and analyze chemical data.",
+            "url": "https://github.com/openbabel/openbabel",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/openmathlib/openblas",
+            "name": "OpenBLAS",
+            "description": "Optimized Basic Linear Algebra Subprograms library.",
+            "url": "https://github.com/OpenMathLib/OpenBLAS",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/hakanseven12/opencadstudio",
+            "name": "Open CAD Studio",
+            "description": "Desktop and browser application for 2D drafting and 3D modeling with DWG and DXF support.",
+            "url": "https://github.com/HakanSeven12/OpenCADStudio",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/laurent512/opencalque",
+            "name": "OpenCalque",
+            "description": "Desktop and web editor for 2D architectural floor plans, with a command-line interface and JSON documents.",
+            "url": "https://github.com/laurent512/opencalque",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/open-cascade-sas/occt",
+            "name": "Open CASCADE Technology",
+            "description": "Libraries for 3D modeling, CAD data exchange, and visualization.",
+            "url": "https://github.com/Open-Cascade-SAS/OCCT",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/openchemistry/openchemistry",
+            "name": "Open Chemistry",
+            "description": "Libraries and applications for exploring and generating chemical data.",
+            "url": "https://github.com/OpenChemistry/openchemistry",
+            "sections": [
+              "science"
+            ]
+          },
+          {
+            "id": "github.com/opencmiss/cm",
+            "name": "OpenCMISS",
+            "description": "Finite-element modeling environment for bioengineering.",
+            "url": "https://github.com/OpenCMISS/cm",
+            "sections": [
+              "science"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "maps",
+        "title": "Maps",
+        "items": 14,
+        "sample": [
+          {
+            "id": "github.com/bpinheiroms/open-apuracao-brazil",
+            "name": "open-apuracao-brazil",
+            "description": "Interactive map and dashboard for simulated Brazilian election counts by state, municipality, and electoral zone.",
+            "url": "https://github.com/bpinheiroms/open-apuracao-brazil",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "opencagedata.com",
+            "name": "OpenCage Geocoding API",
+            "description": "Hosted API for converting addresses and place names to coordinates and coordinates to place descriptions.",
+            "url": "https://opencagedata.com/",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "github.com/opencpn/opencpn",
+            "name": "OpenCPN",
+            "description": "Marine chart plotting and navigation.",
+            "url": "https://github.com/OpenCPN/OpenCPN",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "github.com/opendatacube/datacube-core",
+            "name": "Open Data Cube",
+            "description": "Analyze continental-scale Earth observation data over time.",
+            "url": "https://github.com/opendatacube/datacube-core",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "github.com/opendronemap/odm",
+            "name": "OpenDroneMap",
+            "description": "Generate maps, point clouds, and 3D models from aerial imagery.",
+            "url": "https://github.com/OpenDroneMap/ODM",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "openjump.org",
+            "name": "OpenJUMP",
+            "description": "Desktop GIS for viewing, editing, and analyzing geographic geometry and attribute data.",
+            "url": "https://openjump.org",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "github.com/openlayers/openlayers",
+            "name": "OpenLayers",
+            "description": "JavaScript library for interactive web maps.",
+            "url": "https://github.com/openlayers/openlayers",
+            "sections": [
+              "maps"
+            ]
+          },
+          {
+            "id": "github.com/openmaptiles/openmaptiles",
+            "name": "OpenMapTiles",
+            "description": "Generate vector map tiles from OpenStreetMap data.",
+            "url": "https://github.com/openmaptiles/openmaptiles",
+            "sections": [
+              "maps"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "title": "Education",
+        "items": 14,
+        "sample": [
+          {
+            "id": "github.com/akariasai/openscholar",
+            "name": "OpenScholar",
+            "description": "Retrieval-augmented language-model pipeline that searches scientific papers and synthesizes source-grounded answers.",
+            "url": "https://github.com/AkariAsai/OpenScholar",
+            "sections": [
+              "ai",
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/openrefine/openrefine",
+            "name": "OpenRefine",
+            "description": "Clean, transform, and improve messy data.",
+            "url": "https://github.com/OpenRefine/OpenRefine",
+            "sections": [
+              "dbs-search",
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/openboard-org/openboard",
+            "name": "OpenBoard",
+            "description": "Interactive whiteboard for classrooms.",
+            "url": "https://github.com/OpenBoard-org/OpenBoard",
+            "sections": [
+              "productivity",
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/openedx/openedx-platform",
+            "name": "Open edX",
+            "description": "Learning management system and course authoring platform.",
+            "url": "https://github.com/openedx/openedx-platform",
+            "sections": [
+              "knowledge",
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/openolat/openolat",
+            "name": "OpenOlat",
+            "description": "Learning management system.",
+            "url": "https://github.com/OpenOLAT/OpenOLAT",
+            "sections": [
+              "knowledge",
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/openchoice-team/openliterature",
+            "name": "OpenChoice",
+            "description": "Modular academic-literature discovery and reading tools with research maps, PDF annotations, and AI-assisted cross-document questions.",
+            "url": "https://github.com/openchoice-team/OpenLiterature",
+            "sections": [
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/pkp/ojs",
+            "name": "Open Journal Systems",
+            "description": "Manage and publish scholarly journals.",
+            "url": "https://github.com/pkp/ojs",
+            "sections": [
+              "education"
+            ]
+          },
+          {
+            "id": "github.com/codeyourweb/openlearn",
+            "name": "OpenLearn",
+            "description": "Self-hosted learning platform with shared wikis, quizzes, revision cards, branching stories, and live sessions.",
+            "url": "https://github.com/codeyourweb/openlearn",
+            "sections": [
+              "education"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "health",
+        "title": "Health",
+        "items": 14,
+        "sample": [
+          {
+            "id": "github.com/openboxes/openboxes",
+            "name": "OpenBoxes",
+            "description": "Warehouse inventory and stock movement management for healthcare facilities.",
+            "url": "https://github.com/openboxes/openboxes",
+            "sections": [
+              "commerce",
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/openclinica/openclinica",
+            "name": "OpenClinica",
+            "description": "Electronic data capture and clinical trial data management.",
+            "url": "https://github.com/OpenClinica/OpenClinica",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "opendental.com",
+            "name": "Open Dental",
+            "description": "Dental practice management software.",
+            "url": "https://www.opendental.com",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/digi-uw/openelis-global-2",
+            "name": "OpenELIS Global",
+            "description": "Laboratory information system for clinical and public-health labs.",
+            "url": "https://github.com/DIGI-UW/OpenELIS-Global-2",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/openemr/openemr",
+            "name": "OpenEMR",
+            "description": "Electronic health records and medical practice management.",
+            "url": "https://github.com/openemr/openemr",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/duartesantos8/opengym",
+            "name": "openGym",
+            "description": "Self-hosted workout and body-weight tracker with routine planning, guided workouts, and progress charts.",
+            "url": "https://github.com/DuarteSantos8/openGym",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "github.com/informatici/openhospital",
+            "name": "Open Hospital",
+            "description": "Hospital health information management system.",
+            "url": "https://github.com/informatici/openhospital",
+            "sections": [
+              "health"
+            ]
+          },
+          {
+            "id": "openimis.org",
+            "name": "openIMIS",
+            "description": "Manage health financing and social protection programs.",
+            "url": "https://www.openimis.org",
+            "sections": [
+              "health"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "os-firmware",
+        "title": "OS & Firmware",
+        "items": 18,
+        "sample": [
+          {
+            "id": "github.com/openwrt/openwrt",
+            "name": "OpenWrt",
+            "description": "Linux operating system for routers and other embedded devices.",
+            "url": "https://github.com/openwrt/openwrt",
+            "sections": [
+              "networking",
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/openhandheldcollective/openabl",
+            "name": "OpenABL",
+            "description": "Graphical boot menu and Linux boot support built into Qualcomm's Android bootloader for handheld devices.",
+            "url": "https://github.com/OpenHandheldCollective/OpenABL",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/openamp/open-amp",
+            "name": "OpenAMP",
+            "description": "Framework for asymmetric multiprocessing and interprocessor communication.",
+            "url": "https://github.com/OpenAMP/open-amp",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/openbmc/openbmc",
+            "name": "OpenBMC",
+            "description": "Linux distribution for hardware management controllers.",
+            "url": "https://github.com/openbmc/openbmc",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "openbsd.org",
+            "name": "OpenBSD",
+            "description": "Unix-like operating system emphasizing portability, correctness, and security.",
+            "url": "https://www.openbsd.org",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/acidanthera/opencorepkg",
+            "name": "OpenCore",
+            "description": "Bootloader and UEFI support libraries.",
+            "url": "https://github.com/acidanthera/OpenCorePkg",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/opendisplay/firmware",
+            "name": "OpenDisplay",
+            "description": "Firmware and tools for Bluetooth Low Energy e-paper displays using nRF52840 and ESP32 boards.",
+            "url": "https://github.com/OpenDisplay/Firmware",
+            "sections": [
+              "os-firmware"
+            ]
+          },
+          {
+            "id": "github.com/openelec/openelec.tv",
+            "name": "OpenELEC",
+            "description": "Embedded Linux distribution for Kodi media centers.",
+            "url": "https://github.com/OpenELEC/OpenELEC.tv",
+            "sections": [
+              "os-firmware"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "title": "Home",
+        "items": 9,
+        "sample": [
+          {
+            "id": "github.com/tbnobody/opendtu",
+            "name": "OpenDTU",
+            "description": "ESP32 software for monitoring solar microinverters.",
+            "url": "https://github.com/tbnobody/OpenDTU",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "openhab.org",
+            "name": "openHAB",
+            "description": "Vendor-neutral home automation platform.",
+            "url": "https://www.openhab.org",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/haswitchplate/openhasp",
+            "name": "openHASP",
+            "description": "Customizable touchscreen controls for home automation over MQTT.",
+            "url": "https://github.com/HASwitchPlate/openHASP",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/openlightingproject/ola",
+            "name": "Open Lighting Architecture",
+            "description": "Framework for controlling entertainment lighting equipment.",
+            "url": "https://github.com/OpenLightingProject/ola",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/hzdavy/openmijia",
+            "name": "OpenMijia",
+            "description": "Unofficial Windows client for monitoring and controlling Xiaomi Mijia smart-home devices.",
+            "url": "https://github.com/HZDavy/OpenMijia",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/1technophile/openmqttgateway",
+            "name": "OpenMQTTGateway",
+            "description": "Bridge wireless devices and sensors to MQTT.",
+            "url": "https://github.com/1technophile/OpenMQTTGateway",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/openremote/openremote",
+            "name": "OpenRemote",
+            "description": "IoT platform for device management, automation, and analytics.",
+            "url": "https://github.com/openremote/openremote",
+            "sections": [
+              "home"
+            ]
+          },
+          {
+            "id": "github.com/opensprinkler/opensprinkler-firmware",
+            "name": "OpenSprinkler",
+            "description": "Irrigation-controller firmware for OpenSprinkler devices.",
+            "url": "https://github.com/OpenSprinkler/OpenSprinkler-Firmware",
+            "sections": [
+              "home"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finance",
+        "title": "Finance",
+        "items": 12,
+        "sample": [
+          {
+            "id": "github.com/openbankproject/obp-api",
+            "name": "Open Bank Project",
+            "description": "Banking API platform for accounts, transactions, payments, and financial data.",
+            "url": "https://github.com/OpenBankProject/OBP-API",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/openbq-org/openbb",
+            "name": "OpenBB",
+            "description": "Financial data platform for analysts, quants, and AI agents.",
+            "url": "https://github.com/openbq-org/OpenBB",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/pearshm2/openbell",
+            "name": "Openbell",
+            "description": "Web application for searching stocks, viewing prices and charts, and saving a personal stock dashboard.",
+            "url": "https://github.com/pearshm2/OpenBell",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/theaxelander/openbudgeteer",
+            "name": "OpenBudgeteer",
+            "description": "Personal budgeting application that allocates income and tracks spending using the bucket budgeting method.",
+            "url": "https://github.com/TheAxelander/OpenBudgeteer",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/longsurf-ai/openchart",
+            "name": "OpenChart",
+            "description": "Desktop market charting with custom indicators, alerts, and AI-agent research.",
+            "url": "https://github.com/longsurf-ai/openchart",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/opengamma/og-platform",
+            "name": "OpenGamma Platform",
+            "description": "Financial analytics and market-risk platform; discontinued predecessor to Strata.",
+            "url": "https://github.com/OpenGamma/OG-Platform",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/codexemmzy/openledger",
+            "name": "OpenLedger",
+            "description": "Early-stage double-entry ledger with PostgreSQL-backed accounts, transfer APIs, and deposit-webhook processing.",
+            "url": "https://github.com/CodexEmmzy/OpenLedger",
+            "sections": [
+              "finance"
+            ]
+          },
+          {
+            "id": "github.com/brandononchain/openoil",
+            "name": "OpenOil",
+            "description": "Research platform for analyzing crude-oil market data, news, and trading signals with multiple AI agents.",
+            "url": "https://github.com/brandononchain/OpenOil",
+            "sections": [
+              "finance"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Storage",
+        "items": 14,
+        "sample": [
+          {
+            "id": "github.com/openebs/openebs",
+            "name": "OpenEBS",
+            "description": "Persistent storage for stateful applications on Kubernetes.",
+            "url": "https://github.com/openebs/openebs",
+            "sections": [
+              "infrastructure",
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/openzfs/zfs",
+            "name": "OpenZFS",
+            "description": "ZFS filesystem and storage management for Linux and FreeBSD.",
+            "url": "https://github.com/openzfs/zfs",
+            "sections": [
+              "infrastructure",
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/apache/opendal",
+            "name": "OpenDAL",
+            "description": "Data access library with a unified interface to storage services.",
+            "url": "https://github.com/apache/opendal",
+            "sections": [
+              "dbs-search",
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/logiclabs-ou/openarchiver",
+            "name": "Open Archiver",
+            "description": "Self-hosted email archiving with mailbox ingestion, attachment indexing, and full-text search.",
+            "url": "https://github.com/LogicLabs-OU/OpenArchiver",
+            "sections": [
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/haguilar91/opencleaner",
+            "name": "OpenCleaner",
+            "description": "Disk-usage scanning and cleanup applications for Linux, macOS, Windows, and Android.",
+            "url": "https://github.com/Haguilar91/OpenCleaner",
+            "sections": [
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/opencloud-eu/opencloud",
+            "name": "OpenCloud",
+            "description": "File management, sharing, and collaboration platform.",
+            "url": "https://github.com/opencloud-eu/opencloud",
+            "sections": [
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/137137137/opendisk",
+            "name": "OpenDisk",
+            "description": "macOS disk-usage analyzer for finding large files and reclaiming storage space.",
+            "url": "https://github.com/137137137/OpenDisk",
+            "sections": [
+              "storage"
+            ]
+          },
+          {
+            "id": "github.com/openlistteam/openlist",
+            "name": "OpenList",
+            "description": "File browser with multiple storage backends, previews, and WebDAV access.",
+            "url": "https://github.com/OpenListTeam/OpenList",
+            "sections": [
+              "storage"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "other-awesome",
+        "title": "Other Awesome",
+        "items": 5,
+        "sample": [
+          {
+            "id": "github.com/kdeldycke/awesome-falsehood",
+            "name": "Awesome Falsehoods",
+            "description": "- Falsehoods programmers believe, organized by topic.",
+            "url": "https://github.com/kdeldycke/awesome-falsehood",
+            "sections": [
+              "other-awesome"
+            ]
+          },
+          {
+            "id": "open-awesome.com",
+            "name": "Open Awesome",
+            "description": "- Searchable hub of libraries, tools, and frameworks from GitHub Awesome Lists.",
+            "url": "https://open-awesome.com/",
+            "sections": [
+              "other-awesome"
+            ]
+          },
+          {
+            "id": "absurd.website/startup-archaeology",
+            "name": "Startup Archaelogy",
+            "description": "- Future startup ideas, excavated from science fiction.",
+            "url": "https://absurd.website/startup-archaeology/",
+            "sections": [
+              "other-awesome"
+            ]
+          },
+          {
+            "id": "github.com/sindresorhus/awesome-awesome-awesome-awesome",
+            "name": "awesome-awesome-awesome-awesome",
+            "description": "",
+            "url": "https://github.com/sindresorhus/awesome-awesome-awesome-awesome",
+            "sections": [
+              "other-awesome"
+            ]
+          },
+          {
+            "id": "github.com/paulhendricks/awesome-open",
+            "name": "Awesome Open",
+            "description": "",
+            "url": "https://github.com/paulhendricks/awesome-open",
+            "sections": [
+              "other-awesome"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tools": [
+    "list_sections",
+    "list_find",
+    "list_get"
+  ],
+  "queries": {
+    "timeline": {
+      "query": "video editor timeline",
+      "pagePhraseMatches": 0,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "video editor timeline"
+        }
+      },
+      "total": 4,
+      "items": [
+        {
+          "id": "github.com/yuno3311/openeditor",
+          "name": "Open Editor",
+          "description": "Windows video editor with multitrack timelines, transcript-based cutting, color and audio tools, and MCP control.",
+          "url": "https://github.com/yuno3311/OpenEditor",
+          "sections": [
+            "creative"
+          ]
+        },
+        {
+          "id": "github.com/openfilm/openfilm",
+          "name": "OpenFilm",
+          "description": "Local video-making toolkit with an HTML-based film format, timeline editor, rendering tools, and coding-agent integration.",
+          "url": "https://github.com/openfilm/openfilm",
+          "sections": [
+            "creative"
+          ]
+        },
+        {
+          "id": "github.com/augani/openreel-video",
+          "name": "OpenReel Video",
+          "description": "Browser and desktop video editor with multitrack timelines, captions, audio mixing, color tools, and effects.",
+          "url": "https://github.com/Augani/openreel-video",
+          "sections": [
+            "creative"
+          ]
+        },
+        {
+          "id": "github.com/bazodev/open-vids",
+          "name": "OpenVids",
+          "description": "Desktop video editor for macOS and Windows with AI agents for timeline editing, captions, motion graphics, audio, and render checks.",
+          "url": "https://github.com/bazodev/open-vids",
+          "sections": [
+            "creative"
+          ]
+        }
+      ]
+    }
+  }
+}
