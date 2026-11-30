@@ -60,3 +60,27 @@ test("leadingLink reads bold links and ignores text without one", () => {
   assert.deepEqual(leadingLink("**[Bold](https://x.example)** - d").name, "Bold");
   assert.equal(leadingLink("Plain text"), null);
 });
+
+test("formatting diagnostics keep legitimate names intact and identify review locations", () => {
+  const data = "## List\n- [Über 日本語 👩‍💻](https://one.example/) — فارسی\n- [Beta](https://two.example/) — Edit\u00ador";
+  const result = importMarkdown(data, {title: "Test", page_url: "https://catalog.example/"});
+  assert.equal(result.doc.items[0].name, "Über 日本語 👩‍💻");
+  assert.deepEqual(result.report, [{line: 3, reason: "Review formatting character", codepoint: "U+00AD"}]);
+});
+
+test("repeated headings receive stable unique ids within the input limits", () => {
+  const data = Array.from({length: 1000}, (_, i) => "## Tools\n- [Tool " + i + "](https://e.example/" + i + ")").join("\n");
+  const doc = importMarkdown(data, { title: "T", page_url: "https://e.example/" }).doc;
+  assert.equal(doc.sections.at(-1).id, "tools~1000");
+  assert.equal(doc.items.length, 1000);
+});
+
+test("structured input diagnostics identify the field while keeping its value private", () => {
+  const {documentWarnings} = require("../markdown.js");
+  const doc = {list:{title:"Library"}, sections:[], fields:{note:{display:"copy"}},
+    items:[{name:"A", aliases:["alph\u00ada"], fields:{note:"one; two"}}]};
+  assert.deepEqual(documentWarnings(doc), [
+    {path:"items[0].aliases", reason:"Review formatting character", codepoint:"U+00AD"},
+    {path:"items[0].fields.note", reason:"Review copy field syntax"}
+  ]);
+});

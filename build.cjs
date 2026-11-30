@@ -17,7 +17,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { validate, RELEASE } = require("./webmcplet.js");
-const { importMarkdown } = require("./markdown.js");
+const { importMarkdown, readSource, documentWarnings } = require("./markdown.js");
 
 function options(args) {
   const out = { positional: [] };
@@ -60,7 +60,7 @@ if (command === "markdown") {
   if (opts["source-revision"]) list.source_revision = opts["source-revision"];
   if (opts.license) list.license = opts.license;
   const tree = checkout(source);
-  const { doc, counts, report } = importMarkdown(tree ? tree.markdown : fs.readFileSync(source, "utf8"), list,
+  const { doc, counts, report } = importMarkdown(tree ? tree.markdown : readSource(source), list,
     { ...importOptions(), resolve: tree?.resolve });
   saveReport(report);
   const stars = opts["github-stars"] === "on" ? require("./github.js") : null;
@@ -74,7 +74,7 @@ if (command === "markdown") {
 } else if (command === "site") {
   const [file] = opts.positional;
   if (!file || !opts.out) fail("Usage: build.cjs site list.json --out SITE_DIRECTORY");
-  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  const doc = JSON.parse(readSource(file));
   check(doc, file);
   fs.mkdirSync(opts.out, { recursive: true });
   fs.writeFileSync(path.join(opts.out, "index.html"), require("./try.js").page(doc, { published: true }));
@@ -85,8 +85,9 @@ if (command === "markdown") {
 } else if (command === "check") {
   const [file] = opts.positional;
   if (!file) fail("Usage: build.cjs check list.json");
-  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  const doc = JSON.parse(readSource(file));
   check(doc, file);
+  if (opts.report) saveReport(documentWarnings(doc));
   process.stderr.write(file + ": " + doc.items.length + " items in " + doc.sections.length + " sections.\n");
 } else if (command === "try") {
   const [source] = opts.positional;

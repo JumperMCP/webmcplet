@@ -7,7 +7,7 @@ const REPOSITORY = /^https?:\/\/(?:www\.)?github\.com\/([\w.-]+)\/([\w.-]+?)(?:\
 // "owner/name" for a GitHub repository URL, or null for anything else.
 function repositoryOf(url) {
   const match = REPOSITORY.exec(url);
-  return match ? match[1] + "/" + match[2] : null;
+  return match && !match.slice(1).some(part => /^\.{1,2}$/.test(part)) ? match[1] + "/" + match[2] : null;
 }
 
 const FIELD = { label: "GitHub stars", type: "number", meaning: "Stargazer count of the GitHub repository.", source: "GitHub REST API" };
@@ -28,13 +28,13 @@ async function addGithubStars(doc, options = {}) {
   async function worker() {
     while (!limited && next < targets.length) {
       const target = targets[next++];
-      const response = await fetchImpl("https://api.github.com/repos/" + target.repository, { headers });
+      const response = await fetchImpl("https://api.github.com/repos/" + target.repository, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
       if (response.status === 429 || (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0")) {
         limited = true;
         counts.notChecked++;
         continue;
       }
-      const stars = response.ok ? (await response.json()).stargazers_count : undefined;
+      const stars = response.ok ? JSON.parse(await require("./webmcplet.js").responseText(response, 256 * 1024)).stargazers_count : undefined;
       if (Number.isInteger(stars) && stars >= 0) {
         target.item.fields = Object.assign({}, target.item.fields, { github_stars: stars });
         counts.recorded++;

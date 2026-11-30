@@ -2,6 +2,7 @@
 'use strict';
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');
+const { SOURCE_BYTES } = require('./webmcplet.js');
 
 function readCheckout(filename, repository, revision) {
   const match = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)\/?$/.exec(repository || '');
@@ -38,6 +39,8 @@ function readCheckout(filename, repository, revision) {
     const url = target(name);
     return url && { url: url + (index < 0 ? '' : href.slice(index)), instructions: target(name + '/SKILL.md') };
   }
+  if (entries.get(readme) !== 'blob') throw Error('Expected a tracked regular README.');
+  if (Number(git('cat-file', '-s', revision + ':' + readme)) > SOURCE_BYTES) throw Error('README exceeds 8 MiB.');
   return { markdown: git('show', revision + ':' + readme), resolve };
 }
 module.exports = { readCheckout };
