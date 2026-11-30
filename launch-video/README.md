@@ -17,6 +17,16 @@ npm run studio       # preview in the browser, scrub, hot reload
 npm run render       # out/webmcplet-launch.mp4, 1920x1080, 30 fps
 ```
 
+Screenshots for the finale (`npm run lists -- --shots`) use your installed Google
+Chrome through Playwright; without Chrome, run `npx playwright install chromium` once.
+
+npm 11 and later may list packages whose install scripts it did not run
+(esbuild, sharp, onnxruntime-node, protobufjs). The voice and render steps do
+not need them on macOS: esbuild and sharp ship their binaries as platform
+packages, and onnxruntime-node is only used by the optional Kokoro engine. If a
+step reports a missing binary, approve that package with
+`npm install-scripts approve <package>` and run `npm install` again.
+
 Without `npm run voice` the video still previews and renders, silent, with each
 scene's length estimated from its word count.
 

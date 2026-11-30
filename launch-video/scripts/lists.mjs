@@ -57,9 +57,13 @@ for (const l of lists) {
 }
 
 if (shots) {
-  const { chromium } = await import("playwright").catch(() => { throw new Error("Install Playwright: npm install --no-save playwright && npx playwright install chromium"); });
+  const { chromium } = await import("playwright");
   fs.mkdirSync(at("public", "lists"), { recursive: true });
-  const browser = await chromium.launch();
+  // Use the installed Google Chrome; fall back to Playwright's own Chromium
+  // (`npx playwright install chromium`) where Chrome is missing.
+  const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch()).catch(() => {
+    throw new Error("No browser for screenshots: install Google Chrome, or run `npx playwright install chromium`.");
+  });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   for (const e of out) {
     const file = `lists/${e.repo.replace("/", "__")}.jpg`;
