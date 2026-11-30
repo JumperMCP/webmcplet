@@ -4,8 +4,17 @@
 // (2.6 words per second plus beats), so the video previews before any voice exists.
 // A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`.
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import { at, readJson, readScript, writeJson } from "./lib.mjs";
 import { phrases, written } from "./phrases.mjs";
+
+// Generated inputs are not committed: build them on a fresh checkout.
+for (const [file, step] of [["data.json", "data.mjs"], ["lists.json", "lists.mjs"]]) {
+  if (!fs.existsSync(at("src", "generated", file))) {
+    console.log(`src/generated/${file} is missing: running scripts/${step}`);
+    execFileSync("node", [at("scripts", step)], { stdio: "inherit" });
+  }
+}
 
 const WORDS_PER_SECOND = 2.6;
 const LEAD_IN = 0.3; // seconds of picture before the line starts

@@ -32,15 +32,17 @@ scene's length estimated from its word count.
 
 ## Stages
 
-Each stage reads files and writes files, so any one can be re-run alone.
+Each stage reads files and writes files, so any one can be re-run alone. Nothing a
+stage writes is committed (see `.gitignore`); `npm run timeline`, which studio,
+stills and render run first, builds the list data when it is missing.
 
 | Stage | Command | Reads | Writes |
 | --- | --- | --- | --- |
 | Script | edit by hand | | `script.yaml` |
-| Data | `npm run data` | pinned Awesome Open\* README, `../build.cjs`, `../webmcplet.js` | `src/generated/data.json` (committed) |
-| Lists | `npm run lists` (`-- --shots` on your Mac) | `lists.yaml`, each list's README at its current commit | `src/generated/lists.json` (committed), `public/lists/*.jpg` |
-| Voice | `npm run voice` | `script.yaml` | `public/voice/*.wav` (ignored), `public/voice/manifest.json` |
-| Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, voice manifest | `src/generated/timeline.json` (committed) |
+| Data | `npm run data` | pinned Awesome Open\* README, `../build.cjs`, `../webmcplet.js` | `src/generated/data.json` |
+| Lists | `npm run lists` (`-- --shots` on your Mac) | `lists.yaml`, each list's README at its current commit | `src/generated/lists.json`, `public/lists/*.jpg` |
+| Voice | `npm run voice` | `script.yaml` | `public/voice/*.wav`, `public/voice/manifest.json` |
+| Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, voice manifest | `src/generated/timeline.json` |
 | Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png` |
 | Render | `npm run render` | everything above | `out/webmcplet-launch.mp4` |
 
