@@ -4,10 +4,7 @@ const assert = require("node:assert/strict");
 const { repositoryOf, addGithubStars, describe } = require("../github.js");
 const { validate } = require("../webmcplet.js");
 
-const response = (status, body, headers = {}) => ({
-  status, ok: status >= 200 && status < 300, json: async () => body,
-  headers: { get: name => headers[name.toLowerCase()] ?? null }
-});
+const response = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers });
 
 const doc = urls => ({
   webmcplet: 1, list: { title: "X", page_url: "https://e.example/" }, sections: [{ id: "s", title: "S" }],
