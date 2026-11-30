@@ -1,6 +1,6 @@
 # WebMCPlet security release plan
 
-**Decision, 30 November 2026.** Hold the v0.4.0 announcement and release until the gates below pass on the commit being shipped. The release owner should triage v0.3.0 first so existing installations can receive a maintenance update if needed. The default installation should let a visitor browse an Awesome List and let an agent call three read-only tools. Installing a list entry, copying text, following a link, and using an optional assistant are separate decisions.
+**Decision, 30 November 2026.** Ship the v0.3.1 maintenance update, update Awesome Open*, and promote v0.4.0 after verifying its release artifacts. Composio remains outside this rollout. The default installation should let a visitor browse an Awesome List and let an agent call three read-only tools. Installing a list entry, copying text, following a link, and using an optional assistant are separate decisions.
 
 ## Review baseline
 
@@ -63,7 +63,7 @@ Preserve the Action's environment-variable handoff and quoted shell arguments. K
 
 Build into a fresh directory, constrain output and report writes including existing path components, and publish only an explicit file manifest. Give the public import report line numbers and reason codes. Keep raw, potentially sensitive targets in a maintainer-only diagnostic. Use read-only tokens and non-persistent checkout credentials for untrusted builds. Keep Pages, release writes and any signing permissions in separate jobs restricted to reviewed refs.
 
-**Acceptance.** In a disposable checkout, verify that nested tracked links still work at the pinned revision, changing the working tree leaves the import unchanged, and an inert sentinel outside the permitted tree never gets read, modified or published. Cover linked files and directories, submodules, malformed revisions, pre-existing outputs and report destinations. Inspect the final upload manifest and job permissions for both the Action example and the showcase.
+**Acceptance.** In a disposable checkout, verify that nested tracked links still work at the pinned revision, changing the working tree leaves the import unchanged, and an inert sentinel outside the permitted tree never gets read, modified or published. Cover linked files and directories, submodules, malformed revisions, pre-existing outputs and report destinations. Inspect the final upload manifest and job permissions for the Action example.
 
 ### 5. Local preview and optional network access
 
@@ -81,7 +81,7 @@ Publish the same archive the read-only job tested. Document independent verifica
 
 Add `SECURITY.md` with supported versions, a verified private reporting route, triage owner and how adopters receive updates. Explain what an upstream link verifies, who reviews copyable content and what an external agent may do with tool output. Include how to update a vendored script or pinned Action and roll back to a known-good artifact.
 
-**Acceptance.** In a fresh adopter repository, follow both published install paths under a project subpath. Verify the archive independently, run the pinned Action with read-only contents access, test the optional assistant separately, and record the release commit, asset digest and passing CI run. Update the pinned showcase and any affected vendored deployments after a maintenance release.
+**Acceptance.** In a fresh adopter repository, follow both published install paths under a project subpath. Verify the archive independently, run the pinned Action with read-only contents access, test the optional assistant separately, and record the release commit, asset digest and passing CI run. Update the Awesome Open* vendored deployment after the maintenance release and verify its served runtime digest.
 
 ## Sign-off and disclosure
 
