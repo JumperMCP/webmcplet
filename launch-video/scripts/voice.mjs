@@ -15,6 +15,7 @@ const script = readScript();
 const all = process.argv.includes("--all");
 const manifestPath = at("public", "voice", "manifest.json");
 const manifest = readJson(manifestPath, {});
+fs.mkdirSync(at("public", "voice"), { recursive: true });
 
 let tts;
 async function speaker() {
