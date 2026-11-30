@@ -55,7 +55,7 @@ function page(doc, options = {}) {
     "<style>body{font:16px/1.5 system-ui,sans-serif;max-width:48rem;margin:0 auto;padding:1rem}</style>\n" +
     "<script src=\"webmcplet.js\" data-webmcplet-src=\"list.json\" data-webmcplet-title=\"" + escape(doc.list.title) + "\"" + assistant + " defer></script>\n" +
     "</head>\n<body>\n<h1>" + escape(doc.list.title) + "</h1>\n" +
-    "<p>Local preview of WebMCPlet " + RELEASE + " on " + doc.items.length + " items imported from " +
+    "<p>" + (options.published ? "WebMCPlet " : "Local preview of WebMCPlet ") + RELEASE + " on " + doc.items.length + " items imported from " +
     (doc.list.source_url ? "<a href=\"" + escape(doc.list.source_url) + "\">" + escape(doc.list.source_url) + "</a>" : "a local README") +
     ". Open the panel with the corner button.</p>\n" + body + "\n</body>\n</html>\n";
 }
@@ -76,21 +76,29 @@ function serve(files, port) {
 }
 
 async function tryList(input, options = {}) {
-  const { markdown, source, repository } = await readReadme(input);
+  const { markdown, source, repository } = options.tree
+    ? { markdown: options.tree.markdown, source: path.resolve(input), repository: options.repository }
+    : await readReadme(input);
   const title = options.title || titleOf(markdown, repository ? repository.split("/").pop() : path.basename(input));
   const files = {};
   const server = await serve(files, options.port || 0);
   const url = "http://127.0.0.1:" + server.address().port + "/";
-  const list = { title, page_url: repository || url, generated_at: new Date().toISOString() };
-  if (repository) list.source_url = repository;
-  const { doc, counts } = importMarkdown(markdown, list);
-  const stars = options.githubStars ? await require("./github.js").addGithubStars(doc, options.github) : null;
-  const problems = validate(doc);
-  if (problems.length) { server.close(); throw new Error("The imported list is invalid:\n  " + problems.join("\n  ")); }
-  files["/index.html"] = { type: "text/html; charset=utf-8", body: page(doc, options) };
-  files["/webmcplet.js"] = { type: "text/javascript; charset=utf-8", body: fs.readFileSync(path.join(__dirname, "webmcplet.js")) };
-  files["/list.json"] = { type: "application/json", body: JSON.stringify(doc) };
-  return { server, url, source, counts, stars, sections: doc.sections.length };
+  try {
+    const list = { title, page_url: repository || url, generated_at: new Date().toISOString() };
+    if (repository) list.source_url = repository;
+    if (options.tree) list.source_revision = options.revision;
+    const { doc, counts, report } = importMarkdown(markdown, list, options.imports);
+    const stars = options.githubStars ? await require("./github.js").addGithubStars(doc, options.github) : null;
+    const problems = validate(doc);
+    if (problems.length) throw new Error("The imported list is invalid:\n  " + problems.join("\n  "));
+    files["/index.html"] = { type: "text/html; charset=utf-8", body: page(doc, options) };
+    files["/webmcplet.js"] = { type: "text/javascript; charset=utf-8", body: fs.readFileSync(path.join(__dirname, "webmcplet.js")) };
+    files["/list.json"] = { type: "application/json", body: JSON.stringify(doc) };
+    return { server, url, source, counts, report, stars, sections: doc.sections.length };
+  } catch (error) {
+    server.close();
+    throw error;
+  }
 }
 
 module.exports = { readmeUrls, titleOf, page, serve, tryList };

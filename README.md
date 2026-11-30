@@ -14,7 +14,7 @@ Download WebMCPlet into an empty folder (use Node.js 18 or later). Then preview 
 from its README:
 
 ```sh
-v=v0.3.0
+v=v0.4.0
 release="https://github.com/JumperMCP/webmcplet/releases/download/$v"
 curl -fSLO "$release/webmcplet-$v.tar.gz"
 curl -fSLO "$release/SHA256SUMS"
@@ -33,7 +33,7 @@ Chrome started with `--enable-blink-features=WebMCP`).
 WebMCPlet runs on a page you publish, like your **GitHub Pages** site. A regular README view
 is not supported as it does not run scripts.
 
-1. Put `webmcplet.js`, `build.cjs`, `markdown.js`, `github.js` and `LICENSE` from that download in a
+1. Put `webmcplet.js`, `build.cjs`, `markdown.js`, `checkout.cjs`, `github.js` and `LICENSE` from that download in a
    `webmcplet/` folder in your repository; `try.js` serves only the preview. Check that
    the SHA-256 that `node webmcplet/build.cjs version` prints matches the release in 
    [CHANGELOG](CHANGELOG.md).
@@ -118,6 +118,8 @@ The panel loads no other files and makes no analytics calls. The panel sits in a
 `--webmcplet-heading-font` and `--webmcplet-radius`. 
 On wide or zoomed pages, button and dialog follow the visible part of the page.
 
+The panel builds selectors for fields declared with `filter: true`. For optional string fields use `display: "link"` for a source URL or `display: "copy"` for recorded text such as a documented installation command. The copy button writes the displayed text to the clipboard.
+
 ## Assistant
 
 With `data-webmcplet-assistant="on"`, the panel offers Chrome's **on-device model**
@@ -180,6 +182,16 @@ leading emoji and a trailing count such as "(72)" removed. Relative and anchor l
 such as a table of contents, are skipped, as are fenced code blocks and indented detail
 under an entry. Descriptions become plain text.
 
+Use these options with `markdown` or `try`:
+
+| Option | Effect |
+| --- | --- |
+| `--base-url URL` | Resolve relative paths against an HTTP(S) README URL or a directory URL ending in a slash. Anchor-only links stay out of results. |
+| `--verify-checkout on` | Read a local README and its targets from the Git tree at `--source-revision FULL_SHA`. Supply the GitHub repository as `--source-url`. Emit file or directory links and verified sibling `SKILL.md` instructions. |
+| `--include-sections Skills`, `--exclude-sections Resources,Contributing` | Select heading subtrees by title or section ID. Exclusions take precedence. |
+| `--emphasis-sections "App Automation via Composio"` | Interpret standalone bold or italic group labels inside those sections as subheadings. |
+| `--report skips.json` | Write skipped link targets, source lines and reasons as JSON. The report covers the selected sections. |
+
 Scored on [open-source-mac-os-apps](https://github.com/serhii-londar/open-source-mac-os-apps)
 `23b6184`, against that list's own `applications.json`: 978 of its 984 items found and
 no others; names and descriptions equal for all 978; section sets equal for 975. The 6
@@ -210,3 +222,16 @@ node --test test/*.test.js
 `scripts/check_webmcplet_adoption.cjs` follows [Try it](#try-it-on-your-list) and
 [Add it to your site](#add-it-to-your-site) on [a hypothetical list](example/README.md)
 in Chromium.
+
+## GitHub Actions
+
+After checking out your Awesome List, add the build step below. It writes a static page, runtime, license, list document and import report to `_site/`. Upload that directory with your Pages deployment workflow or serve it under your existing domain.
+
+```yaml
+- uses: JumperMCP/webmcplet@v0.4.0
+  with:
+    title: Awesome X
+    page-url: https://example.github.io/awesome-x/
+```
+
+For a site with its own list adapter, run `node build.cjs site list.json --out _site` in the extracted release directory, then deploy the output. The HTML uses relative URLs for both runtime files.

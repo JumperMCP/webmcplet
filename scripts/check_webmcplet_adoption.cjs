@@ -35,7 +35,7 @@ function fenced(text, language) {
 
 const trying = section('Try it on your list'), adding = section('Add it to your site');
 const download = fenced(trying, 'sh');
-const files = ['webmcplet.js', 'build.cjs', 'markdown.js', 'github.js', 'try.js', 'LICENSE'];
+const files = ['webmcplet.js', 'build.cjs', 'markdown.js', 'checkout.cjs', 'github.js', 'try.js', 'LICENSE'];
 const kept = adding.match(/^1\. Put ([^\n]+(?:\n {3}[^\n]+)*?) from that download/m)[1].match(/`([^`]+)`/g).map(f => f.slice(1, -1));
 const build = fenced(adding, 'sh').replace(/\\\n/g, ' ');
 const tag = fenced(adding, 'html');
@@ -92,6 +92,33 @@ async function tools(page, url) {
   assert.equal(await results.locator('a').first().textContent(), 'Reelcut');
 }
 
+async function fieldControls(browser, url, doc) {
+  const context = await browser.newContext({ permissions: ['clipboard-read','clipboard-write'] });
+  const page = await context.newPage();
+  doc.fields = {
+    kind: { label: 'Kind', meaning: 'Example group', type: 'list', filter: true },
+    guide: { label: 'Guide', meaning: 'Example guide', type: 'string', display: 'link' },
+    snippet: { label: 'snippet', meaning: 'Example text', type: 'string', display: 'copy' }
+  };
+  doc.items[0].fields = { kind: ['selected'], guide: 'https://example.org/guide', snippet: 'example command' };
+  await page.route('**/list.json', route => route.fulfill({ json: doc }));
+  await page.goto(url);
+  const panel = page.locator(PANEL);
+  await panel.locator('button.trigger').click();
+  const select = panel.getByRole('combobox', { name: /Kind/ });
+  await select.selectOption('selected');
+  const results = panel.locator('ol[aria-label="Results"] li');
+  await results.first().waitFor();
+  assert.equal(await results.count(), 1);
+  assert.equal(await results.getByRole('link', { name: 'Guide' }).getAttribute('href'), doc.items[0].fields.guide);
+  await results.getByRole('button', { name: 'Copy snippet' }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'example command');
+  await select.selectOption('');
+  await results.nth(doc.items.length - 1).waitFor();
+  assert.equal(await results.count(), doc.items.length);
+  await context.close();
+}
+
 (async () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'webmcplet-adoption-'));
   const options = { headless: true, args: ['--enable-blink-features=WebMCP'] };
@@ -125,6 +152,8 @@ async function tools(page, url) {
     server = await serveStatic(path.join(site, 'webmcplet'));
     await tools(await browser.newPage(), 'http://127.0.0.1:' + server.address().port + '/');
     report.add = 'documented build and tag; tools and panel search work';
+    await fieldControls(browser, 'http://127.0.0.1:' + server.address().port + '/',
+      JSON.parse(fs.readFileSync(path.join(site, 'webmcplet', 'list.json'), 'utf8')));
     report.status = 'passed';
   } finally {
     if (preview) preview.child.kill();
