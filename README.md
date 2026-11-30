@@ -14,10 +14,11 @@ Download WebMCPlet into an empty folder (use Node.js 18 or later). Then preview 
 from its README:
 
 ```sh
-v=webmcplet-v0.1.0
-for f in webmcplet.js build.cjs markdown.js try.js LICENSE; do
-  curl -fsSLO "https://raw.githubusercontent.com/awesomeopen/awesome-open/$v/webmcplet/$f"
-done
+v=v0.3.0
+release="https://github.com/JumperMCP/webmcplet/releases/download/$v"
+curl -fSLO "$release/webmcplet-$v.tar.gz"
+curl -fSLO "$release/SHA256SUMS"
+shasum -a 256 -c SHA256SUMS && tar -xzf "webmcplet-$v.tar.gz"
 node build.cjs try https://github.com/you/awesome-x
 ```
 
@@ -32,20 +33,20 @@ Chrome started with `--enable-blink-features=WebMCP`).
 WebMCPlet runs on a page you publish, like your **GitHub Pages** site. A regular README view
 is not supported as it does not run scripts.
 
-1. Put `webmcplet.js`, `build.cjs`, `markdown.js` and `LICENSE` from that download in a
+1. Put `webmcplet.js`, `build.cjs`, `markdown.js`, `github.js` and `LICENSE` from that download in a
    `webmcplet/` folder in your repository; `try.js` serves only the preview. Check that
-   the SHA-256 that `node build.cjs version` prints matches the release in 
+   the SHA-256 that `node webmcplet/build.cjs version` prints matches the release in 
    [CHANGELOG](CHANGELOG.md).
 2. Generate the list document from the README in your site's build. Read the README as a
    raw file, because GitHub's README API truncates large files:
 
    ```sh
-   node build.cjs markdown README.md --title "Awesome X" --page-url https://example.org/awesome-x/ \
+   node webmcplet/build.cjs markdown README.md --title "Awesome X" --page-url https://example.org/awesome-x/ \
      --source-url https://github.com/you/awesome-x --source-revision "$(git rev-parse HEAD)" --out list.json
    ```
 
    A list with its own structured data can write the [list document](#list-document)
-   directly and run `node build.cjs check list.json`.
+   directly and run `node webmcplet/build.cjs check list.json`.
 3. Publish `webmcplet.js` and `list.json` with the page. Add:
 
    ```html
@@ -195,8 +196,7 @@ for the stargazer count of each item whose URL is a GitHub repository, and decla
 items, and repositories GitHub does not return, have no value and read Unknown. GitHub
 answers 60 requests an hour without a token; set `GITHUB_TOKEN` for larger lists. When
 the limit is reached, the rest stay unrecorded and the build says how many. The step
-needs `github.js` beside `build.cjs`; it ships from the next release (see
-[CHANGELOG](CHANGELOG.md)).
+uses the bundled `github.js` beside `build.cjs`.
 
 On open-source-mac-os-apps (978 items), 952 of 960 repositories returned stars in 32 s
 with a token on 2026-11-16.
