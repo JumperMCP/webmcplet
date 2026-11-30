@@ -28,6 +28,7 @@ Each stage reads files and writes files, so any one can be re-run alone.
 | --- | --- | --- | --- |
 | Script | edit by hand | | `script.yaml` |
 | Data | `npm run data` | pinned Awesome Open\* README, `../build.cjs`, `../webmcplet.js` | `src/generated/data.json` (committed) |
+| Lists | `npm run lists` (`-- --shots` on your Mac) | `lists.yaml`, each list's README at its current commit | `src/generated/lists.json` (committed), `public/lists/*.jpg` |
 | Voice | `npm run voice` | `script.yaml` | `public/voice/*.wav` (ignored), `public/voice/manifest.json` |
 | Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, voice manifest | `src/generated/timeline.json` (committed) |
 | Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png` |
@@ -40,6 +41,13 @@ Each stage reads files and writes files, so any one can be re-run alone.
   by WebMCPlet's own `build.cjs markdown`. Queries in `script.yaml` run through
   WebMCPlet's real `find`, and the exact-phrase count shows what Cmd+F would find.
   The tool call and result JSON on screen are these results.
+- **Lists**: the finale's card wall. `lists.yaml` holds the 15 lists from the
+  outreach sheet with their "What to try" question and section or query. The step
+  pins each list's commit and runs the question through WebMCPlet's search on its
+  README, so the answers are real; only the deployment is illustrative, and every
+  zoomed card says so. `--shots` captures each site with Playwright; the sites are
+  not reachable from the cloud, so run it on the Mac. Cards without a capture show
+  a drawn stand-in.
 - **Voice**: by default the local Chatterbox TTS Server at `http://127.0.0.1:5801`,
   cloning the owner's own "British female" reference voice with a fixed seed
   (about 12 s per line). Set `voice.engine: kokoro` in `script.yaml` to use
@@ -54,7 +62,7 @@ Each stage reads files and writes files, so any one can be re-run alone.
 
 - `src/Video.tsx`: the scene sequence, captions, voice and watermark.
 - `src/scenes/`: one component per animated scene (`Curated`, `OneScript`,
-  `AgentTools`) and `Placeholder` for storyboard panels.
+  `AgentTools`, `Finale`) and `Placeholder` for storyboard panels.
 - `src/components/`: `Rough` (hand-drawn shapes with rough.js that "boil" every 4
   frames), `BrowserWindow`, `ListPage`, `Camera` (eased zoom and pan between
   shots), `HandNote`, `Caption`, `Paper` (grain), `Watermark`.

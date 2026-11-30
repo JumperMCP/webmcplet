@@ -83,8 +83,11 @@ scenes:
     vo: Never used an agent? Chrome's built-in model runs on your own device and uses the same tools. No account. No key.
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
-  - id: s10-end
-    component: Placeholder
-    pad: 2.0
-    vo: Your Awesome List keeps what makes it great, and brings it to the agentic web. Try it on your list with one command.
-    picture: The grid returns; each window gets its Search button. End card with repo URL and the try command.
+  - id: s10-finale
+    component: Finale
+    pad: 2.5
+    vo: And it works for any list. Ask a real question, and get the list's own answer, not a scraped guess. Your Awesome List keeps what makes it great, and brings it to the agentic web.
+    # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
+    # adopted WebMCPlet: each zoomed card is labelled as an illustration.
+    visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
+    label: "Illustration · not on this site yet"

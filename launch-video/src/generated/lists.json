@@ -1,0 +1,500 @@
+{
+  "generatedBy": "scripts/lists.mjs",
+  "lists": [
+    {
+      "name": "Awesome Beancount",
+      "priority": "First",
+      "repo": "siddhantgoel/awesome-beancount",
+      "site": "https://awesome-beancount.com",
+      "question": "Which importers are listed for German banks?",
+      "revision": "442cf782fca43de22a3ccaaefdd04f89e8c9a8a6",
+      "readmeSha256": "dda720e40ff928c9932f9b7d24aed7c2d9fdd353cb56a0b041570a6360050780",
+      "items": 132,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "section": "awesome-beancount/importers/germany"
+        }
+      },
+      "total": 5,
+      "results": [
+        {
+          "name": "Commerzbank",
+          "url": "https://github.com/siddhantgoel/beancount-commerzbank"
+        },
+        {
+          "name": "Deutsche Kredit Bank",
+          "url": "https://github.com/siddhantgoel/beancount-dkb"
+        },
+        {
+          "name": "ING",
+          "url": "https://github.com/siddhantgoel/beancount-ing"
+        },
+        {
+          "name": "N26",
+          "url": "https://github.com/siddhantgoel/beancount-n26"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Frontend GIS",
+      "priority": "First",
+      "repo": "joewdavies/awesome-frontend-gis",
+      "site": "https://joewdavies.github.io/awesome-frontend-gis/",
+      "question": "Which LiDAR libraries work with point clouds?",
+      "revision": "091757cdd3ba9ecd6ea7e350e2a34abbde2f73b3",
+      "readmeSha256": "915acf31ab7a160f2b05942146f292b7755e517d46fa89e6c06ba2e2cb9e6c8f",
+      "items": 219,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "point cloud",
+          "section": "javascript-libraries/lidar"
+        }
+      },
+      "total": 2,
+      "results": [
+        {
+          "name": "Potree",
+          "url": "https://github.com/potree/potree"
+        },
+        {
+          "name": "Three.js",
+          "url": "https://threejs.org/examples/#webgl_loader_pcd"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Open Source macOS Apps",
+      "priority": "First",
+      "repo": "serhii-londar/open-source-mac-os-apps",
+      "site": "https://serhii-londar.github.io/open-source-mac-os-apps/",
+      "question": "Which listed apps can back up a Mac?",
+      "revision": "ec74176e5944a57d15d544f277e8af6b36dc74b8",
+      "readmeSha256": "acbf161815e8366feb6e3b85879f5b1a0bfdeddb5eb5ff1f4f6c4f12b6b0dc55",
+      "items": 1471,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "backup",
+          "section": "applications/backup"
+        }
+      },
+      "total": 6,
+      "results": [
+        {
+          "name": "shallow-backup",
+          "url": "https://github.com/alichtman/shallow-backup"
+        },
+        {
+          "name": "UrBackup",
+          "url": "https://github.com/uroni/urbackup_backend"
+        },
+        {
+          "name": "backy",
+          "url": "https://github.com/vdbsh/backy"
+        },
+        {
+          "name": "BorgBase/Vorta",
+          "url": "https://github.com/borgbase"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Computational Design",
+      "priority": "First",
+      "repo": "CameronBrooks11/awesome-computational-design",
+      "site": "https://cameronbrooks11.github.io/awesome-computational-design/",
+      "question": "Find the mesh tools in the mesh-processing section.",
+      "revision": "6424bbf67295ff630004f25862f18331c55a8f70",
+      "readmeSha256": "f4de8abbf6de07f0d60cbd971e6cb045f7774b3c54c24ef81bef4aa01af455b1",
+      "items": 58,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "mesh",
+          "section": "awesome-computational-design/tools/meshing-mesh-processing"
+        }
+      },
+      "total": 3,
+      "results": [
+        {
+          "name": "MeshLab",
+          "url": "https://github.com/cnr-isti-vclab/meshlab"
+        },
+        {
+          "name": "trimesh",
+          "url": "https://github.com/mikedh/trimesh"
+        },
+        {
+          "name": "Gmsh",
+          "url": "https://gmsh.info/"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Digital Humanities",
+      "priority": "First",
+      "repo": "dh-tech/awesome-digital-humanities",
+      "site": "https://dh-tech.adho.org/awesome-digital-humanities/",
+      "question": "Which corpus linguistics tools can a humanities researcher try?",
+      "revision": "b2e133f18a85f07433ec711bc3b30c8e58f32624",
+      "readmeSha256": "d9ceba9896874e25a809a1e76aa78fe744b07c73e0d83d89720cb2a8d7c6857c",
+      "items": 122,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "corpus",
+          "section": "awesome-digital-humanities/corpus-linguistics"
+        }
+      },
+      "total": 3,
+      "results": [
+        {
+          "name": "CorpusExplorer v2.0",
+          "url": "https://www.CorpusExplorer.de"
+        },
+        {
+          "name": "AntConc",
+          "url": "https://www.laurenceanthony.net/software/antconc/"
+        },
+        {
+          "name": "TXM",
+          "url": "https://txm.gitpages.huma-num.fr/textometrie/en/"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome IIIF",
+      "priority": "Next",
+      "repo": "IIIF/awesome-iiif",
+      "site": "https://iiif.github.io/awesome-iiif/",
+      "question": "Find image viewers in the IIIF Viewers section.",
+      "revision": "e56ec7c7a6475a76058ca98f072e9d5924da185b",
+      "readmeSha256": "a48f8b5434eb8b9a9e84a3758e83a3365c27fcaf80011cd46eadebced7a0669f",
+      "items": 273,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "viewer",
+          "section": "awesome-international-image-interoperability-framework-iiif/iiif-viewers"
+        }
+      },
+      "total": 18,
+      "results": [
+        {
+          "name": "Archive Viewer",
+          "url": "https://archiveviewer.org/"
+        },
+        {
+          "name": "Curtain Viewer",
+          "url": "https://github.com/vanda/curtain-viewer"
+        },
+        {
+          "name": "Glycerine Viewer",
+          "url": "https://github.com/Systemik-Solutions/glycerine-viewer"
+        },
+        {
+          "name": "IIIF Curation Viewer",
+          "url": "http://codh.rois.ac.jp/software/iiif-curation-viewer/"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Acoustic Projects",
+      "priority": "Next",
+      "repo": "Nitnelav/awesome-acoustic",
+      "site": "https://nitnelav.github.io/awesome-acoustic/",
+      "question": "Which projects cover room acoustics?",
+      "revision": "d08b97fcbad3e62f5cac33afb79abebcb8b31f65",
+      "readmeSha256": "9c5cfe7d4385a89688f8bf749d14fca7bc8d1313841e599728758b2d95618d3a",
+      "items": 126,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "room",
+          "section": "room-acoustics"
+        }
+      },
+      "total": 9,
+      "results": [
+        {
+          "name": "Pyroomacoustics",
+          "url": "https://github.com/LCAV/pyroomacoustics"
+        },
+        {
+          "name": "PyRoomStudio",
+          "url": "https://github.com/PyRoomStudio/PyRoomStudio"
+        },
+        {
+          "name": "shroom",
+          "url": "https://github.com/Yhonatangayer/shroom"
+        },
+        {
+          "name": "CHORAS",
+          "url": "https://github.com/Building-acoustics-TU-Eindhoven/CHORAS"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome micro:bit",
+      "priority": "Next",
+      "repo": "carlosperate/awesome-microbit",
+      "site": "https://awesomemicrobit.embeddedlog.com/",
+      "question": "Which classroom environments can a teacher use?",
+      "revision": "ca536cf17583d9ca690ebd85c7c1186e2161d72a",
+      "readmeSha256": "71ec4fed7cd205cf6e55ffd687c17ffba063708ac3bede1f9d813729e0107b66",
+      "items": 537,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "section": "awesome-micro-bit/classroom-environments"
+        }
+      },
+      "total": 2,
+      "results": [
+        {
+          "name": "micro:bit classroom",
+          "url": "https://classroom.microbit.org"
+        },
+        {
+          "name": "MakeCode classroom assignments",
+          "url": "https://makecode.microbit.org/online-learning"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome JMeter",
+      "priority": "Next",
+      "repo": "aliesbelik/awesome-jmeter",
+      "site": "https://aliesbelik.github.io/awesome-jmeter/",
+      "question": "Show the scripting resources for JMeter.",
+      "revision": "e017b86c2a0253ff508b3b643f21dbab2f06c5b9",
+      "readmeSha256": "a156a432c6460dee5ad6be6d67ccc7211320f82b717a5b7f76c7aec82dd01cd8",
+      "items": 204,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "section": "awesome-jmeter/scripting"
+        }
+      },
+      "total": 2,
+      "results": [
+        {
+          "name": "Beanshell vs JSR223 vs Java JMeter Scripting",
+          "url": "https://www.blazemeter.com/blog/beanshell-vs-jsr223-vs-jmeter"
+        },
+        {
+          "name": "Testing with Groovy",
+          "url": "https://static.packt-cdn.com/downloads/Testingwithgroovy.pdf"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome UI Component Library",
+      "priority": "Next",
+      "repo": "anubhavsrivastava/awesome-ui-component-library",
+      "site": "https://anubhavsrivastava.github.io/awesome-ui-component-library/",
+      "question": "Which libraries are listed under Web Components?",
+      "revision": "60a6edade91911c0912c1c06ebdcabf1d8a8ff9e",
+      "readmeSha256": "7b9a76b340d99a2d514e3b224c5da662d4bf38d2c5b53c77b01160c0fa822ca4",
+      "items": 263,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "section": "awesome-ui-component-library/web-components"
+        }
+      },
+      "total": 8,
+      "results": [
+        {
+          "name": "Aybolit",
+          "url": "https://web-padawan.github.io/aybolit"
+        },
+        {
+          "name": "AsciiTheme",
+          "url": "https://github.com/markoblogo/AsciiTheme"
+        },
+        {
+          "name": "Elix",
+          "url": "https://github.com/elix/elix"
+        },
+        {
+          "name": "Material Web Components",
+          "url": "https://github.com/material-components/material-components-web-components"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Ruby",
+      "priority": "Next",
+      "repo": "markets/awesome-ruby",
+      "site": "https://awesome-ruby.com",
+      "question": "Which Ruby libraries in Spreadsheets and Documents mention Excel?",
+      "revision": "20c02a986cdca88aadc28d25801284779bc170e8",
+      "readmeSha256": "b8be91ecb8c771eb6e317d634f1d3ceb863761d490dcc8e0f9d58358550f9727",
+      "items": 971,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "Excel",
+          "section": "spreadsheets-and-documents"
+        }
+      },
+      "total": 2,
+      "results": [
+        {
+          "name": "fast_excel",
+          "url": "https://github.com/Paxa/fast_excel"
+        },
+        {
+          "name": "CAXLSX",
+          "url": "https://github.com/caxlsx/caxlsx"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Go",
+      "priority": "Next",
+      "repo": "avelino/awesome-go",
+      "site": "https://awesome-go.com",
+      "question": "Which Go packages handle database schema migrations?",
+      "revision": "a0e30f46b727b9c2cb0f0d5c7719ae1eef043288",
+      "readmeSha256": "15a0807f5b30f27d7c44d6501e08443a397983c16dfa580e9df71c6e0cc1935f",
+      "items": 3214,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "migration",
+          "section": "awesome-go/database/database-schema-migration"
+        }
+      },
+      "total": 15,
+      "results": [
+        {
+          "name": "go-pg-migrations",
+          "url": "https://github.com/robinjoseph08/go-pg-migrations"
+        },
+        {
+          "name": "db-migrator.go",
+          "url": "https://github.com/raoptimus/db-migrator.go"
+        },
+        {
+          "name": "dbmate",
+          "url": "https://github.com/amacneil/dbmate"
+        },
+        {
+          "name": "go-pg-migrate",
+          "url": "https://github.com/lawzava/go-pg-migrate"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Home Assistant",
+      "priority": "Next",
+      "repo": "frenck/awesome-home-assistant",
+      "site": "https://www.awesome-ha.com/",
+      "question": "Which dashboard cards mention energy?",
+      "revision": "637d0955e19e58950303783a9769b1b2ac5fdd2f",
+      "readmeSha256": "d54ff740e1a416e80d307c26c9354eb5ea3dd1b8062610b209f7ecf4b192362c",
+      "items": 319,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "energy",
+          "section": "awesome-home-assistant/dashboard-cards"
+        }
+      },
+      "total": 1,
+      "results": [
+        {
+          "name": "Sunsynk Power Flow",
+          "url": "https://github.com/slipx06/sunsynk-power-flow-card"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Docker",
+      "priority": "Next",
+      "repo": "veggiemonk/awesome-docker",
+      "site": "https://average.joe.dev/awesome-docker/",
+      "question": "Find Docker container testing tools.",
+      "revision": "e7834b33fd062879b95a4dd2290df313716a1f0a",
+      "readmeSha256": "21e044b0b837ee00e9828741a751d1258ba652a85486560a11cd34acb6e73425",
+      "items": 398,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "test",
+          "section": "projects/developer-workflow/testing"
+        }
+      },
+      "total": 3,
+      "results": [
+        {
+          "name": "Container Structure Test",
+          "url": "https://github.com/GoogleContainerTools/container-structure-test"
+        },
+        {
+          "name": "Kurtosis",
+          "url": "https://github.com/kurtosis-tech/kurtosis"
+        },
+        {
+          "name": "Pumba",
+          "url": "https://github.com/alexei-led/pumba"
+        }
+      ],
+      "shot": null
+    },
+    {
+      "name": "Awesome Nix",
+      "priority": "Next",
+      "repo": "nix-community/awesome-nix",
+      "site": "https://nix-community.github.io/awesome-nix/",
+      "question": "Which deployment tools are listed for Nix?",
+      "revision": "ecbb552376aef2bcf1614c0879dcd4268f59da6b",
+      "readmeSha256": "10a53a89551e26a4abf1ad426a057eb175b1104ab6c030c4afc628c6cc7411bd",
+      "items": 202,
+      "call": {
+        "tool": "list_find",
+        "args": {
+          "query": "deploy",
+          "section": "awesome-nix/deployment-tools"
+        }
+      },
+      "total": 8,
+      "results": [
+        {
+          "name": "deploy-rs",
+          "url": "https://github.com/serokell/deploy-rs"
+        },
+        {
+          "name": "bento",
+          "url": "https://github.com/rapenne-s/bento/"
+        },
+        {
+          "name": "Clan",
+          "url": "https://clan.lol"
+        },
+        {
+          "name": "Colmena",
+          "url": "https://github.com/nix-community/colmena"
+        }
+      ],
+      "shot": null
+    }
+  ]
+}

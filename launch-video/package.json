@@ -5,6 +5,7 @@
   "description": "The WebMCPlet launch video, rendered from code. See README.md.",
   "scripts": {
     "data": "node scripts/data.mjs",
+    "lists": "node scripts/lists.mjs",
     "voice": "node scripts/voice.mjs",
     "timeline": "node scripts/timeline.mjs",
     "studio": "node scripts/timeline.mjs && remotion studio src/index.ts",

@@ -42,7 +42,7 @@ const scenes = script.scenes.map((scene) => {
   const out = {
     id: scene.id, component: scene.component, from: start, frames,
     voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
-    vo: scene.vo, note: scene.note ?? null, picture: scene.picture ?? null, captions,
+    vo: scene.vo, note: scene.note ?? null, picture: scene.picture ?? null, visit: scene.visit ?? [], label: scene.label ?? null, captions,
   };
   start += frames;
   return out;
