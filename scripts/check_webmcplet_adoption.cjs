@@ -20,11 +20,11 @@ const EXAMPLE = path.join(DIR, 'example', 'README.md');
 const PANEL = '[data-webmcplet-host]';
 const readme = fs.readFileSync(path.join(DIR, 'README.md'), 'utf8');
 
-function section(heading) {
-  const start = readme.indexOf('\n## ' + heading + '\n');
-  assert.notEqual(start, -1, 'README section ' + heading);
-  const end = readme.indexOf('\n## ', start + 1);
-  return readme.slice(start, end === -1 ? undefined : end);
+// Identify the adopter recipes by the commands they teach. Headings are editorial.
+function recipe(command) {
+  const sections = readme.split(/^## /m).filter(text => text.includes(command));
+  assert.equal(sections.length, 1, 'one README recipe containing ' + command);
+  return sections[0];
 }
 
 function fenced(text, language) {
@@ -33,7 +33,7 @@ function fenced(text, language) {
   return match[1].split('\n').map(line => line.trim()).join('\n');
 }
 
-const trying = section('Try it on your list'), adding = section('Add it to your site');
+const trying = recipe('node build.cjs try https://'), adding = recipe('node webmcplet/build.cjs markdown ');
 const download = fenced(trying, 'sh');
 const files = ['webmcplet.js', 'build.cjs', 'markdown.js', 'checkout.cjs', 'github.js', 'try.js', 'LICENSE'];
 const kept = adding.match(/^1\. Put ([^\n]+(?:\n {3}[^\n]+)*?) from that download/m)[1].match(/`([^`]+)`/g).map(f => f.slice(1, -1));
