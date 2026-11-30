@@ -1,0 +1,74 @@
+/* Test the served page. Pass a directory as argument two to record the browser run. */
+'use strict';
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const [url, recording] = process.argv.slice(2);
+async function call(page, name, args) {
+  const result = await page.evaluate(async ({ name, args }) => {
+    const api = document.modelContext;
+    const tool = (await api.getTools()).find(t => t.name === name);
+    const value = await api.executeTool(tool, args);
+    return typeof value === 'string' ? JSON.parse(value) : value;
+  }, { name, args });
+  assert.equal(result.ok, true);
+  return result;
+}
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--enable-blink-features=WebMCP'] });
+  const size = { width: 1100, height: 740 };
+  try {
+    if (recording) fs.mkdirSync(recording, { recursive: true });
+    const context = await browser.newContext({ viewport: size, recordVideo: recording ? { dir: recording, size } : undefined });
+    const page = await context.newPage();
+    await page.goto(url);
+    assert.deepEqual(await page.evaluate(async () => (await window.WebMCPlet.ready).registered), ['list_sections','list_find','list_get']);
+    const sections = await call(page, 'list_sections', {});
+    assert.ok(sections.sections.some(s => s.title === 'Development & Code Tools'));
+    const found = await call(page, 'list_find', { query: 'Webapp Testing' });
+    const item = found.items.find(i => i.name === 'Webapp Testing');
+    assert.ok(item);
+    const detail = await call(page, 'list_get', { id: item.id });
+    assert.match(detail.fields.instructions, /\/blob\/[a-f0-9]{40}\/webapp-testing\/SKILL\.md$/);
+    const evidence = [
+      ['list_sections({})', sections.sections.length + ' sections, including Development & Code Tools'],
+      ['list_find({query: "Webapp Testing"})', item.name + ' · ' + item.description],
+      ['list_get({id: result.id})', detail.fields.instructions]
+    ];
+    if (recording) {
+      // Captions display results from the native calls above in the recorded browser.
+      for (const [tool, result] of evidence) {
+        await page.evaluate(([tool, result]) => {
+          let caption = document.getElementById('recording-caption');
+          if (!caption) {
+            caption = document.createElement('aside'); caption.id = 'recording-caption';
+            caption.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#123d35;color:white;padding:20px 6vw;font:18px/1.5 system-ui;overflow-wrap:anywhere';
+            document.body.append(caption);
+          }
+          const title = document.createElement('b'); title.textContent = 'Chromium WebMCP · ' + tool;
+          const text = document.createElement('div'); text.textContent = result;
+          caption.replaceChildren(title, text);
+        }, [tool, result]);
+        await page.waitForTimeout(2600);
+      }
+      await page.locator('#recording-caption').evaluate(n => n.remove());
+    }
+    const panel = page.locator('[data-webmcplet-host]');
+    await panel.locator('button.trigger').click();
+    await panel.locator('#wm-query').fill('Webapp Testing');
+    await panel.locator('#wm-query').press('Enter');
+    const link = panel.getByRole('link', { name: 'Webapp Testing', exact: true });
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), detail.fields.instructions);
+    if (recording) await page.waitForTimeout(2500);
+    const video = page.video();
+    await context.close();
+    if (video) {
+      await video.saveAs(path.join(recording, 'composio-webmcplet.webm'));
+      await video.delete();
+    }
+    console.log(JSON.stringify({ browser: browser.version(), tools: evidence, panel: 'passed' }));
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
