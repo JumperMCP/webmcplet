@@ -16,16 +16,23 @@ jobs:
           ref: be2a406907dbc61b73e6827ded415c96139d13a2
           path: source
           persist-credentials: false
+      - name: Check out the showcase's pinned v0.3.0 source for PR tests
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 38e6cebe28aa89033a825e9eabd92d0c04806188
+          path: runtime-0.3.0
+          persist-credentials: false
       - name: Install release
         run: |
           mkdir -p install
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(node -p "require('./webmcplet.js').RELEASE")" != 0.3.0 ]; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             cd install
             base=https://github.com/JumperMCP/webmcplet/releases/download/v0.3.0
             curl -fsSLO "$base/webmcplet-v0.3.0.tar.gz"
             curl -fsSLO "$base/SHA256SUMS"
           else
-            bash scripts/package-release.sh install
+            bash runtime-0.3.0/scripts/package-release.sh install
             cd install
           fi
           sha256sum -c SHA256SUMS
