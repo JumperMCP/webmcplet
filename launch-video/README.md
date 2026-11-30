@@ -11,8 +11,8 @@ Needs Node.js 20 or later (`brew install node`).
 
 ```sh
 cd launch-video
-npm install          # Remotion, rough.js, and Kokoro for the voice
-npm run voice        # speak each line locally (downloads the voice model once)
+npm install          # Remotion, rough.js, and Kokoro as a fallback voice
+npm run voice        # speak each line with the local TTS server (see Voice)
 npm run studio       # preview in the browser, scrub, hot reload
 npm run render       # out/webmcplet-launch.mp4, 1920x1080, 30 fps
 ```
@@ -40,8 +40,11 @@ Each stage reads files and writes files, so any one can be re-run alone.
   by WebMCPlet's own `build.cjs markdown`. Queries in `script.yaml` run through
   WebMCPlet's real `find`, and the exact-phrase count shows what Cmd+F would find.
   The tool call and result JSON on screen are these results.
-- **Voice**: [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) runs locally
-  with no account. Only changed lines are regenerated. For your own voice, save
+- **Voice**: by default the local Chatterbox TTS Server at `http://127.0.0.1:5801`,
+  cloning the owner's own "British female" reference voice with a fixed seed
+  (about 12 s per line). Set `voice.engine: kokoro` in `script.yaml` to use
+  [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) inside Node instead,
+  with no server. Only changed lines are regenerated. For your own voice, save
   `public/voice/<scene>.wav` and set `recorded: true` on that scene.
 - **Timing**: a scene lasts as long as its line plus `pad`. Scene animations are
   timed as fractions of their scene, so a rewritten line re-times its scene.

@@ -10,8 +10,17 @@
 fps: 30
 width: 1920
 height: 1080
-voice: af_heart        # Kokoro voice id; see scripts/voice.mjs
-speed: 1.0
+# Voice-over engine; see scripts/voice.mjs. Default: the local Chatterbox TTS
+# server with the owner's own "British female" reference voice (clone mode, fixed
+# seed so a line sounds the same each time). Kokoro is the fallback that needs no server.
+voice:
+  engine: chatterbox
+  url: http://127.0.0.1:5801
+  reference: British_female_The-basement-horror-films.wav
+  seed: 1234
+  speed: 1.0
+  # engine: kokoro
+  # name: af_heart
 watermark: brand/jumper01_256.png   # file under public/; skipped when missing
 
 # Queries the scenes show. `npm run data` runs each through WebMCPlet's own
