@@ -7,8 +7,20 @@ import type { SceneProps } from "../types";
 import { Grid } from "./Heritage";
 import { at } from "./layout";
 
-const HEADLINES = ["TOP 10 BEST TOOLS (2026)", "Ultimate guide to everything", "47 must-have apps!!", "Best ___ for ___", "You won't believe #7", "Every tool, ranked by AI", "The only list you need", "10 tools experts love"];
-const N = 70;
+// Tongue-in-cheek listicle and hype headlines. Each one shows up at most twice.
+const HEADLINES = [
+  "TOP 10 BEST TOOLS (2026)", "Ultimate guide to everything", "47 must-have apps!!", "Best ___ for ___",
+  "You won't believe #7", "Every tool, ranked by AI", "The only list you need", "10 tools experts love",
+  "Finally: ___-anything", "Open ___ replaced my SaaS", "WebMCP is dead. Here is what…", "This agent is insane",
+  "99 AI tools to 10x your workflow", "Stop using ___ (do this instead)", "The ___ killer is here", "I tried every app so you don't have to",
+  "Unlock your productivity NOW", "25 hidden gems nobody talks about", "___ vs ___: the TRUTH", "Game-changing tools for 2027",
+  "Why everyone is switching to ___", "Build a SaaS in 5 minutes", "The last ___ you'll ever need", "Free alternatives to EVERYTHING",
+  "Secret tools the pros use", "Top picks (sponsored)", "AI wrote this list", "12 tools that print money",
+  "Ditch ___ forever", "This changes everything",
+];
+const N = HEADLINES.length * 2;
+// Each headline twice, in an order where the two copies land far apart.
+const ORDER = Array.from({ length: N }, (_, k) => (k < HEADLINES.length ? k : (k * 7) % HEADLINES.length));
 
 // Scene 3: generic generated listicles pile in over the wall; the hand-made
 // lists stay inked underneath and get circled.
@@ -30,7 +42,7 @@ export const Slop: React.FC<SceneProps> = ({ scene }) => {
           <div key={k} style={{ position: "absolute", left: x, top: y, width: 200, height: 120, padding: 12, background: "#E3E7EA", color: colors.slop,
             fontFamily: fonts.title, fontSize: 17, filter: "blur(0.6px)", border: `1px solid ${colors.slop}`, borderRadius: 3,
             transform: `translate(${(1 - s) * fromX + away}px, 0) rotate(${rot}deg)`, opacity: s * 0.92, boxShadow: "0 6px 16px rgba(17,24,32,0.12)" }}>
-            {HEADLINES[k % HEADLINES.length]}
+            {HEADLINES[ORDER[k]]}
             <div style={{ marginTop: 10, height: 6, width: "80%", background: "#C9D0D6" }} />
             <div style={{ marginTop: 8, height: 6, width: "60%", background: "#C9D0D6" }} />
           </div>

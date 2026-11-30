@@ -15,10 +15,11 @@ import { NoSearch } from "./scenes/NoSearch";
 import { AgentGuesses } from "./scenes/AgentGuesses";
 import { Slop } from "./scenes/Slop";
 import { OneScript } from "./scenes/OneScript";
+import { Barren } from "./scenes/Barren";
 import { Placeholder } from "./scenes/Placeholder";
 import type { SceneEntry, SceneProps } from "./types";
 
-const components: Record<string, React.FC<SceneProps>> = { Curated, Heritage, Slop, NoSearch, AgentGuesses, SearchPanel, OnDevice, OneScript, AgentTools, AgentBrowser, Finale, Placeholder };
+const components: Record<string, React.FC<SceneProps>> = { Curated, Heritage, Slop, NoSearch, AgentGuesses, Barren, SearchPanel, OnDevice, OneScript, AgentTools, AgentBrowser, Finale, Placeholder };
 
 export const SceneView: React.FC<{ scene: SceneEntry }> = ({ scene }) => {
   const Scene = components[scene.component] ?? Placeholder;

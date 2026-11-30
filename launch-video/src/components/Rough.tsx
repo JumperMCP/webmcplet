@@ -6,9 +6,11 @@ import { colors } from "../theme";
 
 const generator = rough.generator();
 
-// Lines "boil": the sketch is redrawn with a new seed every BOIL frames, like
-// hand-drawn animation on twos and threes, while motion itself stays smooth.
-const BOIL = 4;
+// Lines "boil" briefly as a scene starts: the sketch is redrawn with a new seed
+// every BOIL frames, SETTLE times, and then holds still. A short boil reads as
+// hand-drawn; a constant loop through a few seeds reads as computer-animated.
+const BOIL = 5;
+const SETTLE = 3;
 
 type Shape =
   | { kind: "rect"; x: number; y: number; w: number; h: number }
@@ -38,7 +40,7 @@ export const Rough: React.FC<{
   boil?: boolean;
 }> = ({ shape, seed = 1, stroke = colors.ink, strokeWidth = 2.5, roughness = 1.4, fill, fillStyle = "hachure", progress = 1, boil = true }) => {
   const frame = useCurrentFrame();
-  const tick = boil ? Math.floor(frame / BOIL) % 3 : 0;
+  const tick = boil ? Math.min(Math.floor(frame / BOIL), SETTLE) : 0;
   const key = JSON.stringify(shape);
   const paths = useMemo(() => {
     const drawable = draw(shape, { seed: seed * 7 + tick + 1, stroke, strokeWidth, roughness, fill, fillStyle, fillWeight: 2, hachureGap: 7, bowing: 1.2 });

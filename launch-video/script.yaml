@@ -84,10 +84,16 @@ scenes:
     vo: Send an AI agent, / it has to scrape the page. // Then it guesses.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
 
+  - id: s05b-barren
+    component: Barren
+    pad: 1.0
+    vo: So here's some amazing data, / but it lies barren. // That's a real problem for anyone who wants accurate answers from the web. / Whether it's you, / or your agent.
+    picture: The list, small and dusty, with a person and an agent on either side; neither line reaches it.
+
   - id: s06-one-script
     component: OneScript
     pad: 1.2
-    vo: All the list's maintainer has to do / is add one script, / WebMCPlet. // It brings search for you, / WebMCP tools for your AI agent. // The list itself does not change.
+    vo: All the list's maintainer has to do / is add one line. // That does more than pop a search box onto the page. / Behind the scenes, / it gives your agents WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: the list itself does not change
 
   - id: s07-search

@@ -13,8 +13,11 @@ export const HandNote: React.FC<{
   const p = interpolate(frame, [at, at + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ap = interpolate(frame, [at + 6, at + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (p <= 0) return null;
+  // The shaft bends through this control point; the head follows the shaft's
+  // direction where it arrives, so the wings sit evenly on either side.
+  const cx = arrow ? (arrow.x1 + arrow.x2) / 2 + 40 : 0, cy = arrow ? (arrow.y1 + arrow.y2) / 2 - 50 : 0;
   const head = arrow && (() => {
-    const a = Math.atan2(arrow.y2 - arrow.y1, arrow.x2 - arrow.x1);
+    const a = Math.atan2(arrow.y2 - cy, arrow.x2 - cx);
     const l = 22, s = 0.5;
     return `M ${arrow.x2 - l * Math.cos(a - s)} ${arrow.y2 - l * Math.sin(a - s)} L ${arrow.x2} ${arrow.y2} L ${arrow.x2 - l * Math.cos(a + s)} ${arrow.y2 - l * Math.sin(a + s)}`;
   })();
@@ -25,8 +28,8 @@ export const HandNote: React.FC<{
       </div>
       {arrow && (
         <Sketch width={1920} height={1080}>
-          <Rough shape={{ kind: "path", d: `M ${arrow.x1} ${arrow.y1} Q ${(arrow.x1 + arrow.x2) / 2 + 40} ${(arrow.y1 + arrow.y2) / 2 - 50} ${arrow.x2} ${arrow.y2}` }} stroke={color} strokeWidth={4} progress={ap} seed={11} />
-          {ap >= 1 && head && <Rough shape={{ kind: "path", d: head }} stroke={color} strokeWidth={4} seed={12} />}
+          <Rough shape={{ kind: "path", d: `M ${arrow.x1} ${arrow.y1} Q ${cx} ${cy} ${arrow.x2} ${arrow.y2}` }} stroke={color} strokeWidth={4} progress={ap} seed={11} roughness={0.8} />
+          {ap >= 1 && head && <Rough shape={{ kind: "path", d: head }} stroke={color} strokeWidth={4} seed={12} roughness={0.4} />}
         </Sketch>
       )}
     </>

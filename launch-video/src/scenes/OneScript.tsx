@@ -8,7 +8,7 @@ import { Rough, Sketch } from "../components/Rough";
 import data from "../generated/data.json";
 import { colors, fonts } from "../theme";
 import type { SceneProps } from "../types";
-import { WIN, at } from "./layout";
+import { WIN, cue } from "./layout";
 
 // The tag from the WebMCPlet README, as an adopter pastes it.
 const TAG = `<script src="webmcplet.js" data-webmcplet-src="list.json" defer></script>`;
@@ -19,21 +19,41 @@ const CODE = { x: 330, y: 520, w: 1260, h: 330 };
 export const OneScript: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const line = cue(scene, "All the list", 0.02);
+  const more = cue(scene, "That does more", 0.45);
+  const behind = cue(scene, "Behind the scenes", 0.6);
+  const same = cue(scene, "The list itself", 0.85);
   const codeIn = spring({ frame, fps, config: { damping: 20 } });
-  const codeOut = spring({ frame: frame - at(F, 0.48), fps, config: { damping: 20 } });
-  const typed = Math.floor(interpolate(frame, [at(F, 0.12), at(F, 0.4)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  const pop = spring({ frame: frame - at(F, 0.55), fps, config: { damping: 9, mass: 0.6 } });
+  const codeOut = spring({ frame: frame - (more - 8), fps, config: { damping: 20 } });
+  const typed = Math.floor(interpolate(frame, [line + 10, cue(scene, "is add one line", 0.35, true)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const pop = spring({ frame: frame - more - 6, fps, config: { damping: 9, mass: 0.6 } });
+  // The tools come out from behind the page: the part a visitor never sees.
+  const tools = spring({ frame: frame - behind, fps, config: { damping: 15 } });
+  const toolIn = (i: number) => spring({ frame: frame - behind - 14 - i * 6, fps, config: { damping: 12 } });
   const btn = { x: WIN.x + WIN.w - 230, y: WIN.y + WIN.h - 110 };
   return (
     <Camera shots={[
       { f: 0, x: 960, y: 560, zoom: 1 },
-      { f: at(F, 0.12), x: 960, y: CODE.y + 160, zoom: 1.35 },
-      { f: at(F, 0.45), x: 960, y: CODE.y + 160, zoom: 1.35 },
-      { f: at(F, 0.55), x: 960, y: 560, zoom: 1 },
-      { f: at(F, 0.68), x: btn.x - 120, y: btn.y - 20, zoom: 1.8 },
-      { f: at(F, 0.86), x: 960, y: 560, zoom: 1 },
+      { f: line + 10, x: 960, y: CODE.y + 160, zoom: 1.35 },
+      { f: more - 10, x: 960, y: CODE.y + 160, zoom: 1.35 },
+      { f: more + 12, x: btn.x - 120, y: btn.y - 20, zoom: 1.6 },
+      { f: behind - 4, x: btn.x - 120, y: btn.y - 20, zoom: 1.6 },
+      { f: behind + 16, x: 1180, y: 560, zoom: 0.84 },
+      { f: same + 10, x: 1160, y: 560, zoom: 0.86 },
     ]}>
+      {/* Behind the page: the WebMCP tools an agent finds. */}
+      <div style={{ position: "absolute", left: WIN.x + WIN.w - 440 + tools * 480, top: 300, width: 430, opacity: tools > 0.01 ? 1 : 0 }}>
+        <div style={{ background: colors.code, color: colors.codeText, borderRadius: 8, padding: "20px 26px", fontFamily: fonts.mono, boxShadow: `8px 8px 0 ${colors.accent}` }}>
+          <div style={{ fontSize: 17, opacity: 0.65, letterSpacing: 1 }}>BEHIND THE SCENES · WEBMCP</div>
+          <div style={{ fontSize: 19, opacity: 0.8, marginTop: 8 }}>tools for your agent:</div>
+          {data.tools.map((t, i) => (
+            <div key={t} style={{ fontSize: 26, marginTop: 12, transform: `translateX(${(1 - toolIn(i)) * 40}px)`, opacity: toolIn(i) }}>
+              <span style={{ color: colors.accent }}>⚙ </span>{t}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <BrowserWindow {...WIN} url={data.list.pageUrl.replace("https://", "")}>
         <ListPage />
         {pop > 0.01 && (
@@ -61,7 +81,7 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
         <div style={{ position: "absolute", left: 14, top: -46, fontFamily: fonts.hand, fontSize: 44, color: colors.ink, transform: "rotate(-2deg)", background: colors.paper, padding: "0 12px" }}>index.html</div>
       </div>
 
-      <HandNote text={scene.note ?? ""} at={at(F, 0.72)} x={btn.x - 820} y={btn.y - 210} size={64}
+      <HandNote text={scene.note ?? ""} at={same} x={btn.x - 820} y={btn.y - 210} size={64}
         arrow={{ x1: btn.x - 520, y1: btn.y - 225, x2: btn.x - 640, y2: btn.y - 380 }} />
     </Camera>
   );
