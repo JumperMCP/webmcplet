@@ -1,14 +1,18 @@
 # WebMCPlet
 
-**Do you curate a list?** WebMCPlet gives you read-only [WebMCP](https://webmachinelearning.github.io/webmcp/)
-tools and a search panel on your page. You add one script and one
-generated JSON file. Your visitor's agent can then list sections, search items and
-read an item's recorded fields. A visitor can search and browse from the corner button (optionally hidden). 
+WebMCPlet is a zero-dependency drop-in script and GitHub Action that adds read-only WebMCP tools and a search panel to any Awesome List.
 
-WebMCPlet is a drop-in solution. There is no server to install. There are no dependencies. Nothing is 
-imported from Awesome Open\*. ([MIT license](LICENSE)) / [Releases and checksums](CHANGELOG.md).
+**Do you curate an Awesome List?** WebMCPlet gives you read-only [WebMCP](https://webmachinelearning.github.io/webmcp/)
+tools and a search panel on your page. 
 
-## Try it on your list
+- **You** add one script and one generated JSON file.
+- **Your visitor's agent** can then list sections, search items and read an item's recorded fields.
+- **A visitor** can search and browse from the corner button (optionally hidden). 
+
+WebMCPlet is a drop-in solution: No server to install, no dependencies, nothing is 
+imported, no telemetry.
+
+## Try it (preview)
 
 Download WebMCPlet into an empty folder (use Node.js 18 or later). Then preview your list
 from its README:
@@ -22,9 +26,8 @@ shasum -a 256 -c SHA256SUMS && tar -xzf "webmcplet-$v.tar.gz"
 node build.cjs try https://github.com/you/awesome-x
 ```
 
-WebMCPlet reads your README as a raw file, imports it, and serves a plain page of your entries
-with the panel at the printed `127.0.0.1` address until you press Ctrl+C. Your site and
-repository stay untouched. A local `README.md` path works too. `--assistant on` adds the
+WebMCPlet reads your README and serves a plain page of your entries
+with the search panel at `127.0.0.1`. A local `README.md` path works too. `--assistant on` adds the
 [assistant](#assistant). The visitor tools appear in a browser that provides WebMCP (example: 
 Chrome started with `--enable-blink-features=WebMCP`).
 
@@ -129,6 +132,7 @@ one JSON action per turn, at most 8 turns and 30 seconds per turn, and sees shor
 such as `r1` in place of item IDs. The answer shows "List result:", rows from tool results,
 then "AI response:", the model's text with refs replaced by item names. That text is withheld
 when it names an item the tools did not return.
+
 Follow-up questions continue the conversation: each request carries a recap of the last
 3 turns (question, answer text, and its items as refs with names), and refs and items from
 earlier answers stay valid. "New conversation" starts over.
@@ -192,15 +196,7 @@ Use these options with `markdown` or `try`:
 | `--emphasis-sections "App Automation via Composio"` | Interpret standalone bold or italic group labels inside those sections as subheadings. |
 | `--report skips.json` | Write skipped link targets, source lines and reasons as JSON. The report covers the selected sections. |
 
-Scored on [open-source-mac-os-apps](https://github.com/serhii-londar/open-source-mac-os-apps)
-`23b6184`, against that list's own `applications.json`: 978 of its 984 items found and
-no others; names and descriptions equal for all 978; section sets equal for 975. The 6
-missing items do not appear in the README, and the 3 section differences are JSON
-categories the README has no heading for. Two apps that share the repository URL
-`hg.mozilla.org/mozilla-central`, Firefox and Thunderbird, become one item. Rerun the
-score with `scripts/score_webmcplet_importer.cjs`.
-
-### GitHub stars (optional)
+### GitHub stars (optional, Stargazer)
 
 `--github-stars on` on `build.cjs markdown` or `build.cjs try` asks the GitHub REST API
 for the stargazer count of each item whose URL is a GitHub repository, and declares a
