@@ -23,13 +23,13 @@ voice:
   url: http://127.0.0.1:5801
   reference: British_female_The-basement-horror-films.wav
   seed: 1234
-  speed: 1.0
+  speed: 1.1
   # Delivery. Chatterbox defaults are exaggeration 0.5, cfg_weight 0.5; lower
   # exaggeration is calmer, lower cfg_weight is slower and more deliberate.
   exaggeration: 0.35
   cfg_weight: 0.5
   temperature: 0.6
-  beats: { short: 0.25, long: 0.55 }
+  beats: { short: 0.2, long: 0.5 }
   # How names are spoken; captions keep the written form. Tune by ear.
   pronounce:
     WebMCPlet: Web M C P-let
@@ -59,7 +59,7 @@ scenes:
   - id: s03-slop
     component: Placeholder
     pad: 0.6
-    vo: In a web filling up with slop, / curated data like this is rare. // And valuable.
+    vo: In a web filling up with slop, / curated data like this is rare and valuable.
     picture: Grey generic listicle windows crowd in; the inked curated windows stay crisp.
 
   - id: s04-no-search
@@ -71,7 +71,7 @@ scenes:
   - id: s05-agent-guesses
     component: Placeholder
     pad: 0.6
-    vo: Send an AI agent, / and it has to scrape the page, // and guess.
+    vo: Send an AI agent, / it has to scrape the page. // Then it guesses.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
 
   - id: s06-one-script
@@ -89,26 +89,26 @@ scenes:
   - id: s08-agent-tools
     component: AgentTools
     pad: 1.2
-    vo: And agents find tools right on the page, / through WebMCP. // They call the list's own search, / and come back with answers from it. / Not from a guess.
+    vo: Agents find tools right on the page, / through WebMCP. // They call the list's own search, / answering from the list itself. / Not from a guess.
     note: from the list, not a guess
 
   - id: s08b-agent-browser
     component: AgentBrowser
     pad: 0.8
-    vo: Your own agent can do this on its own. // Just give it the URL. / It opens the page, / finds the tools, / and answers from the list.
+    vo: Your own agent can do this on its own. // Just give it the URL. / It opens the page, / finds the tools, / answers from the list.
     note: just the URL
 
   - id: s09-on-device
     component: Placeholder
     pad: 0.6
-    vo: Only using Chrome? / Never used an agent? // Chrome's built-in model runs on your own device, / and uses the same tools. // No account. / No key.
+    vo: Only using Chrome? / Never used an agent? // Chrome's built-in model runs on your own device, / using the same tools. // No account. / No key.
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale
     component: Finale
     pad: 2.5
     minSeconds: 24   # the card wall needs time to read
-    vo: And it works for any list. // Ask a real question, / and get the list's own answer. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings it to the agentic web.
+    vo: It works for any list. // Ask a real question, / get the list's own answer. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings it to the agentic web.
     # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]

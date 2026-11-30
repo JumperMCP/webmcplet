@@ -17,10 +17,16 @@ const COL = 1170; // agent column
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const Card: React.FC<{ x: number; y: number; w: number; h: number; seed: number; dark?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({ x, y, w, h, seed, dark, children, style }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, ...style }}>
-    <div style={{ position: "absolute", inset: 0, background: dark ? colors.code : colors.page, color: dark ? colors.codeText : colors.ink, borderRadius: 6, padding: "20px 26px", fontFamily: fonts.mono, fontSize: 23, lineHeight: 1.5, overflow: "hidden" }}>{children}</div>
-    <Sketch width={w} height={h}><Rough shape={{ kind: "rect", x: 0, y: 0, w, h }} seed={seed} strokeWidth={2.5} /></Sketch>
+const Link: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span style={{ textDecoration: "underline", textDecorationColor: colors.accent, textDecorationThickness: 3, textUnderlineOffset: 6 }}>{children}</span>
+);
+
+// A chat message: rounded, handwritten, with who said it.
+const ChatBubble: React.FC<{ x: number; y: number; w: number; who: string; p: number; children: React.ReactNode }> = ({ x, y, w, who, p, children }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, opacity: p, transform: `translateY(${(1 - p) * 30}px)`,
+    background: who === "You" ? colors.paperShade : colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 22,
+    padding: "14px 24px", fontFamily: fonts.hand, fontSize: 36, lineHeight: 1.25, color: colors.ink }}>
+    <b>{who}:</b> {children}
   </div>
 );
 
@@ -63,42 +69,38 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         })}
       </div>
 
-      {/* The agent's side. */}
-      <Card x={COL} y={170} w={660} h={96} seed={41} style={{ opacity: s(0.14), transform: `translateX(${(1 - s(0.14)) * 80}px)` }}>
-        <span style={{ fontFamily: fonts.hand, fontSize: 36 }}>you: </span>
-        <span style={{ fontFamily: fonts.hand, fontSize: 36 }}>find me a video editor with a timeline</span>
-      </Card>
-      <Card x={COL} y={300} w={660} h={120} seed={42} dark style={{ opacity: s(0.24) }}>
-        <div style={{ opacity: 0.6, fontSize: 18 }}>agent calls</div>
-        <div style={{ whiteSpace: "pre-wrap", wordBreak: "break-all" }}>{call.slice(0, typed)}</div>
-      </Card>
+      {/* The chat, in handwriting: what a person sees. */}
+      <ChatBubble x={COL + 60} y={170} w={600} who="You" p={s(0.14)}>find me a video editor with a timeline</ChatBubble>
 
-      {/* The tool result lifts out of the page. */}
-      <Card
-        x={interpolate(lift, [0, 1], [LEFT.x + 120, COL])} y={interpolate(lift, [0, 1], [LEFT.y + 300, 480])}
-        w={660} h={190} seed={43}
-        style={{ opacity: Math.min(1, lift * 2), transform: `scale(${interpolate(lift, [0, 1], [0.6, 1])}) rotate(${(1 - lift) * -4}deg)`, transformOrigin: "0 0", boxShadow: `10px 12px 0 ${colors.paperShade}` }}
-      >
-        <div style={{ fontSize: 19, color: colors.inkSoft }}>{`{ "total": ${q.total}, "items": [`}</div>
-        {shown.map((it) => (
-          <div key={it.id} style={{ fontSize: 20, marginLeft: 18, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {`{ "name": `}<b>{JSON.stringify(it.name)}</b>{`, "description": ${JSON.stringify(it.description)} },`}
+      {/* Behind the scenes, in code: what the agent and the page exchange. */}
+      <div style={{ position: "absolute", left: COL, top: 300, width: 660, height: 250, opacity: s(0.22) }}>
+        <div style={{ position: "absolute", inset: 0, background: colors.code, color: colors.codeText, borderRadius: 6, padding: "18px 26px", fontFamily: fonts.mono, overflow: "hidden" }}>
+          <div style={{ fontSize: 17, opacity: 0.65, letterSpacing: 1 }}>BEHIND THE SCENES · WEBMCP</div>
+          <div style={{ fontSize: 20, marginTop: 14, whiteSpace: "nowrap" }}>
+            <span style={{ color: colors.accent }}>→ </span>{call.slice(0, typed)}
           </div>
-        ))}
-        <div style={{ fontSize: 19, color: colors.inkSoft, marginLeft: 18 }}>{`… ${q.total - shown.length} more ] }`}</div>
-      </Card>
-
-      <Card x={COL} y={700} w={660} h={130} seed={44} style={{ opacity: answer, transform: `translateY(${(1 - answer) * 40}px)` }}>
-        <div style={{ fontFamily: fonts.hand, fontSize: 34, lineHeight: 1.25 }}>
-          agent: Two from the list: <b>{shown[0].name}</b> and <b>{shown[1].name}</b>. Links go straight to their entries ↗
+          <div style={{ marginTop: 16, opacity: Math.min(1, lift * 1.5), transform: `translateX(${(1 - lift) * -500}px)` }}>
+            <div style={{ fontSize: 22 }}><span style={{ color: colors.accent }}>← </span>{`{ "total": ${q.total}, "items": [`}</div>
+            {shown.map((it) => (
+              <div key={it.id} style={{ fontSize: 19, marginLeft: 44, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", opacity: 0.9 }}>
+                {`{ "name": `}<b>{JSON.stringify(it.name)}</b>{`, "description": ${JSON.stringify(it.description)} },`}
+              </div>
+            ))}
+            <div style={{ fontSize: 19, marginLeft: 44, opacity: 0.6 }}>{`… ${q.total - shown.length} more ] }`}</div>
+          </div>
         </div>
-      </Card>
+        <Sketch width={660} height={250}><Rough shape={{ kind: "rect", x: 0, y: 0, w: 660, h: 250 }} seed={42} strokeWidth={2.5} /></Sketch>
+      </div>
+
+      <ChatBubble x={COL} y={590} w={620} who="Agent" p={answer}>
+        I found two on the list: <Link>{shown[0].name}</Link> and <Link>{shown[1].name}</Link>.
+      </ChatBubble>
 
       {/* Notes stay above y 900: the captions own the bottom of the frame. */}
-      <HandNote text={scene.note ?? ""} at={at(F, 0.8)} x={COL + 150} y={842} size={50} rotate={-2}
-        arrow={{ x1: COL + 140, y1: 870, x2: COL + 60, y2: 836 }} />
+      <HandNote text={scene.note ?? ""} at={at(F, 0.8)} x={COL + 150} y={735} size={50} rotate={-2}
+        arrow={{ x1: COL + 140, y1: 763, x2: COL + 60, y2: 728 }} />
       <Sketch width={1920} height={1080}>
-        {glow > 0 && <Rough shape={{ kind: "line", x1: COL, y1: 375, x2: LEFT.x + 520, y2: LEFT.y - 40 }} stroke={colors.accent} strokeWidth={3} progress={glow} seed={45} />}
+        {glow > 0 && <Rough shape={{ kind: "line", x1: COL, y1: 400, x2: LEFT.x + 520, y2: LEFT.y - 40 }} stroke={colors.accent} strokeWidth={3} progress={glow} seed={45} />}
       </Sketch>
     </Camera>
   );

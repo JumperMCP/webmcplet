@@ -17,7 +17,7 @@ for (const [file, step] of [["data.json", "data.mjs"], ["lists.json", "lists.mjs
 }
 
 const WORDS_PER_SECOND = 2.6;
-const LEAD_IN = 0.3; // seconds of picture before the line starts
+const LEAD_IN = 0.6; // seconds of picture before the line starts: the gap between blocks
 const MAX_WORDS = 7; // per caption
 const script = readScript();
 const manifest = readJson(at("public", "voice", "manifest.json"), {});
