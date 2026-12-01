@@ -82,6 +82,15 @@ async function call(page, name, args) {
     const source = panel.locator('footer').getByRole('link', { name: 'Awesome Claude Skills' });
     assert.equal(await source.getAttribute('href'), found.list.source_url);
     if (recording) await page.waitForTimeout(2500);
+    await panel.getByRole('button', { name: 'Close', exact: true }).click();
+    const inlineSearch = page.locator('.list-search').getByRole('button', { name: 'Search', exact: true });
+    await inlineSearch.focus();
+    await inlineSearch.press('Enter');
+    await panel.getByRole('dialog').waitFor();
+    assert.equal(await panel.locator('#wm-query').inputValue(), 'Webapp Testing');
+    assert.equal(await panel.locator('#wm-query').evaluate(el => el.matches(':focus')), true);
+    await panel.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'open-search', null, { timeout: 3000 });
     const video = page.video();
     await context.close();
     if (video) {

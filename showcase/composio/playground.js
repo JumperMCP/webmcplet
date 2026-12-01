@@ -11,6 +11,18 @@
     return;
   }
 
+  const inlineSearch = document.querySelector('#open-search');
+  const panel = ready.panel?.shadowRoot;
+  const trigger = panel?.querySelector('[part="trigger"]');
+  const dialog = panel?.querySelector('dialog');
+  if (trigger && dialog) {
+    inlineSearch.disabled = false;
+    inlineSearch.addEventListener('click', () => {
+      dialog.addEventListener('close', () => inlineSearch.focus(), { once: true });
+      trigger.click();
+    });
+  }
+
   const tools = new Map(ready.tools.map(tool => [tool.name, tool]));
   const state = document.querySelector('#registration');
   state.textContent = ready.registered.length
