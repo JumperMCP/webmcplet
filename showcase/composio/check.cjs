@@ -31,6 +31,9 @@ async function call(page, name, args) {
     const item = found.items.find(i => i.name === 'Webapp Testing');
     assert.ok(item);
     const detail = await call(page, 'list_get', { id: item.id });
+    assert.equal(found.list.source_url, 'https://github.com/ComposioHQ/awesome-claude-skills');
+    assert.equal(found.list.source_revision, 'be2a406907dbc61b73e6827ded415c96139d13a2');
+    assert.deepEqual(detail.list, found.list);
     assert.match(detail.fields.instructions, /\/blob\/[a-f0-9]{40}\/webapp-testing\/SKILL\.md$/);
     const evidence = [
       ['list_sections({})', sections.sections.length + ' sections, including Development & Code Tools'],
@@ -62,6 +65,8 @@ async function call(page, name, args) {
     const link = panel.getByRole('link', { name: 'Webapp Testing', exact: true });
     await link.waitFor();
     assert.equal(await link.getAttribute('href'), detail.fields.instructions);
+    const source = panel.locator('footer').getByRole('link', { name: 'Awesome Claude Skills' });
+    assert.equal(await source.getAttribute('href'), found.list.source_url);
     if (recording) await page.waitForTimeout(2500);
     const video = page.video();
     await context.close();

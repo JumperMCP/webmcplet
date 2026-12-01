@@ -18,27 +18,28 @@ jobs:
           ref: be2a406907dbc61b73e6827ded415c96139d13a2
           path: source
           persist-credentials: false
-      - name: Check out the showcase's pinned v0.3.0 source for PR tests
+      - name: Check out the showcase's pinned v0.4.1 source for PR tests
         if: github.event_name == 'pull_request'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 38e6cebe28aa89033a825e9eabd92d0c04806188
-          path: runtime-0.3.0
+          ref: 62c768fd94eae4ab2dce41e0db4144adc29fbbc1
+          path: release-source
           persist-credentials: false
       - name: Install release
         run: |
           mkdir -p install
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             cd install
-            base=https://github.com/JumperMCP/webmcplet/releases/download/v0.3.0
-            curl -fsSLO "$base/webmcplet-v0.3.0.tar.gz"
+            base=https://github.com/JumperMCP/webmcplet/releases/download/v0.4.1
+            curl -fsSLO "$base/webmcplet-v0.4.1.tar.gz"
             curl -fsSLO "$base/SHA256SUMS"
           else
-            bash runtime-0.3.0/scripts/package-release.sh install
+            bash release-source/scripts/package-release.sh install
             cd install
           fi
           sha256sum -c SHA256SUMS
-          tar xzf webmcplet-v0.3.0.tar.gz
+          echo 'bcb847da22e54b9a68347cc3f4c566daf6c3e6e95c18a9fd41baf320a81faa9d  webmcplet-v0.4.1.tar.gz' | sha256sum -c -
+          tar xzf webmcplet-v0.4.1.tar.gz
       - name: Build and test Pages layout
         run: |
           node showcase/composio/build.cjs source install public/composio https://jumpermcp.github.io/webmcplet/composio/
@@ -67,6 +68,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish preview
+      - name: Publish showcase
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
