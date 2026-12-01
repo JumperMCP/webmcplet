@@ -14,12 +14,18 @@ Anyone can include WebMCPlet in their Awesome List. List entries can contain a w
 - **Previews and diagnostics stay local.** The preview serves specific files locally and limits what the browser can load. The optional assistant runs on the device. Its diagnostic trace is opt-in and clears when you start a new conversation.
 - **Maintainers verify.** The release workflow tests the build and checks the archive hashes. Adopters can pin the Action to an official release commit, verify the archive or compare an installed script with its published SHA-256. [Releases](https://github.com/JumperMCP/webmcplet/releases) · [Runtime hashes](CHANGELOG.md)
 
+## v0.4.1
+
+- **Identify the list source.** The search panel links the list title to the maintainer’s source or published page and credits WebMCPlet for search. Agent search and item lookups carry the same list identity, including the source revision when supplied. Descriptions are attributed to the list maintainer.
+- **Keep the list available when star lookups fail.** Optional lookups keep successful counts, including zero. The build reports unavailable repositories and how many it skipped after a rate limit.
+- **Check that results remain reachable.** Tests follow search results, sections and field declarations to the final page. They cover large catalogs and pages shortened by the tool reply limit.
+
 ## Planned
 
 - **Check external HTTPS links.** The default Action will check project sites as well as repository links. After one 404 or 410 the entry stays searchable. A second independent miss at its primary link removes it from results and records why. A successful recheck restores it. Secondary-link failures, timeouts and rate limits get separate outcomes. A sharp drop in entries will publish with a warning. Requests will be limited to public destinations, including after redirects, and arbitrary sites will receive no repository credentials.
-- **Show the origin of claims and commands.** The panel and agent results will identify the list source and distinguish maintainer descriptions from independently observed facts. An installation shortcut will require a reviewed reference to the project’s own instructions. A changed command or project identity will trigger a new review. A working link establishes that an address responded. Determining who controls the project takes different evidence.
-- **Flag search manipulation and import errors.** Maintainers will get source locations for likely duplicates, repetitive descriptions, unresolved templates and ambiguous rows. They can review those in context. Legitimate projects from the same organization will remain searchable. Large-list tests will check that visitors and agents can reach every page.
-- **Show how much was checked.** Build reports, the panel and agent tools will distinguish current, stale, unavailable and unchecked observations. Optional lookups will respect provider retry times and preserve useful results when a run ends early. Coverage figures will travel with the list and require no reporting service.
+- **Show the origin of claims and commands.** Item details will distinguish maintainer claims from independently observed facts at the field level. An installation shortcut will require a reviewed reference to the project’s own instructions. A changed command or project identity will trigger a new review.
+- **Flag search manipulation and import errors.** Maintainers will get source locations for likely duplicates, repetitive descriptions, unresolved templates and ambiguous rows. They can review those in context. Legitimate projects from the same organization will remain searchable.
+- **Show how much was checked.** Build reports, the panel and agent tools will distinguish current, stale, unavailable and unchecked observations. Future checks will reuse dated observations and respect provider retry times. Coverage figures will travel with the list and require no reporting service.
 - **Identify modified installations.** Source details will distinguish the list revision from the runtime’s declared origin and version. A maintainer can identify a fork there. An official release gives visitors an independent point of comparison.
 
 ## Report a problem

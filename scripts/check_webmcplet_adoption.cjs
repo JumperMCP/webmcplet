@@ -74,7 +74,7 @@ function serveStatic(root) {
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-async function tools(page, url) {
+async function tools(page, url, sourceUrl) {
   const violations = [], requested = new Set();
   page.on('request', request => requested.add(new URL(request.url()).origin));
   await page.exposeFunction('recordPolicyViolation', directive => violations.push(directive));
@@ -88,7 +88,13 @@ async function tools(page, url) {
     return typeof result === 'string' ? JSON.parse(result) : result;
   });
   assert.deepEqual(found.items.map(i => i.name), ['Inkwell', 'Plainpage']);
+  assert.equal(found.list.source_url, sourceUrl);
   await page.locator(PANEL).locator('button.trigger').click();
+  const footer = page.locator(PANEL).locator('footer');
+  const source = footer.getByRole('link', { name: found.list.title, exact: true });
+  await source.waitFor();
+  assert.equal(await source.getAttribute('href'), sourceUrl || found.page_url);
+  assert.match(await footer.textContent(), / · Search by WebMCPlet/);
   await page.locator(PANEL).locator('#wm-query').fill('video'); await page.keyboard.press('Enter');
   const results = page.locator(PANEL).locator('ol[aria-label="Results"] li');
   await results.first().waitFor();
@@ -96,6 +102,33 @@ async function tools(page, url) {
   assert.equal(await results.locator('a').first().textContent(), 'Reelcut');
   assert.deepEqual(violations, []);
   assert.deepEqual([...requested], [new URL(url).origin]);
+}
+
+async function browseEveryPage(browser, url, doc) {
+  const page = await browser.newPage();
+  try {
+    const items = Array.from({ length: 33 }, (_, i) => ({
+      ...doc.items[0], id: 'page-' + i, name: 'Project ' + i, fields: { note: '字'.repeat(1300) }
+    }));
+    const list = { ...doc, items, fields: { note: { label: 'Note', meaning: 'Publisher note', type: 'string' } } };
+    await page.route('**/list.json', route => route.fulfill({ json: list }));
+    await page.goto(url);
+    const panel = page.locator(PANEL);
+    await panel.locator('button.trigger').click();
+    await panel.locator('#wm-query').press('Enter');
+    const rows = panel.locator('ol[aria-label="Results"] li');
+    await rows.first().waitFor();
+    const more = panel.getByRole('button', { name: 'Show more', exact: true });
+    let shown = await rows.count();
+    assert.ok(shown > 0 && shown < 12);
+    while (shown < items.length) {
+      await more.click();
+      await rows.nth(shown).waitFor();
+      shown = await rows.count();
+    }
+    assert.deepEqual(await rows.locator('a').allTextContents(), items.map(i => i.name));
+    assert.equal(await more.isVisible(), false);
+  } finally { await page.close(); }
 }
 
 async function fieldControls(browser, url, doc) {
@@ -232,7 +265,9 @@ async function assistantPermissions(browser, url) {
     fs.writeFileSync(path.join(site, 'webmcplet', 'index.html'),
       '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Awesome X</title>' + tag + '</head><body><h1>Awesome X</h1></body></html>');
     server = await serveStatic(path.join(site, 'webmcplet'));
-    await tools(await browser.newPage(), 'http://127.0.0.1:' + server.address().port + '/');
+    await tools(await browser.newPage(), 'http://127.0.0.1:' + server.address().port + '/', 'https://github.com/you/awesome-x');
+    await browseEveryPage(browser, 'http://127.0.0.1:' + server.address().port + '/',
+      JSON.parse(fs.readFileSync(path.join(site, 'webmcplet', 'list.json'), 'utf8')));
     report.add = 'documented build and tag; tools and panel search work';
     await fieldControls(browser, 'http://127.0.0.1:' + server.address().port + '/',
       JSON.parse(fs.readFileSync(path.join(site, 'webmcplet', 'list.json'), 'utf8')));

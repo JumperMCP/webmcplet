@@ -2,6 +2,7 @@
  * Used by `build.cjs markdown --github-stars` and `build.cjs try --github-stars`. */
 "use strict";
 
+const { responseText } = require("./webmcplet.js");
 const REPOSITORY = /^https?:\/\/(?:www\.)?github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?(?:[?#].*)?$/i;
 
 // "owner/name" for a GitHub repository URL, or null for anything else.
@@ -12,9 +13,15 @@ function repositoryOf(url) {
 
 const FIELD = { label: "GitHub stars", type: "number", meaning: "Stargazer count of the GitHub repository.", source: "GitHub REST API" };
 
-// Records `github_stars` on items whose URL is a GitHub repository. Without a token,
-// GitHub allows 60 requests an hour; with GITHUB_TOKEN, 5,000. When the limit is
-// reached, the remaining items stay unrecorded and read Unknown.
+async function rateLimited(response) {
+  if (response.status === 429) return true;
+  if (response.status !== 403) return false;
+  if (response.headers.has("retry-after") || response.headers.get("x-ratelimit-remaining") === "0") return true;
+  const error = JSON.parse(await responseText(response, 256 * 1024));
+  return /secondary rate limit/i.test(error?.message);
+}
+
+// Record successful observations even when another repository is unavailable.
 async function addGithubStars(doc, options = {}) {
   const token = options.token === undefined ? process.env.GITHUB_TOKEN : options.token;
   const fetchImpl = options.fetch || fetch;
@@ -28,13 +35,18 @@ async function addGithubStars(doc, options = {}) {
   async function worker() {
     while (!limited && next < targets.length) {
       const target = targets[next++];
-      const response = await fetchImpl("https://api.github.com/repos/" + target.repository, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
-      if (response.status === 429 || (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0")) {
-        limited = true;
-        counts.notChecked++;
-        continue;
+      let stars;
+      try {
+        const response = await fetchImpl("https://api.github.com/repos/" + target.repository, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
+        if (await rateLimited(response)) {
+          limited = true;
+          counts.notChecked++;
+          continue;
+        }
+        if (response.ok) stars = JSON.parse(await responseText(response, 256 * 1024))?.stargazers_count;
+      } catch {
+        // Network, size and decoding errors leave only this observation unavailable.
       }
-      const stars = response.ok ? JSON.parse(await require("./webmcplet.js").responseText(response, 256 * 1024)).stargazers_count : undefined;
       if (Number.isInteger(stars) && stars >= 0) {
         target.item.fields = Object.assign({}, target.item.fields, { github_stars: stars });
         counts.recorded++;
@@ -51,7 +63,7 @@ async function addGithubStars(doc, options = {}) {
 
 function describe(counts) {
   return counts.recorded + " of " + counts.repositories + " GitHub repositories have stars; " + counts.unavailable +
-    " unavailable" + (counts.notChecked ? ", " + counts.notChecked + " not checked after the rate limit (set GITHUB_TOKEN)" : "") + ".";
+    " unavailable" + (counts.notChecked ? ", " + counts.notChecked + " not checked after the rate limit" : "") + ".";
 }
 
 module.exports = { repositoryOf, addGithubStars, describe };

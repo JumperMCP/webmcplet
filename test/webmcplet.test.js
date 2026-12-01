@@ -339,6 +339,61 @@ test("list labels stay data and reserved field keys fail closed", () => {
   assert.deepEqual(Object.keys(Object.prototype), []);
 });
 
+test("search and detail attribute the publisher, including field lookups and empty searches", async () => {
+  for (const metadata of [{}, { source_url: "invalid" }, { source_url: "https://example.org/repo", source_revision: "rev-12" }]) {
+    const doc = fixture();
+    Object.assign(doc.list, metadata);
+    const expected = { title: doc.list.title, page_url: doc.list.page_url };
+    if (metadata.source_revision) Object.assign(expected, metadata);
+    const [sections, find, get] = W.tools(doc, {});
+    const overview = await sections.execute({});
+    assert.deepEqual(overview.list, { ...expected, items: doc.items.length });
+    for (const result of [await find.execute({}), await find.execute({ query: "absent" }),
+      await get.execute({ id: "a" }), await get.execute({ id: "a", field: "stars" })]) {
+      assert.equal(result.ok, true);
+      assert.deepEqual(result.list, expected);
+      assert.equal(result.page_url, expected.page_url);
+    }
+  }
+});
+
+test("every item, section and field is reachable across large and byte-limited pages", async () => {
+  const doc = fixture();
+  doc.sections = Array.from({ length: 220 }, (_, i) => ({ id: "s" + i, title: "部門".repeat(70) + i }));
+  doc.fields = Object.fromEntries(Array.from({ length: 80 }, (_, i) => ["field" + i, {
+    label: "Note " + i, meaning: "Field description. ".repeat(25), type: "text"
+  }]));
+  doc.fields.note = { label: "Name", meaning: "Recorded name.", type: "string" };
+  doc.items = Array.from({ length: 3218 }, (_, i) => ({
+    id: "id" + i, name: "Item " + i, url: "https://example.org/" + i,
+    description: "", sections: [doc.sections[i % doc.sections.length].id],
+    fields: i < 12 ? { note: "字".repeat(1300) } : {}
+  }));
+  const [sections, find] = W.tools(doc, {});
+  async function collect(tool, cursor, nextCursor, keys) {
+    const ids = [];
+    let offset = 0, pages = 0;
+    do {
+      const result = await tool.execute({ [cursor]: offset });
+      assert.equal(result.ok, true);
+      assert.ok(Buffer.byteLength(JSON.stringify(result)) <= 32768);
+      ids.push(...keys(result));
+      offset = result[nextCursor];
+      if (offset !== undefined) assert.equal(offset, ids.length);
+      if (offset !== undefined) assert.ok(keys(result).length > 0);
+      pages++;
+    } while (offset !== undefined);
+    assert.ok(pages > 1);
+    return ids;
+  }
+  const first = await find.execute({});
+  assert.equal(first.total, doc.items.length);
+  assert.ok(first.items.length < W.PAGE);
+  assert.deepEqual(await collect(find, "offset", "next_offset", r => r.items.map(i => i.id)), doc.items.map(i => i.id));
+  assert.deepEqual(await collect(sections, "offset", "next_offset", r => r.sections.map(s => s.id)), doc.sections.map(s => s.id));
+  assert.deepEqual(await collect(sections, "field_offset", "next_field_offset", r => Object.keys(r.fields)), Object.keys(doc.fields));
+});
+
 test("streaming response limit applies even without a declared length", async () => {
   assert.equal(await W.responseText(new Response("日本語"), 9), "日本語");
   await assert.rejects(W.responseText(new Response("日本語"), 8), /byte limit/);
