@@ -1,4 +1,4 @@
-/* Build the Composio demo using the files installed from the v0.3.0 release.
+/* Build the Composio demo using the files installed from the pinned release.
  * node build.cjs SOURCE_CHECKOUT RELEASE_DIR OUTPUT_DIR PAGE_URL [--directory]
  */
 'use strict';
@@ -9,7 +9,8 @@ const { execFileSync } = require('node:child_process');
 
 const repository = 'https://github.com/ComposioHQ/awesome-claude-skills';
 const revision = 'be2a406907dbc61b73e6827ded415c96139d13a2';
-const digest = 'e2283e3bc51ad7b4278ebad85341948f99e6e8eaccf2539f7add810957688dd5';
+const version = '0.4.1';
+const digest = 'a3d8706fa5ed3d5e1f42766cbc60b679d07edab773d64d6793d71b9c1d9c777f';
 const [checkout, release, output, pageUrl, mode] = process.argv.slice(2);
 if (!checkout || !release || !output || !pageUrl || (mode && mode !== '--directory')) {
   throw Error('Expected SOURCE_CHECKOUT RELEASE_DIR OUTPUT_DIR PAGE_URL [--directory]');
@@ -17,7 +18,7 @@ if (!checkout || !release || !output || !pageUrl || (mode && mode !== '--directo
 const page = new URL(pageUrl);
 if (!['http:', 'https:'].includes(page.protocol)) throw Error('Use an HTTP(S) page URL');
 const runtime = fs.readFileSync(path.join(release, 'webmcplet.js'));
-if (crypto.createHash('sha256').update(runtime).digest('hex') !== digest) throw Error('Expected WebMCPlet 0.3.0');
+if (crypto.createHash('sha256').update(runtime).digest('hex') !== digest) throw Error('Expected WebMCPlet ' + version);
 const { importMarkdown, leadingLink } = require(path.resolve(release, 'markdown.js'));
 const { validate, normalizeUrl } = require(path.resolve(release, 'webmcplet.js'));
 
@@ -88,7 +89,7 @@ for (const item of doc.items) {
   if (instructions) { item.link = instructions; item.fields.instructions = instructions; }
   byId.set(item.id, item);
 }
-const report = { repository, revision, runtime: '0.3.0', runtime_sha256: digest, readme_items: doc.items.length,
+const report = { repository, revision, runtime: version, runtime_sha256: digest, readme_items: doc.items.length,
   directory_additions: 0, overlaps: 0, unresolved };
 if (mode === '--directory') {
   const section = 'directory-automations';
@@ -125,7 +126,7 @@ const html = `<!doctype html>
 <p>Search Composio’s list by skill or section. Try “Webapp Testing” and open its instructions. A browser agent with WebMCP can use the same list.</p>
 <p>${report.readme_items} README entries · ${report.directory_additions} additional directory skills · <a href="coverage.json">${unresolved.length} unresolved README links</a></p>
 <p><a href="${escapeHtml(example.link)}">Read Webapp Testing’s SKILL.md</a> · <a href="list.json">Browse the list data</a></p></main>
-<footer>Independent demo by <a href="https://github.com/JumperMCP/webmcplet">JumperMCP</a>, using WebMCPlet 0.3.0.
+<footer>Independent demo by <a href="https://github.com/JumperMCP/webmcplet">JumperMCP</a>, using WebMCPlet ${version}.
 List entries adapted from <a href="${sourceReadme}">Composio’s README at ${revision.slice(0,7)}</a> under <a href="LICENSE-Apache-2.0.txt">Apache 2.0</a>. Individual skills carry their upstream licenses. <a href="LICENSE-WebMCPlet.txt">WebMCPlet license</a>.</footer></body></html>\n`;
 fs.mkdirSync(output, { recursive: true });
 for (const [filename, value] of Object.entries({ 'index.html': html, 'list.json': JSON.stringify(doc) + '\n',

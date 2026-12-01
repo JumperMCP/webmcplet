@@ -12,6 +12,8 @@ tools and a search panel on your page.
 WebMCPlet is a drop-in solution: No server to install, no dependencies, nothing is 
 imported, no telemetry.
 
+Try the [Composio Awesome Claude Skills showcase](https://jumpermcp.github.io/webmcplet/composio/). Search for “Webapp Testing” to open its instructions.
+
 ## Try it (preview)
 
 Download WebMCPlet into an empty folder (use a supported Node.js LTS and GitHub CLI). Then preview your list
