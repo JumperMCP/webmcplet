@@ -35,6 +35,14 @@ async function call(page, name, args) {
     assert.equal(found.list.source_revision, 'be2a406907dbc61b73e6827ded415c96139d13a2');
     assert.deepEqual(detail.list, found.list);
     assert.match(detail.fields.instructions, /\/blob\/[a-f0-9]{40}\/webapp-testing\/SKILL\.md$/);
+    const runExample = page.getByRole('button', { name: 'Run example' });
+    await runExample.click();
+    const result = page.locator('#example-result');
+    await result.waitFor();
+    assert.equal(await result.getByRole('link', { name: 'Open SKILL.md' }).getAttribute('href'), detail.fields.instructions);
+    await result.locator('summary').click();
+    assert.ok((await result.locator('pre').textContent()).includes(item.id));
+    assert.equal(await page.locator('#registration').textContent(), '3 tools registered in this browser');
     const evidence = [
       ['list_sections({})', sections.sections.length + ' sections, including Development & Code Tools'],
       ['list_find({query: "Webapp Testing"})', item.name + ' · ' + item.description],
