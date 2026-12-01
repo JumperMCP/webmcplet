@@ -40,3 +40,29 @@ test("addGithubStars stops at the rate limit and counts what it did not check", 
   assert.deepEqual(counts, { repositories: 3, recorded: 1, unavailable: 0, notChecked: 2 });
   assert.match(describe(counts), /2 not checked after the rate limit/);
 });
+
+test("an interrupted or malformed lookup preserves other workers' observations", async () => {
+  const names = ["zero", "offline", "bad-json", "denied", "ok"];
+  const list = doc(names.map(name => "https://github.com/o/" + name));
+  const counts = await addGithubStars(list, { token: "", concurrency: 2, fetch: async url => {
+    const name = url.split("/").pop();
+    if (name === "offline") throw new Error("offline");
+    if (name === "bad-json") return new Response("incomplete");
+    if (name === "denied") return response(403, { message: "Forbidden" });
+    return response(200, { stargazers_count: name === "zero" ? 0 : 17 });
+  } });
+  assert.deepEqual(counts, { repositories: 5, recorded: 2, unavailable: 3, notChecked: 0 });
+  assert.deepEqual(list.items.map(i => i.fields?.github_stars), [0, undefined, undefined, undefined, 17]);
+  assert.deepEqual(validate(list), []);
+});
+
+test("secondary limits stop new lookups and account for skipped repositories", async () => {
+  for (const limited of [response(429, {}), response(403, {}, { "retry-after": "60" }),
+    response(403, { message: "You have exceeded a secondary rate limit." })]) {
+    const list = doc(["https://github.com/o/a", "https://github.com/o/b"]);
+    let calls = 0;
+    const counts = await addGithubStars(list, { token: "", concurrency: 1, fetch: async () => { calls++; return limited; } });
+    assert.equal(calls, 1);
+    assert.deepEqual(counts, { repositories: 2, recorded: 0, unavailable: 0, notChecked: 2 });
+  }
+});

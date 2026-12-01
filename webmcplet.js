@@ -8,7 +8,7 @@
 })(typeof globalThis === "object" ? globalThis : this, function () {
   "use strict";
 
-  var RELEASE = "0.4.0"; // This script's version; CHANGELOG.md records each with its SHA-256.
+  var RELEASE = "0.4.1"; // This script's version; CHANGELOG.md records each with its SHA-256.
   var VERSION = 1; // The list document schema.
   var PAGE = 12;
   var MAX_QUERY = 160;
@@ -207,6 +207,14 @@
     return a < b ? -1 : a > b ? 1 : 0;
   }
 
+  function listSource(list) {
+    var source = { title: list.title, page_url: list.page_url };
+    var url = safeUrl(list.source_url);
+    if (url) source.source_url = url;
+    if (isText(list.source_revision)) source.source_revision = excerpt(list.source_revision, 512);
+    return source;
+  }
+
   // options.prefix names the tools in recovery messages, default "list".
   function create(doc, options) {
     var hint = ((options && options.prefix) || "list") + "_";
@@ -326,7 +334,8 @@
         : order);
       var result = { query: query, offset: offset, total: hits.length,
         items: hits.slice(offset, offset + PAGE).map(function (hit) { return row(hit.entry.item, hit.fields); }),
-        page_url: doc.list.page_url };
+        page_url: doc.list.page_url, list: listSource(doc.list) };
+      if (offset + result.items.length < hits.length) result.next_offset = offset + result.items.length;
       if (args.section !== undefined) result.section = args.section;
       if (applied.length) {
         // Unrecorded items cannot match a filter, so say how many have a record.
@@ -369,6 +378,7 @@
         delete out.aliases;
       }
       out.page_url = doc.list.page_url;
+      out.list = listSource(doc.list);
       return out;
     }
 
@@ -399,10 +409,10 @@
         declared[name] = out;
         fieldBytes += entryBytes;
       }
-      var list = { title: doc.list.title, page_url: doc.list.page_url, items: doc.items.length };
-      ["description", "source_url", "source_revision", "license", "generated_at"].forEach(function (key) {
-        if (key === "source_url") { var source = safeUrl(doc.list[key]); if (source) list[key] = source; }
-        else if (typeof doc.list[key] === "string") list[key] = excerpt(doc.list[key], 512);
+      var list = listSource(doc.list);
+      list.items = doc.items.length;
+      ["description", "license", "generated_at"].forEach(function (key) {
+        if (typeof doc.list[key] === "string") list[key] = excerpt(doc.list[key], 512);
       });
       var page = { list: list, sections: [], fields: declared, searched_fields: ranks.filter((name, i) => i < 3 || Object.hasOwn(declared, name)) };
       var nextField = fieldOffset + Object.keys(declared).length;
@@ -479,11 +489,11 @@
     var defined = [
       tool("_sections", "Describe " + title + ": its sections with item counts, and its declared fields with meaning, source, observation date and coverage. Continue with next_offset and next_field_offset when present.",
         { offset: {type: "integer", minimum: 0}, field_offset: {type: "integer", minimum: 0} }, [], "overview"),
-      tool("_find", "Search " + title + ". Every word of query must appear in an item’s name, aliases, description or a searched field. Returns 12 items from offset, strongest matching field first, with matched_fields and total; an empty query lists items in list order. section limits results to a section and its subsections. filters maps a filterable field to one value and reports how many items record it. total 0 means no item in this list matches.",
+      tool("_find", "Search " + title + ". Descriptions quote the list publisher. The list object identifies the source. Every word of query must appear in a name, alias, description or searched field. Returns up to 12 items, strongest matching field first, with matched_fields and total. Continue with next_offset if present. An empty query lists items in list order. section includes subsections. filters maps a filterable field to one value and reports coverage. total 0 means no item in this list matches.",
         { query: { type: "string", maxLength: MAX_QUERY }, offset: { type: "integer", minimum: 0 },
           section: { type: "string" }, filters: { type: "object", additionalProperties: { type: "string" } } }, [], "find",
         { query: { type: "string", maxLength: MAX_QUERY }, offset: { type: "integer", minimum: 0 } }),
-      tool("_get", "Return one item from " + title + " with recorded fields, or request one field by name. Unknown values are null.",
+      tool("_get", "Return one item from " + title + " with recorded fields, or request one field by name. Descriptions quote the list publisher. The list object identifies the source. Unknown values are null.",
         { id: { type: "string" }, field: { type: "string" } }, ["id"], "get")
     ];
     defined.document = function () { return list().then(function (loaded) { return loaded.doc; }); };
@@ -892,7 +902,7 @@
     var controls = new Map();
     var status = element(doc, "p", { class: "status", role: "status", "aria-live": "polite" }, frame);
     var results = element(doc, "ol", { "aria-label": "Results" }, frame);
-    var more = element(doc, "button", { type: "button", hidden: "" }, frame, "Show 12 more");
+    var more = element(doc, "button", { type: "button", hidden: "" }, frame, "Show more");
     var assistant = element(doc, "section", { "aria-labelledby": "wm-ask-title", hidden: "" }, frame);
     element(doc, "h3", { id: "wm-ask-title" }, assistant, "Ask Chrome’s on-device model");
     var modelState = element(doc, "p", { class: "state", role: "status", "aria-live": "polite" }, assistant);
@@ -911,9 +921,11 @@
     var generated = element(doc, "p", { class: "generated" }, answer);
     var views = element(doc, "p", { class: "views", hidden: "" }, answer);
     var note = element(doc, "p", {}, element(doc, "footer", {}, frame));
-    note.append("This " + label + " feature is a ");
+    note.append("List source: ");
+    var sourceLink = element(doc, "a", {}, note, title);
+    note.append(" · Search by ");
     element(doc, "a", { href: "https://github.com/JumperMCP/webmcplet" }, note, "WebMCPlet");
-    note.append(" showcase. WebMCPlet gives a list\u2019s page read-only WebMCP tools, so a browser agent can search the list and read its entries as you can here, with no server. Optional: ");
+    note.append(". ");
     var hide = element(doc, "button", { type: "button", class: "link" }, note, "Hide the " + label + " button");
     note.append(" on this page (remains hidden until this browser\u2019s site data is cleared). List admins: to hide the button by default, use ");
     element(doc, "code", {}, note, 'data-webmcplet-panel="off"');
@@ -980,6 +992,9 @@
       status.textContent = "Loading the list…";
       try { listDoc = await coreTools.document(); }
       catch (_) { status.textContent = "The list could not load. Close and retry."; return; }
+      var source = listSource(listDoc.list);
+      sourceLink.textContent = source.title;
+      sourceLink.href = source.source_url || source.page_url;
       listDoc.sections.forEach(function (s) {
         var depth = 0;
         for (var p = s.parent; p; p = (listDoc.sections.find(function (x) { return x.id === p; }) || {}).parent) depth++;

@@ -87,8 +87,12 @@ browser use the tools without token.
 | Tool | Returns |
 | --- | --- |
 | `list_sections` | List title and page URL. Sections with item counts. For each declared field: meaning, source, observation date, how many items record it. |
-| `list_find` | 12 items from `offset`, with `total`, `matched_fields` and the list's `page_url`, narrowed by `query`, `section`, `filters`. |
-| `list_get` | One full item, all fields. |
+| `list_find` | Up to 12 items from `offset`, with `total`, `matched_fields` and the list's `page_url`, narrowed by `query`, `section`, `filters`. |
+| `list_get` | One item with recorded fields, or one field requested by name. |
+
+In v0.4.1, each successful search and item lookup includes a `list` object with the publisher’s list title, `page_url`, and any available `source_url` and `source_revision`. This includes empty search results and single-field lookups. Descriptions come from the list publisher. Use `list_sections` for a field’s declared source and observation date.
+
+For search, pass `next_offset` to the next call until it is absent. A page may contain fewer than 12 items to fit the 32 KiB reply limit. For older runtimes, advance by the number of items returned until you reach `total`.
 
 **Search:** every word of `query` must appear in an item's name, aliases, description
 or a field declared with `search`. Results rank by the weakest field any word needed, 
@@ -115,6 +119,8 @@ error with a generic failure and the agent would lose the recovery instruction. 
 The corner button opens a modal dialog with search and a section filter. Results 
 link to full items. A visitor can hide the button (choice 
 stored in that browser only, tools stay registered). 
+
+In v0.4.1 the footer identifies the list publisher’s source and credits WebMCPlet for search. The list title links to its declared source URL, falling back to its published page.
 
 The panel loads no other files and makes no analytics calls. The panel sits in a shadow root. 
 **Theme it** by setting these custom properties on
@@ -203,10 +209,7 @@ Use these options with `markdown` or `try`:
 `--github-stars on` on `build.cjs markdown` or `build.cjs try` asks the GitHub REST API
 for the stargazer count of each item whose URL is a GitHub repository, and declares a
 `github_stars` field with its source and the time of the request (`observed_at`). Other
-items, and repositories GitHub does not return, have no value and read Unknown. GitHub
-answers 60 requests an hour without a token; set `GITHUB_TOKEN` for larger lists. When
-the limit is reached, the rest stay unrecorded and the build says how many. The step
-uses the bundled `github.js` beside `build.cjs`.
+items and unavailable repositories have no value and read Unknown. In v0.4.1 a timeout, network error or unreadable response leaves the list usable and preserves other recorded counts, including zero. When GitHub signals a rate limit, the build stops starting new requests and lets pending lookups finish. Its summary reports recorded and unavailable counts and how many were skipped when rate-limited. Set `GITHUB_TOKEN` for larger lists. The step uses the bundled `github.js` beside `build.cjs`.
 
 On open-source-mac-os-apps (978 items), 952 of 960 repositories returned stars in 32 s
 with a token on 2026-11-16.
@@ -226,7 +229,7 @@ in Chromium.
 After checking out your Awesome List, add the build step below. It writes a static page, runtime, license, list document and import report to `_site/`. Choose a new or empty output directory. Upload that directory with your Pages deployment workflow or serve it under your existing domain.
 
 ```yaml
-- uses: JumperMCP/webmcplet@0316f7a208a9d6ae7d071ab966e7ee5d4f9209a5 # v0.4.0
+- uses: JumperMCP/webmcplet@99db20969c3022f7c3e9b643e61bbb8439f0569c # v0.4.0
   with:
     title: Awesome X
     page-url: https://example.github.io/awesome-x/
@@ -238,4 +241,4 @@ For a site with its own list adapter, run `node build.cjs site list.json --out _
 
 Built-in WebMCP tools read list data. The optional on-device assistant uses core search and retrieval by default. Name each reviewed page extension in `data-webmcplet-assistant-tools` and declare it read-only. The host is responsible for its implementation. The diagnostic last-answer trace requires `data-webmcplet-diagnostics="on"`. New conversation clears the trace.
 
-Import sources support up to 8 MiB. Tool replies fit within 32 KiB. Long summaries and detail prose carry a truncation indicator. Use the recorded item link to read the complete upstream source. See [security reporting and upgrades](SECURITY.md).
+Import sources support up to 8 MiB. Tool replies fit within 32 KiB. Long summaries and detail prose carry a truncation indicator. Use the recorded item link to read the complete upstream source. See [how WebMCPlet handles abuse](ABUSE-PREVENTION.md) and [security reporting and upgrades](SECURITY.md).

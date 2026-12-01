@@ -3,6 +3,15 @@
 Each release names the SHA-256 of `webmcplet.js`. Compare it with
 `shasum -a 256 webmcplet.js` after copying, or run `node build.cjs version`.
 
+## 0.4.1
+
+`webmcplet.js` SHA-256 `a3d8706fa5ed3d5e1f42766cbc60b679d07edab773d64d6793d71b9c1d9c777f`
+
+- The panel credits the list source. Search and detail responses include the list title, page URL and available upstream URL and revision. Existing schema-1 documents work as before.
+- Every search page with more matches supplies its next offset, including pages shortened to fit the reply limit.
+- Optional GitHub star lookups preserve successful counts and produce a usable list when another lookup fails. The build reports unavailable and rate-limited lookups.
+- Correct the README’s Action pin to the published v0.4.0 commit.
+
 ## 0.4.0
 
 `webmcplet.js` SHA-256 `64a518d6fa723fde3115f3dbd9e1ef7532d1877c0ab813009af411eb4cfd5cde`

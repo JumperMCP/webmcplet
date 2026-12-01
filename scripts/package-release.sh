@@ -10,7 +10,7 @@ tag=v$(node -p "require('./webmcplet.js').RELEASE")
 bundle=webmcplet-$tag.tar.gz
 digest=$(sha256sum webmcplet.js | cut -d' ' -f1)
 grep -A2 -Fx "## ${tag#v}" CHANGELOG.md | grep -Fq "$digest"
-files=(LICENSE README.md CHANGELOG.md SECURITY.md build.cjs markdown.js checkout.cjs try.js github.js webmcplet.js)
+files=(LICENSE README.md CHANGELOG.md SECURITY.md ABUSE-PREVENTION.md build.cjs markdown.js checkout.cjs try.js github.js webmcplet.js)
 tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=0644 -czf "$out/$bundle" "${files[@]}"
 (cd "$out" && sha256sum "$bundle" > SHA256SUMS)
 tar -xzf "$out/$bundle" -C "$stage"
