@@ -122,6 +122,7 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Search Composio’s Awesome Claude Skills with WebMCPlet</title>
 <meta name="description" content="Run a browser tool against Composio’s Awesome Claude Skills README and open the skill it finds.">
+<link rel="icon" type="image/png" sizes="32x32" href="jumper01_32.png">
 <link rel="stylesheet" href="showcase.css">
 <script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="button" data-webmcplet-label="Search Awesome Claude Skills" data-webmcplet-caption="" defer></script>
 <script src="playground.js" defer></script>
@@ -130,7 +131,7 @@ const html = `<!doctype html>
 <a class="install" href="${project}#add-it-to-your-site">Use on your list <span aria-hidden="true">↗︎</span></a></nav></header>
 <main><div class="shell stage">
 <section class="intro" aria-labelledby="page-title">
-<h1 id="page-title">Let an agent search this README.</h1>
+<h1 id="page-title">Let your agent search</h1>
 <p>WebMCPlet turns Composio’s <a href="${sourceReadme}">Awesome Claude Skills</a> into a list a browser agent can search. Try the example to see the calls and the instructions they return.</p>
 <p class="counts"><strong>${report.readme_items}</strong> README entries <span>·</span> <strong>${doc.sections.length}</strong> sections${report.directory_additions ? ' · <strong>' + report.directory_additions + '</strong> directory skills' : ''}</p>
 </section>
@@ -146,8 +147,8 @@ const html = `<!doctype html>
 <a id="result-link">Open SKILL.md <span aria-hidden="true">↗︎</span></a>
 <details><summary>Inspect the two tool calls</summary><pre id="trace"></pre></details></div>
 </section></div>
-<section class="shell browse" aria-labelledby="more"><div><h2 id="more">Search the whole list</h2>
-<p>Open the blue square in the lower-right corner to search by name or section.</p></div>
+<section class="shell browse" aria-label="Search options"><div class="list-search"><h2>Search the whole list</h2>
+<button id="open-search" type="button" aria-haspopup="dialog" disabled>Search</button></div>
 <div><h2>Try it with an agent</h2><p>In a WebMCP-enabled browser, ask your agent to find Webapp Testing and link to its instructions.</p>
 <p id="registration"></p></div></section>
 </main>
@@ -161,7 +162,7 @@ for (const [filename, value] of Object.entries({ 'index.html': html, 'list.json'
   'coverage.json': JSON.stringify(report, null, 2) + '\n', 'webmcplet.js': runtime })) {
   fs.writeFileSync(path.join(output, filename), value);
 }
-for (const file of ['showcase.css', 'playground.js']) {
+for (const file of ['showcase.css', 'playground.js', 'jumper01_32.png']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
 }
 fs.copyFileSync(path.join(release, 'LICENSE'), path.join(output, 'LICENSE-WebMCPlet.txt'));
