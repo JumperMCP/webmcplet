@@ -1,0 +1,24 @@
+[data-webmcplet-host]::part(trigger) {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: rgb(0, 123, 255);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+  cursor: pointer;
+}
+
+[data-webmcplet-host]::part(label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

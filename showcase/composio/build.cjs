@@ -121,9 +121,10 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awesome Claude Skills · WebMCPlet demo</title>
 <style>body{font:1.1rem/1.6 system-ui,sans-serif;color:#222b28;background:#faf9f4;max-width:48rem;margin:9vh auto;padding:0 1.3rem}h1{font:600 clamp(2.8rem,8vw,5rem)/1 Georgia,serif;margin:.45em 0}a{color:#154f47;text-underline-offset:.15em}footer{border-top:1px solid #bbb;padding-top:1rem;font-size:.9rem}code{overflow-wrap:anywhere}</style>
-<script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="banner" defer></script>
+<link rel="stylesheet" href="showcase.css">
+<script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="button" data-webmcplet-label="Search Awesome Claude Skills" data-webmcplet-caption="" defer></script>
 </head><body><main><h1>Awesome Claude Skills</h1>
-<p>Search Composio’s list by skill or section. Try “Webapp Testing” and open its instructions. A browser agent with WebMCP can use the same list.</p>
+<p>Open the blue square in the lower-right corner to search Composio’s list by skill or section. Try “Webapp Testing” and open its instructions. A browser agent with WebMCP can use the same list.</p>
 <p>${report.readme_items} README entries · ${report.directory_additions} additional directory skills · <a href="coverage.json">${unresolved.length} unresolved README links</a></p>
 <p><a href="${escapeHtml(example.link)}">Read Webapp Testing’s SKILL.md</a> · <a href="list.json">Browse the list data</a></p></main>
 <footer>Independent demo by <a href="https://github.com/JumperMCP/webmcplet">JumperMCP</a>, using WebMCPlet ${version}.
@@ -133,6 +134,7 @@ for (const [filename, value] of Object.entries({ 'index.html': html, 'list.json'
   'coverage.json': JSON.stringify(report, null, 2) + '\n', 'webmcplet.js': runtime })) {
   fs.writeFileSync(path.join(output, filename), value);
 }
+fs.copyFileSync(path.join(__dirname, 'showcase.css'), path.join(output, 'showcase.css'));
 fs.copyFileSync(path.join(release, 'LICENSE'), path.join(output, 'LICENSE-WebMCPlet.txt'));
 fs.copyFileSync(path.join(__dirname, 'LICENSE-Apache-2.0.txt'), path.join(output, 'LICENSE-Apache-2.0.txt'));
 console.log(doc.items.length + ' items, ' + doc.sections.length + ' sections, ' + unresolved.length + ' unresolved links');
