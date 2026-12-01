@@ -117,24 +117,53 @@ const example = doc.items.find(item => item.name === 'Webapp Testing');
 if (!example?.fields.instructions) throw Error('Missing verified Webapp Testing instructions');
 
 const sourceReadme = source('blob', 'README.md');
+const project = 'https://github.com/JumperMCP/webmcplet';
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Awesome Claude Skills · WebMCPlet demo</title>
-<style>body{font:1.1rem/1.6 system-ui,sans-serif;color:#222b28;background:#faf9f4;max-width:48rem;margin:9vh auto;padding:0 1.3rem}h1{font:600 clamp(2.8rem,8vw,5rem)/1 Georgia,serif;margin:.45em 0}a{color:#154f47;text-underline-offset:.15em}footer{border-top:1px solid #bbb;padding-top:1rem;font-size:.9rem}code{overflow-wrap:anywhere}</style>
+<title>Search Composio’s Awesome Claude Skills with WebMCPlet</title>
+<meta name="description" content="Run a browser tool against Composio’s Awesome Claude Skills README and open the skill it finds.">
 <link rel="stylesheet" href="showcase.css">
 <script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="button" data-webmcplet-label="Search Awesome Claude Skills" data-webmcplet-caption="" defer></script>
-</head><body><main><h1>Awesome Claude Skills</h1>
-<p>Open the blue square in the lower-right corner to search Composio’s list by skill or section. Try “Webapp Testing” and open its instructions. A browser agent with WebMCP can use the same list.</p>
-<p>${report.readme_items} README entries · ${report.directory_additions} additional directory skills · <a href="coverage.json">${unresolved.length} unresolved README links</a></p>
-<p><a href="${escapeHtml(example.link)}">Read Webapp Testing’s SKILL.md</a> · <a href="list.json">Browse the list data</a></p></main>
-<footer>Independent demo by <a href="https://github.com/JumperMCP/webmcplet">JumperMCP</a>, using WebMCPlet ${version}.
-List entries adapted from <a href="${sourceReadme}">Composio’s README at ${revision.slice(0,7)}</a> under <a href="LICENSE-Apache-2.0.txt">Apache 2.0</a>. Individual skills carry their upstream licenses. <a href="LICENSE-WebMCPlet.txt">WebMCPlet license</a>.</footer></body></html>\n`;
+<script src="playground.js" defer></script>
+</head><body>
+<header><nav class="shell"><a class="brand" href="${project}">WebMCPlet</a><span class="crumb">Composio showcase</span>
+<a class="install" href="${project}#add-it-to-your-site">Use on your list <span aria-hidden="true">↗︎</span></a></nav></header>
+<main><div class="shell stage">
+<section class="intro" aria-labelledby="page-title">
+<h1 id="page-title">Let an agent search this README.</h1>
+<p>WebMCPlet turns Composio’s <a href="${sourceReadme}">Awesome Claude Skills</a> into a list a browser agent can search. Try the example to see the calls and the instructions they return.</p>
+<p class="counts"><strong>${report.readme_items}</strong> README entries <span>·</span> <strong>${doc.sections.length}</strong> sections${report.directory_additions ? ' · <strong>' + report.directory_additions + '</strong> directory skills' : ''}</p>
+</section>
+<section class="console" aria-labelledby="task"><div class="console-head"><span>Tool playground</span><span class="readonly">Read-only</span></div>
+<div class="console-body"><h2 id="task">Find a skill for testing a web app.</h2>
+<p>Search the list, then look up the matching skill’s instructions.</p>
+<div class="request"><code>list_find</code><code>{ "query": "Webapp Testing" }</code></div>
+<button id="run-example" type="button" disabled><span class="play" aria-hidden="true"></span> Run example</button>
+<span id="example-status" role="status"></span>
+<noscript><p><a href="${escapeHtml(example.link)}">Read the Webapp Testing instructions</a>. Enable JavaScript to run the example.</p></noscript>
+</div>
+<div id="example-result" class="result" hidden><h3 id="result-name"></h3><p id="result-description"></p>
+<a id="result-link">Open SKILL.md <span aria-hidden="true">↗︎</span></a>
+<details><summary>Inspect the two tool calls</summary><pre id="trace"></pre></details></div>
+</section></div>
+<section class="shell browse" aria-labelledby="more"><div><h2 id="more">Search the whole list</h2>
+<p>Open the blue square in the lower-right corner to search by name or section.</p></div>
+<div><h2>Try it with an agent</h2><p>In a WebMCP-enabled browser, ask your agent to find Webapp Testing and link to its instructions.</p>
+<p id="registration"></p></div></section>
+</main>
+<footer><div class="shell"><p>Independent showcase by <a href="${project}">JumperMCP</a> · WebMCPlet ${version}</p>
+<p>List data from <a href="${sourceReadme}">Composio’s README at ${revision.slice(0,7)}</a>.
+<a href="list.json">List JSON</a> · <a href="coverage.json">Import report (${unresolved.length} unresolved links)</a></p>
+<p><a href="LICENSE-Apache-2.0.txt">Apache 2.0</a> · <a href="LICENSE-WebMCPlet.txt">WebMCPlet license</a>. Individual skills carry their upstream licenses.</p></div></footer>
+</body></html>\n`;
 fs.mkdirSync(output, { recursive: true });
 for (const [filename, value] of Object.entries({ 'index.html': html, 'list.json': JSON.stringify(doc) + '\n',
   'coverage.json': JSON.stringify(report, null, 2) + '\n', 'webmcplet.js': runtime })) {
   fs.writeFileSync(path.join(output, filename), value);
 }
-fs.copyFileSync(path.join(__dirname, 'showcase.css'), path.join(output, 'showcase.css'));
+for (const file of ['showcase.css', 'playground.js']) {
+  fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
+}
 fs.copyFileSync(path.join(release, 'LICENSE'), path.join(output, 'LICENSE-WebMCPlet.txt'));
 fs.copyFileSync(path.join(__dirname, 'LICENSE-Apache-2.0.txt'), path.join(output, 'LICENSE-Apache-2.0.txt'));
 console.log(doc.items.length + ' items, ' + doc.sections.length + ' sections, ' + unresolved.length + ' unresolved links');
