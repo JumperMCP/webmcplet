@@ -1,0 +1,18 @@
+name: Publish the Composio search button
+on:
+  push:
+    branches: ['showcase/composio-search-button']
+    paths: ['.github/workflows/dispatch-composio-button.yml']
+permissions: {}
+jobs:
+  dispatch:
+    if: github.event.before == '54931572d3f39a37cd99aa58caa3832523e7ad72'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Start the showcase workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run composio.yml --repo JumperMCP/webmcplet --ref main
