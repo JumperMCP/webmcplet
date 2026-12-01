@@ -59,7 +59,13 @@ async function call(page, name, args) {
       await page.locator('#recording-caption').evaluate(n => n.remove());
     }
     const panel = page.locator('[data-webmcplet-host]');
-    await panel.locator('button.trigger').click();
+    const trigger = panel.getByRole('button', { name: 'Search Awesome Claude Skills', exact: true });
+    const box = await trigger.boundingBox();
+    assert.equal(box.width, 30);
+    assert.equal(box.height, 30);
+    assert.equal(await trigger.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(0, 123, 255)');
+    await trigger.focus();
+    await trigger.press('Enter');
     await panel.locator('#wm-query').fill('Webapp Testing');
     await panel.locator('#wm-query').press('Enter');
     const link = panel.getByRole('link', { name: 'Webapp Testing', exact: true });
