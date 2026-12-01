@@ -44,6 +44,7 @@ voice:
   pronounce:
     WebMCPlet: Web M C P-let
     WebMCP: Web M C P
+    micro:bit: micro bit
   # engine: kokoro
   # name: af_heart
 watermark: brand/jumper01_256.png   # file under public/; skipped when missing
@@ -94,7 +95,7 @@ scenes:
     component: OneScript
     pad: 1.2
     vo: All the list's maintainer has to do / is add one line. // That does more than pop a search box onto the page. / Behind the scenes, / it gives your agents WebMCP tools, / for more accurate answers. // The list itself does not change.
-    note: the list itself does not change
+    note: same Awesome List
 
   - id: s07-search
     component: SearchPanel
@@ -112,12 +113,17 @@ scenes:
     component: AgentBrowser
     pad: 0.8
     vo: Your own agent can do this on its own. // Just give it the URL. / It finds the tools, / answers from the list.
-    note: just the URL
+
+  - id: s08c-simple
+    component: Simple
+    pad: 0.8
+    vo: That's how simple it gets. // Ask which classroom tools a micro:bit teacher can use. / The answer comes straight from the list. // But… / what if you don't have an agent?
+    picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you wonder "no agent?".
 
   - id: s09-on-device
     component: OnDevice
     pad: 0.6
-    vo: Only using Chrome? / Never used an agent? // Chrome's built-in model runs on your own device, / using the same tools. // No account. / No key.
+    vo: Chrome's built-in model runs on your own device, / using the same tools. // No account. / No key.
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale

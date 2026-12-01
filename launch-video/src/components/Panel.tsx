@@ -7,10 +7,10 @@ export const PANEL = { w: 1000, h: 640 };
 
 export const Panel: React.FC<{ tab: "Search" | "Ask"; p: number; children: React.ReactNode }> = ({ tab, p, children }) => (
   <div style={{ position: "absolute", left: (1500 - PANEL.w) / 2, top: 90, width: PANEL.w, height: PANEL.h, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 60}px) scale(${0.94 + 0.06 * p})` }}>
-    <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 10, boxShadow: "0 20px 60px rgba(17,24,32,0.25)", padding: "24px 34px", fontFamily: fonts.mono, color: colors.ink, overflow: "hidden" }}>
+    <div style={{ position: "absolute", inset: 0, background: colors.page, border: `3px solid ${colors.ink}`, boxShadow: `12px 12px 0 ${colors.ink}`, padding: "24px 34px", fontFamily: fonts.mono, color: colors.ink, overflow: "hidden" }}>
       <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 18 }}>
         {(["Search", "Ask"] as const).map((t) => (
-          <div key={t} style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "6px 18px", borderRadius: 18,
+          <div key={t} style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "6px 18px", borderRadius: 0,
             background: t === tab ? colors.ink : "transparent", color: t === tab ? colors.paper : colors.inkSoft }}>{t}</div>
         ))}
         <div style={{ flex: 1 }} />
@@ -23,7 +23,7 @@ export const Panel: React.FC<{ tab: "Search" | "Ask"; p: number; children: React
 );
 
 export const Field: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ border: `2px solid ${colors.ink}`, borderRadius: 8, padding: "10px 16px", fontSize: 26, ...style }}>{children}</div>
+  <div style={{ border: `2px solid ${colors.ink}`, borderRadius: 0, padding: "10px 16px", fontSize: 26, ...style }}>{children}</div>
 );
 
 export const ResultRow: React.FC<{ name: string; description: string; p: number }> = ({ name, description, p }) => (
@@ -33,10 +33,11 @@ export const ResultRow: React.FC<{ name: string; description: string; p: number 
   </div>
 );
 
-/** The corner button the panel opens from. */
+/** The corner button the panel opens from: a round badge. Its box is 150 px square. */
 export const CornerButton: React.FC<{ x: number; y: number; scale?: number; pressed?: number }> = ({ x, y, scale = 1, pressed = 0 }) => (
-  <div style={{ position: "absolute", left: x, top: y, transform: `scale(${scale * (1 - pressed * 0.08)})`, background: colors.ink, color: colors.paper, borderRadius: 30, padding: "12px 30px", fontFamily: fonts.title, boxShadow: `6px 6px 0 ${colors.accent}` }}>
-    <div style={{ fontSize: 28, fontWeight: 700 }}>Search</div>
+  <div style={{ position: "absolute", left: x, top: y, width: 150, height: 150, transform: `scale(${scale * (1 - pressed * 0.08)})`, background: colors.ink, color: colors.paper, borderRadius: "50%",
+    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: fonts.title, boxShadow: `6px 6px 0 ${colors.accent}` }}>
+    <div style={{ fontSize: 30, fontWeight: 700 }}>Search</div>
     <div style={{ fontSize: 15, opacity: 0.75 }}>WebMCPlet</div>
   </div>
 );

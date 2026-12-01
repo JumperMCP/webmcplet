@@ -38,13 +38,13 @@ export const OnDevice: React.FC<SceneProps> = ({ scene }) => {
           <div style={{ fontSize: 19, color: colors.inkSoft }}>Chrome's built-in model · Prompt API · runs on this device</div>
           {!ready ? (
             <div style={{ marginTop: 26 }}>
-              <div style={{ display: "inline-block", background: colors.ink, color: colors.paper, fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "10px 24px", borderRadius: 8 }}>
+              <div style={{ display: "inline-block", background: colors.ink, color: colors.paper, fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "10px 24px", borderRadius: 0 }}>
                 Download the model
               </div>
-              <div style={{ marginTop: 22, height: 18, border: `2px solid ${colors.ink}`, borderRadius: 9, overflow: "hidden" }}>
+              <div style={{ marginTop: 22, height: 18, border: `2px solid ${colors.ink}`, borderRadius: 0, overflow: "hidden" }}>
                 <div style={{ width: `${dl * 100}%`, height: "100%", background: colors.accent }} />
               </div>
-              <div style={{ marginTop: 10, fontSize: 18, color: colors.inkSoft }}>{dl > 0 ? "downloading once · sped up" : ""}</div>
+              <div style={{ marginTop: 10, fontSize: 18, color: colors.inkSoft }}>{dl > 0 ? "downloading once" : ""}</div>
             </div>
           ) : (
             <>
@@ -59,7 +59,7 @@ export const OnDevice: React.FC<SceneProps> = ({ scene }) => {
       </BrowserWindow>
       {["No account", "No key"].map((t, i) => (
         <div key={t} style={{ position: "absolute", left: 1500 + i * 30, top: 760 + i * 80, transform: `rotate(${-4 + i * 5}deg) scale(${s(0.86 + i * 0.04)})`,
-          fontFamily: fonts.hand, fontWeight: 700, fontSize: 54, color: colors.accent, background: colors.paper, padding: "0 18px", border: `3px solid ${colors.accent}`, borderRadius: 8 }}>
+          fontFamily: fonts.hand, fontWeight: 700, fontSize: 54, color: colors.accent, background: colors.paper, padding: "0 18px", border: `3px solid ${colors.accent}`, borderRadius: 0 }}>
           {t}
         </div>
       ))}

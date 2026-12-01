@@ -15,7 +15,7 @@ export const CENTRE = Math.floor((ROWS * COLS) / 2);
 const dist = (k: number) => Math.hypot((k % COLS) - (CENTRE % COLS), Math.floor(k / COLS) - Math.floor(CENTRE / COLS));
 const MAX = Math.hypot(COLS / 2, ROWS / 2);
 
-export const Grid: React.FC<{ grow: number; dim?: (k: number) => number }> = ({ grow, dim }) => {
+export const Grid: React.FC<{ grow: number; dim?: (k: number) => number; lit?: (k: number) => number }> = ({ grow, dim, lit }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -27,7 +27,8 @@ export const Grid: React.FC<{ grow: number; dim?: (k: number) => number }> = ({ 
         const p = cell(k);
         return (
           <div key={k} style={{ position: "absolute", left: p.x, top: p.y, width: CW, height: CH, transform: `scale(${s})`, opacity: dim ? dim(k) : 1 }}>
-            <MiniList k={k} w={CW} h={CH} title={k === CENTRE ? data.list.title : undefined} ink={k === CENTRE ? colors.accent : colors.ink} />
+            <MiniList k={k} w={CW} h={CH} title={k === CENTRE ? data.list.title : undefined} ink={k === CENTRE || (lit && lit(k) > 0.5) ? colors.accent : colors.ink} />
+            {lit && k !== CENTRE && <div style={{ position: "absolute", inset: 0, background: colors.accent, opacity: 0.16 * lit(k) }} />}
           </div>
         );
       })}

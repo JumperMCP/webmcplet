@@ -24,10 +24,10 @@ export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
   const typed = Math.floor(interpolate(frame, [at(F, 0.25), at(F, 0.5)], [0, q.query.length], clamp));
   const words = q.query.slice(0, typed).trim().split(/\s+/).length;
   const done = typed >= q.query.length;
-  const btn = { x: WIN.w - 230, y: WIN.h - BAR - 110 };
+  const btn = { x: WIN.w - 220, y: WIN.h - BAR - 180 };
   return (
     <Camera shots={[
-      { f: 0, x: WIN.x + btn.x + 60, y: WIN.y + BAR + btn.y + 30, zoom: 1.6 },
+      { f: 0, x: WIN.x + btn.x + 75, y: WIN.y + BAR + btn.y + 75, zoom: 1.6 },
       { f: at(F, 0.18), x: 960, y: 560, zoom: 1.0 },
       { f: at(F, 0.55), x: 960, y: 560, zoom: 1.0 },
       { f: at(F, 0.9), x: 960, y: 560, zoom: 1.03 },
@@ -51,7 +51,7 @@ export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
       </BrowserWindow>
       <HandNote text="found as you type" at={at(F, 0.62)} x={1160} y={30} size={52} rotate={-3} />
       <div style={{ position: "absolute", left: 1500, top: 52, fontFamily: fonts.hand, fontSize: 34, color: colors.inkSoft, opacity: interpolate(frame, [at(F, 0.68), at(F, 0.74)], [0, 1], clamp) }}>
-        Cmd+F found {q.pagePhraseMatches}
+        browser search found {q.pagePhraseMatches}
       </div>
     </Camera>
   );

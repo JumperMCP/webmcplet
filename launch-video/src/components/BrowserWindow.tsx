@@ -10,8 +10,8 @@ export const BrowserWindow: React.FC<{
   shadow?: boolean; children?: React.ReactNode; style?: React.CSSProperties;
 }> = ({ x, y, w, h, url, seed = 1, shadow = true, children, style }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, height: h, ...style }}>
-    {shadow && <div style={{ position: "absolute", left: 14, top: 16, width: w, height: h, background: colors.paperShade, borderRadius: 6 }} />}
-    <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 6, overflow: "hidden" }}>
+    {shadow && <div style={{ position: "absolute", left: 14, top: 16, width: w, height: h, background: colors.paperShade, borderRadius: 0 }} />}
+    <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 0, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: BAR, bottom: 0, overflow: "hidden" }}>{children}</div>
       <div style={{ position: "absolute", left: 150, right: 40, top: 14, height: 36, display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: fonts.mono, fontSize: 20, color: colors.inkSoft }}>
         {url}

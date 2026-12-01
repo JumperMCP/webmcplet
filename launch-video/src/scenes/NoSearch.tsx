@@ -36,8 +36,8 @@ export const NoSearch: React.FC<SceneProps> = ({ scene }) => {
         </div>
         {/* The browser's find bar. */}
         <div style={{ position: "absolute", right: 30, top: 14, width: 560, height: 64, transform: `translateY(${(1 - bar) * -90}px)`,
-          background: colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 8, display: "flex", alignItems: "center", padding: "0 18px",
-          fontFamily: fonts.mono, fontSize: 24, color: colors.ink, boxShadow: "0 8px 24px rgba(17,24,32,0.15)" }}>
+          background: colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 0, display: "flex", alignItems: "center", padding: "0 18px",
+          fontFamily: fonts.mono, fontSize: 24, color: colors.ink, boxShadow: `6px 6px 0 ${colors.ink}` }}>
           <span style={{ flex: 1 }}>{q.query.slice(0, typed)}<span style={{ opacity: Math.floor(frame / 8) % 2 ? 1 : 0 }}>▌</span></span>
           <span style={{ color: none ? colors.accent : colors.inkSoft, fontWeight: none ? 600 : 400 }}>{none ? `${q.pagePhraseMatches} of ${q.pagePhraseMatches}` : ""}</span>
         </div>

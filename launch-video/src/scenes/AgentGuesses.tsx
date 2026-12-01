@@ -35,23 +35,23 @@ export const AgentGuesses: React.FC<SceneProps> = ({ scene }) => {
     <Camera shots={[{ f: 0, x: 960, y: 540, zoom: 1 }, { f: at(F, 0.6), x: 960, y: 540, zoom: 1 }, { f: at(F, 0.8), x: 1380, y: 560, zoom: 1.5 }]}>
       {/* What the scraper reads. */}
       <div style={{ position: "absolute", left: 90, top: 240, width: 960, height: 600 }}>
-        <div style={{ position: "absolute", inset: 0, background: colors.code, borderRadius: 6, padding: "28px 30px", fontFamily: fonts.mono, fontSize: 21, lineHeight: 2, color: colors.codeText, overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: colors.code, borderRadius: 0, padding: "28px 30px", fontFamily: fonts.mono, fontSize: 21, lineHeight: 2, color: colors.codeText, overflow: "hidden" }}>
           <div style={{ fontSize: 16, opacity: 0.6, letterSpacing: 1 }}>WHAT A SCRAPER SEES</div>
           {SOUP.map((line, i) => (
             <div key={i} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", opacity: i / SOUP.length < sweep ? 0.95 : 0.3 }}>{line}</div>
           ))}
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 70 + sweep * 500, height: 4, background: colors.accent, opacity: sweep > 0 && sweep < 1 ? 0.8 : 0, boxShadow: `0 0 18px ${colors.accent}` }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 70 + sweep * 500, height: 4, background: colors.accent, opacity: sweep > 0 && sweep < 1 ? 0.8 : 0,  }} />
         <Sketch width={960} height={600}><Rough shape={{ kind: "rect", x: 0, y: 0, w: 960, h: 600 }} seed={91} strokeWidth={3} /></Sketch>
       </div>
 
       {/* The chat. */}
       <div style={{ position: "absolute", left: 1110, top: 220, width: 720, opacity: s(0.04), fontFamily: fonts.hand, fontSize: 36, lineHeight: 1.25,
-        background: colors.paperShade, border: `2.5px solid ${colors.ink}`, borderRadius: 22, padding: "14px 24px" }}>
+        background: colors.paperShade, border: `2.5px solid ${colors.ink}`, borderRadius: 0, padding: "14px 24px" }}>
         <b>You:</b> find me a video editor with a timeline
       </div>
       <div style={{ position: "absolute", left: 1110, top: 460, width: 720, opacity: s(0.6), transform: `translateY(${(1 - s(0.6)) * 30}px)`, fontFamily: fonts.hand, fontSize: 36, lineHeight: 1.25,
-        background: colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 22, padding: "14px 24px" }}>
+        background: colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 0, padding: "14px 24px" }}>
         <b>Agent:</b> The list recommends <span style={{ position: "relative" }}>{GUESS}
           <Sketch width={250} height={60}><Rough shape={{ kind: "line", x1: -6, y1: 28, x2: 240, y2: 22 }} stroke={colors.accent} strokeWidth={6} progress={strike} seed={92} /></Sketch>
         </span>, the best one.

@@ -37,14 +37,14 @@ export const HandNote: React.FC<{
 };
 
 /** A hand-drawn tick that draws itself on. */
-export const Tick: React.FC<{ at: number; x: number; y: number; scale?: number }> = ({ at, x, y, scale = 1 }) => {
+export const Tick: React.FC<{ at: number; x: number; y: number; scale?: number; seed?: number }> = ({ at, x, y, scale = 1, seed = 5 }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (p <= 0) return null;
   const d = `M ${x} ${y} L ${x + 18 * scale} ${y + 22 * scale} L ${x + 56 * scale} ${y - 30 * scale}`;
   return (
     <Sketch width={1920} height={1080}>
-      <Rough shape={{ kind: "path", d }} stroke={colors.accent} strokeWidth={7} progress={p} seed={5} roughness={0.9} />
+      <Rough shape={{ kind: "path", d }} stroke={colors.accent} strokeWidth={7} progress={p} seed={seed} roughness={0.9} />
     </Sketch>
   );
 };

@@ -25,7 +25,7 @@ export const SECTION_H = 90 + 8 * ROW;
 
 // A plain README-style rendering of the list: what any Awesome List looks like.
 // `more` appends the other sections, for a page long enough to scroll.
-export const ListPage: React.FC<{ scroll?: number; highlight?: number; highlightAlpha?: number; more?: boolean }> = ({ scroll = 0, highlight = -1, highlightAlpha = 0, more = false }) => (
+export const ListPage: React.FC<{ scroll?: number; highlight?: number; highlightAlpha?: number; marks?: number[]; more?: boolean }> = ({ scroll = 0, highlight = -1, highlightAlpha = 0, marks = [], more = false }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: -scroll, padding: "40px 70px", fontFamily: fonts.mono, color: colors.ink }}>
     <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
       <Img src={staticFile("brand/awesome-topic.png")} style={{ width: 64, height: 64 }} />
@@ -40,8 +40,8 @@ export const ListPage: React.FC<{ scroll?: number; highlight?: number; highlight
     <div style={{ marginTop: 14 }}>
       {pageRows.map((item, i) => (
         <div key={item.id} style={{ height: ROW, display: "flex", alignItems: "center", fontSize: 22, position: "relative", whiteSpace: "nowrap" }}>
-          {i === highlight && (
-            <div style={{ position: "absolute", left: -12, right: -12, top: 10, bottom: 10, background: colors.accent, opacity: 0.22 * highlightAlpha, transform: "skewX(-6deg)" }} />
+          {(i === highlight || marks[i] > 0) && (
+            <div style={{ position: "absolute", left: -12, right: -12, top: 10, bottom: 10, background: colors.accent, opacity: 0.22 * (i === highlight ? highlightAlpha : marks[i]), transform: "skewX(-6deg)" }} />
           )}
           <span style={{ color: colors.inkSoft, marginRight: 14 }}>-</span>
           <span style={{ fontWeight: 600, textDecoration: "underline", textDecorationColor: colors.rule, textUnderlineOffset: 5 }}>{item.name}</span>

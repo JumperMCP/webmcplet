@@ -17,7 +17,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ListCard: React.FC<{ e: Entry; k: number }> = ({ e, k }) => {
   const shot = e.shot as { file: string } | null;
   return (
-  <div style={{ position: "absolute", inset: 0, background: colors.page, overflow: "hidden", borderRadius: 4 }}>
+  <div style={{ position: "absolute", inset: 0, background: colors.page, overflow: "hidden", borderRadius: 0 }}>
     {shot ? (
       <Img src={staticFile(shot.file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
     ) : (
@@ -33,6 +33,19 @@ const ListCard: React.FC<{ e: Entry; k: number }> = ({ e, k }) => {
   </div>
   );
 };
+
+// What an agent says without the list's tools: a different miss for each
+// visit, generic on purpose (no real product is named as a wrong answer).
+const MISSES: Record<string, string> = {
+  "siddhantgoel/awesome-beancount": "I couldn't read the importer table. Most people write their own CSV script for that.",
+  "joewdavies/awesome-frontend-gis": "Any general 3D engine can draw point clouds. Try a popular WebGL library.",
+  "serhii-londar/open-source-mac-os-apps": "The built-in backup is probably enough. I didn't see a list of apps for it.",
+};
+const FALLBACK = [
+  "Scraped: nav · menu · edit on GitHub · contributing … no answer found.",
+  "There are probably a few good options. Try searching GitHub for it.",
+  "The most popular tool is usually the best choice here.",
+];
 
 // Scene 10: a wall of real lists; the camera asks three of them a real question.
 export const Finale: React.FC<SceneProps> = ({ scene }) => {
@@ -69,7 +82,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
               <ListCard e={e} k={k} />
               <div style={{ position: "absolute", top: CH + 6, left: 0, fontFamily: fonts.hand, fontSize: 26, color: colors.ink, whiteSpace: "nowrap" }}>{e.name}</div>
               {stamp > 0.01 && (
-                <div style={{ position: "absolute", right: 10, bottom: 10, transform: `scale(${stamp})`, background: colors.ink, color: colors.paper, borderRadius: 14, padding: "3px 12px", fontFamily: fonts.title, fontSize: 15, boxShadow: `3px 3px 0 ${colors.accent}` }}>Search</div>
+                <div style={{ position: "absolute", right: 10, bottom: 10, width: 64, height: 64, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${stamp})`, background: colors.ink, color: colors.paper, borderRadius: "50%", fontFamily: fonts.title, fontSize: 15, boxShadow: `3px 3px 0 ${colors.accent}` }}>Search</div>
               )}
             </div>
           );
@@ -92,7 +105,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
               </div>
               {/* Before: a generic scraped answer, never a named product. */}
               <div style={{ position: "absolute", left: bx, top: p.y + 30, width: w, opacity: before * (1 - after * 0.6), fontFamily: fonts.mono, fontSize: 10.5, lineHeight: 1.35, color: colors.slop, background: colors.paper, padding: "6px 8px", transform: "rotate(1deg)" }}>
-                scraped page text: nav · {e.name} · menu · edit on GitHub · contributing · … maybe one of these? … (no answer)
+                {MISSES[e.repo] ?? FALLBACK[v % FALLBACK.length]}
                 <Sketch width={w + 16} height={60}>
                   <Rough shape={{ kind: "line", x1: 0, y1: 30, x2: w + 10, y2: 22 }} stroke={colors.accent} strokeWidth={3} progress={strike} seed={70 + k} />
                 </Sketch>

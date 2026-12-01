@@ -31,7 +31,7 @@ export const Slop: React.FC<SceneProps> = ({ scene }) => {
   const clear = interpolate(frame, [at(F, 0.55), at(F, 0.72)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Camera shots={[{ f: 0, x: 960, y: 540, zoom: 1.05 }, { f: at(F, 1), x: 960, y: 540, zoom: 1.12 }]}>
-      <Grid grow={0} />
+      <Grid grow={0} lit={(k) => interpolate(frame, [at(F, 0.74 + random(`lit-${k}`) * 0.18), at(F, 0.77 + random(`lit-${k}`) * 0.18)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       {Array.from({ length: N }, (_, k) => {
         const s = spring({ frame: frame - at(F, 0.02 + (k / N) * 0.4), fps, config: { damping: 15 } });
         const x = random(`sx-${k}`) * 1800 - 40, y = random(`sy-${k}`) * 980 - 40;
@@ -40,15 +40,15 @@ export const Slop: React.FC<SceneProps> = ({ scene }) => {
         const away = clear * (random(`sa-${k}`) > 0.5 ? 1 : -1) * 2200;
         return (
           <div key={k} style={{ position: "absolute", left: x, top: y, width: 200, height: 120, padding: 12, background: "#E3E7EA", color: colors.slop,
-            fontFamily: fonts.title, fontSize: 17, filter: "blur(0.6px)", border: `1px solid ${colors.slop}`, borderRadius: 3,
-            transform: `translate(${(1 - s) * fromX + away}px, 0) rotate(${rot}deg)`, opacity: s * 0.92, boxShadow: "0 6px 16px rgba(17,24,32,0.12)" }}>
+            fontFamily: fonts.title, fontSize: 17, filter: "blur(0.6px)", border: `1px solid ${colors.slop}`, borderRadius: 0,
+            transform: `translate(${(1 - s) * fromX + away}px, 0) rotate(${rot}deg)`, opacity: s * 0.92, boxShadow: `4px 4px 0 ${colors.rule}` }}>
             {HEADLINES[ORDER[k]]}
             <div style={{ marginTop: 10, height: 6, width: "80%", background: "#C9D0D6" }} />
             <div style={{ marginTop: 8, height: 6, width: "60%", background: "#C9D0D6" }} />
           </div>
         );
       })}
-      <HandNote text="hand-picked" at={at(F, 0.74)} x={760} y={90} size={70} rotate={-3} />
+      <HandNote text="curated" at={at(F, 0.74)} x={760} y={90} size={70} rotate={-3} />
     </Camera>
   );
 };

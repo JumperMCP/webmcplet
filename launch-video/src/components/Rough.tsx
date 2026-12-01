@@ -38,7 +38,9 @@ export const Rough: React.FC<{
   /** 0..1: how much of the stroke is drawn, for draw-on animation. */
   progress?: number;
   boil?: boolean;
-}> = ({ shape, seed = 1, stroke = colors.ink, strokeWidth = 2.5, roughness = 1.4, fill, fillStyle = "hachure", progress = 1, boil = true }) => {
+  /** Dash and gap lengths, for dashed (thinking) outlines. */
+  dash?: [number, number];
+}> = ({ shape, seed = 1, stroke = colors.ink, strokeWidth = 2.5, roughness = 1.4, fill, fillStyle = "hachure", progress = 1, boil = true, dash }) => {
   const frame = useCurrentFrame();
   const tick = boil ? Math.min(Math.floor(frame / BOIL), SETTLE) : 0;
   const key = JSON.stringify(shape);
@@ -58,7 +60,7 @@ export const Rough: React.FC<{
           fill={p.fill ?? "none"}
           strokeLinecap="round"
           pathLength={progress < 1 ? 1 : undefined}
-          strokeDasharray={progress < 1 ? 1 : undefined}
+          strokeDasharray={progress < 1 ? 1 : dash ? dash.join(" ") : undefined}
           strokeDashoffset={progress < 1 ? 1 - Math.max(0, progress) : undefined}
         />
       ))}

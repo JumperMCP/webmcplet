@@ -4,6 +4,7 @@ import { BrowserWindow } from "../components/BrowserWindow";
 import { Camera } from "../components/Camera";
 import { HandNote } from "../components/HandNote";
 import { ListPage } from "../components/ListPage";
+import { CornerButton } from "../components/Panel";
 import { Rough, Sketch } from "../components/Rough";
 import data from "../generated/data.json";
 import { colors, fonts } from "../theme";
@@ -43,7 +44,7 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
     ]}>
       {/* Behind the page: the WebMCP tools an agent finds. */}
       <div style={{ position: "absolute", left: WIN.x + WIN.w - 440 + tools * 480, top: 300, width: 430, opacity: tools > 0.01 ? 1 : 0 }}>
-        <div style={{ background: colors.code, color: colors.codeText, borderRadius: 8, padding: "20px 26px", fontFamily: fonts.mono, boxShadow: `8px 8px 0 ${colors.accent}` }}>
+        <div style={{ background: colors.code, color: colors.codeText, borderRadius: 0, padding: "20px 26px", fontFamily: fonts.mono, boxShadow: `8px 8px 0 ${colors.accent}` }}>
           <div style={{ fontSize: 17, opacity: 0.65, letterSpacing: 1 }}>BEHIND THE SCENES · WEBMCP</div>
           <div style={{ fontSize: 19, opacity: 0.8, marginTop: 8 }}>tools for your agent:</div>
           {data.tools.map((t, i) => (
@@ -56,17 +57,12 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
 
       <BrowserWindow {...WIN} url={data.list.pageUrl.replace("https://", "")}>
         <ListPage />
-        {pop > 0.01 && (
-          <div style={{ position: "absolute", left: WIN.w - 230, top: WIN.h - 64 - 110, transform: `scale(${pop})`, transformOrigin: "center", background: colors.ink, color: colors.paper, borderRadius: 30, padding: "12px 30px", fontFamily: fonts.title, boxShadow: `6px 6px 0 ${colors.accent}` }}>
-            <div style={{ fontSize: 28, fontWeight: 700 }}>Search</div>
-            <div style={{ fontSize: 15, opacity: 0.75 }}>WebMCPlet</div>
-          </div>
-        )}
+        {pop > 0.01 && <CornerButton x={WIN.w - 220} y={WIN.h - 64 - 180} scale={pop} />}
       </BrowserWindow>
 
       {/* The page source, sliding up over the window. */}
       <div style={{ position: "absolute", left: CODE.x, top: CODE.y, width: CODE.w, height: CODE.h, transform: `translateY(${(1 - codeIn) * 700 + codeOut * 800}px)` }}>
-        <div style={{ position: "absolute", inset: 0, background: colors.code, borderRadius: 6, padding: "34px 40px", fontFamily: fonts.mono, fontSize: 25, lineHeight: 1.75, color: colors.codeText }}>
+        <div style={{ position: "absolute", inset: 0, background: colors.code, borderRadius: 0, padding: "34px 40px", fontFamily: fonts.mono, fontSize: 25, lineHeight: 1.75, color: colors.codeText }}>
           <div style={{ opacity: 0.55 }}>{`<h1>${data.list.title}</h1>`}</div>
           <div style={{ opacity: 0.55 }}>{`<ul> … ${data.list.items} entries, untouched … </ul>`}</div>
           <div style={{ marginTop: 18, opacity: 0.55 }}>{"<!-- the maintainer adds one line -->"}</div>

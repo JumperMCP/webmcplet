@@ -12,13 +12,13 @@ export const at = (frames: number, fraction: number) => Math.round(frames * frac
 
 /**
  * Frame where the spoken phrase starting with `words` begins (or ends, with
- * `end`), from the scene's captions, so a picture lands on its line. Falls back
+ * `end`), from the scene's spoken phrases, so a picture lands on its line. Falls back
  * to a fraction of the scene when the phrase is not found.
  */
 export const cue = (
-  scene: { frames: number; captions: { text: string; from: number; to: number }[] },
+  scene: { frames: number; phrases: { text: string; from: number; to: number }[] },
   words: string, fallback: number, end = false,
 ) => {
-  const c = scene.captions.find((c) => c.text.toLowerCase().startsWith(words.toLowerCase()));
+  const c = scene.phrases.find((c) => c.text.toLowerCase().startsWith(words.toLowerCase()));
   return c ? (end ? c.to : c.from) : at(scene.frames, fallback);
 };
