@@ -48,7 +48,7 @@ export const Slop: React.FC<SceneProps> = ({ scene }) => {
           </div>
         );
       })}
-      <HandNote text="curated" at={at(F, 0.74)} x={760} y={90} size={70} rotate={-3} />
+      <HandNote text={scene.note ?? "deep value"} at={at(F, 0.74)} x={760} y={90} size={70} rotate={-3} />
     </Camera>
   );
 };

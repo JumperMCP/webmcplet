@@ -70,7 +70,7 @@ export const Speech: React.FC<{ x: number; y: number; w: number; h: number; tx: 
 export const Thought: React.FC<{ x: number; y: number; w: number; h: number; tx: number; ty: number; p: number; title?: string; seed?: number; children?: React.ReactNode }> = ({ x, y, w, h, tx, ty, p, title, seed = 95, children }) => {
   if (p <= 0.001) return null;
   // Three dots from the thinker toward the box's nearest corner.
-  const cx = Math.min(Math.max(tx, x), x + w), cy = ty < y ? y : y + h;
+  const cx = Math.min(Math.max(tx, x), x + w), cy = Math.min(Math.max(ty, y), y + h);
   const dots = [0.25, 0.5, 0.75].map((t, i) => ({ x: tx + (cx - tx) * t, y: ty + (cy - ty) * t, r: 10 + i * 6 }));
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, pointerEvents: "none" }}>
@@ -78,7 +78,7 @@ export const Thought: React.FC<{ x: number; y: number; w: number; h: number; tx:
         {dots.map((d, i) => p > 0.2 + i * 0.2 && <Rough key={i} shape={{ kind: "ellipse", cx: d.x, cy: d.y, w: d.r * 2, h: d.r * 2 }} strokeWidth={3} seed={seed + 3 + i} fill={colors.page} fillStyle="solid" />)}
       </Sketch>
       <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `scale(${Math.min(1, p * 1.1)})`, transformOrigin: `${cx - x}px ${cy - y}px`, opacity: Math.min(1, p * 1.5) }}>
-        <div style={{ position: "absolute", inset: 0, background: colors.paper }} />
+        <div style={{ position: "absolute", inset: 0, background: colors.page }} />
         <Sketch width={w} height={h}>
           <Rough shape={{ kind: "rect", x: 0, y: 0, w, h }} strokeWidth={3} seed={seed} dash={[14, 12]} />
         </Sketch>

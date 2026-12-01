@@ -13,7 +13,7 @@ export const BrowserWindow: React.FC<{
     {shadow && <div style={{ position: "absolute", left: 14, top: 16, width: w, height: h, background: colors.paperShade, borderRadius: 0 }} />}
     <div style={{ position: "absolute", inset: 0, background: colors.page, borderRadius: 0, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: BAR, bottom: 0, overflow: "hidden" }}>{children}</div>
-      <div style={{ position: "absolute", left: 150, right: 40, top: 14, height: 36, display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: fonts.mono, fontSize: 20, color: colors.inkSoft }}>
+      <div style={{ position: "absolute", left: 150, right: 40, top: 14, height: 36, display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: fonts.mono, fontSize: w < 700 ? 15 : 20, color: colors.inkSoft, whiteSpace: "nowrap", overflow: "hidden" }}>
         {url}
       </div>
     </div>

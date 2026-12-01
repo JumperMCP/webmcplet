@@ -33,11 +33,18 @@ export const ResultRow: React.FC<{ name: string; description: string; p: number 
   </div>
 );
 
-/** The corner button the panel opens from: a round badge. Its box is 150 px square. */
-export const CornerButton: React.FC<{ x: number; y: number; scale?: number; pressed?: number }> = ({ x, y, scale = 1, pressed = 0 }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: 150, height: 150, transform: `scale(${scale * (1 - pressed * 0.08)})`, background: colors.ink, color: colors.paper, borderRadius: "50%",
-    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: fonts.title, boxShadow: `6px 6px 0 ${colors.accent}` }}>
-    <div style={{ fontSize: 30, fontWeight: 700 }}>Search</div>
-    <div style={{ fontSize: 15, opacity: 0.75 }}>WebMCPlet</div>
+/**
+ * The corner button the panel opens from, styled like the WebMCP trigger on
+ * webmcp.dev: a small blue rounded square with a search glyph. Its box is
+ * SEARCH_BTN px square.
+ */
+export const SEARCH_BTN = 76;
+export const CornerButton: React.FC<{ x: number; y: number; scale?: number; pressed?: number; size?: number }> = ({ x, y, scale = 1, pressed = 0, size = SEARCH_BTN }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: size, height: size, transform: `scale(${scale * (1 - pressed * 0.1)})`, background: "rgb(0, 123, 255)", borderRadius: size * 0.13,
+    display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `${size * 0.06}px ${size * 0.06}px 0 ${colors.ink}` }}>
+    <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round">
+      <circle cx="10" cy="10" r="6.5" />
+      <line x1="15" y1="15" x2="21" y2="21" />
+    </svg>
   </div>
 );

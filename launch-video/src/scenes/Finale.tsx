@@ -3,6 +3,7 @@ import { Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideo
 import { Camera, type Shot } from "../components/Camera";
 import { Rough, Sketch } from "../components/Rough";
 import lists from "../generated/lists.json";
+import { CornerButton } from "../components/Panel";
 import { colors, fonts } from "../theme";
 import type { SceneProps } from "../types";
 import { at } from "./layout";
@@ -81,9 +82,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
               <div style={{ position: "absolute", left: 10, top: 12, width: CW, height: CH, background: colors.paperShade }} />
               <ListCard e={e} k={k} />
               <div style={{ position: "absolute", top: CH + 6, left: 0, fontFamily: fonts.hand, fontSize: 26, color: colors.ink, whiteSpace: "nowrap" }}>{e.name}</div>
-              {stamp > 0.01 && (
-                <div style={{ position: "absolute", right: 10, bottom: 10, width: 64, height: 64, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${stamp})`, background: colors.ink, color: colors.paper, borderRadius: "50%", fontFamily: fonts.title, fontSize: 15, boxShadow: `3px 3px 0 ${colors.accent}` }}>Search</div>
-              )}
+              {stamp > 0.01 && <CornerButton x={CW - 46} y={CH - 46} size={34} scale={stamp} />}
             </div>
           );
         })}
@@ -114,7 +113,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
               <div style={{ position: "absolute", left: bx, top: p.y + 100, width: w, transform: `scale(${after})`, transformOrigin: "0 0", background: colors.page, padding: "8px 10px", fontFamily: fonts.mono, color: colors.ink, boxShadow: `4px 4px 0 ${colors.accent}` }}>
                 <div style={{ fontSize: 10, color: colors.inkSoft }}>{e.call.tool}({JSON.stringify(e.call.args)})</div>
                 <div style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{e.total} matches</div>
-                <div style={{ fontSize: 13 }}>{e.results.slice(0, 2).map((r) => r.name).join(" · ")}</div>
+                <div style={{ fontSize: 13 }}>{e.results.slice(0, 2).map((r) => r.name).join(" · ")}{e.total > 2 ? " …" : ""}</div>
               </div>
             </div>
           );

@@ -24,10 +24,10 @@ export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
   const typed = Math.floor(interpolate(frame, [at(F, 0.25), at(F, 0.5)], [0, q.query.length], clamp));
   const words = q.query.slice(0, typed).trim().split(/\s+/).length;
   const done = typed >= q.query.length;
-  const btn = { x: WIN.w - 220, y: WIN.h - BAR - 180 };
+  const btn = { x: WIN.w - 120, y: WIN.h - BAR - 110 };
   return (
     <Camera shots={[
-      { f: 0, x: WIN.x + btn.x + 75, y: WIN.y + BAR + btn.y + 75, zoom: 1.6 },
+      { f: 0, x: WIN.x + btn.x - 80, y: WIN.y + BAR + btn.y - 40, zoom: 1.8 },
       { f: at(F, 0.18), x: 960, y: 560, zoom: 1.0 },
       { f: at(F, 0.55), x: 960, y: 560, zoom: 1.0 },
       { f: at(F, 0.9), x: 960, y: 560, zoom: 1.03 },

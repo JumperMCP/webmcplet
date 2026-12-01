@@ -22,7 +22,7 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
   const { fps } = useVideoConfig();
   const sp = (f: number) => spring({ frame: frame - f, fps, config: { damping: 14 } });
   const ask = cue(scene, "Ask", 0.2);
-  const reply = cue(scene, "The answer", 0.4);
+  const reply = cue(scene, "get the picks", 0.4);
   const but = cue(scene, "But", 0.7);
   const away = interpolate(frame, [but, but + 12], [0, 1], clamp);
   const names = e.results.slice(0, 2).map((r) => r.name);
@@ -30,7 +30,7 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
     <Camera shots={[
       { f: 0, x: 960, y: 520, zoom: 1.05 },
       { f: but - 4, x: 960, y: 520, zoom: 1 },
-      { f: but + 20, x: YOU.x + 260, y: 470, zoom: 1.35 },
+      { f: but + 20, x: YOU.x + 420, y: 470, zoom: 1.35 },
     ]}>
       <Person x={YOU.x} y={YOU.y} p={sp(0)} label="you" />
       <Bot x={BOT.x} y={BOT.y} p={sp(4) * (1 - away)} label="your agent" />
@@ -45,9 +45,9 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
         <HandNote text="that simple." at={reply + 20} x={760} y={560} size={80} rotate={-4} />
       </div>
 
-      <Thought x={YOU.x + 220} y={200} w={500} h={170} tx={YOU.x + 60} ty={YOU.y - 150} p={sp(but + 10)}>
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fonts.hand, fontSize: 64, color: colors.ink }}>
-          …no agent?
+      <Thought x={YOU.x + 200} y={190} w={760} h={170} tx={YOU.x + 60} ty={YOU.y - 150} p={sp(but + 10)}>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fonts.hand, fontSize: 60, color: colors.ink }}>
+          I don't have an agent… :(
         </div>
       </Thought>
     </Camera>

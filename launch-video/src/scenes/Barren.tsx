@@ -39,7 +39,7 @@ const Gap: React.FC<{ x1: number; y1: number; x2: number; y2: number; p: number;
 export const Barren: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const problem = cue(scene, "That's a real problem", 0.35);
+  const problem = cue(scene, "That's a problem", 0.35);
   const you = cue(scene, "Whether it's you", 0.7);
   const bot = cue(scene, "or your agent", 0.85);
   const fade = interpolate(frame, [cue(scene, "but it lies barren", 0.15), cue(scene, "but it lies barren", 0.3, true)], [0, 1], clamp);
@@ -56,7 +56,7 @@ export const Barren: React.FC<SceneProps> = ({ scene }) => {
         style={{ filter: `grayscale(${fade * 0.8}) contrast(${1 - fade * 0.15})`, opacity: 1 - fade * 0.25 }}>
         <div style={{ transform: `scale(${SCALE})`, transformOrigin: "0 0", width: `${100 / SCALE}%` }}><ListPage /></div>
       </BrowserWindow>
-      <HandNote text="amazing data" at={cue(scene, "So here's", 0.02) + 6} x={640} y={60} size={60} rotate={-3} />
+      <HandNote text="awesome data" at={cue(scene, "So you have", 0.02) + 6} x={640} y={60} size={60} rotate={-3} />
       <div style={{ position: "absolute", left: 1010, top: 74, fontFamily: fonts.hand, fontSize: 52, color: colors.inkSoft, opacity: fade, transform: "rotate(-3deg)" }}>…lying barren</div>
 
       {/* The person. */}

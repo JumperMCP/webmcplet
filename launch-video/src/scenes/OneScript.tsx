@@ -20,13 +20,13 @@ const CODE = { x: 330, y: 520, w: 1260, h: 330 };
 export const OneScript: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const line = cue(scene, "All the list", 0.02);
-  const more = cue(scene, "That does more", 0.45);
+  const line = cue(scene, "The maintainer", 0.02);
+  const more = cue(scene, "This adds", 0.45);
   const behind = cue(scene, "Behind the scenes", 0.6);
   const same = cue(scene, "The list itself", 0.85);
   const codeIn = spring({ frame, fps, config: { damping: 20 } });
   const codeOut = spring({ frame: frame - (more - 8), fps, config: { damping: 20 } });
-  const typed = Math.floor(interpolate(frame, [line + 10, cue(scene, "is add one line", 0.35, true)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const typed = Math.floor(interpolate(frame, [line + 10, cue(scene, "The maintainer", 0.3, true)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const pop = spring({ frame: frame - more - 6, fps, config: { damping: 9, mass: 0.6 } });
   // The tools come out from behind the page: the part a visitor never sees.
   const tools = spring({ frame: frame - behind, fps, config: { damping: 15 } });
@@ -37,8 +37,8 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
       { f: 0, x: 960, y: 560, zoom: 1 },
       { f: line + 10, x: 960, y: CODE.y + 160, zoom: 1.35 },
       { f: more - 10, x: 960, y: CODE.y + 160, zoom: 1.35 },
-      { f: more + 12, x: btn.x - 120, y: btn.y - 20, zoom: 1.6 },
-      { f: behind - 4, x: btn.x - 120, y: btn.y - 20, zoom: 1.6 },
+      { f: more + 12, x: WIN.x + WIN.w - 200, y: WIN.y + WIN.h - 150, zoom: 1.8 },
+      { f: behind - 4, x: WIN.x + WIN.w - 200, y: WIN.y + WIN.h - 150, zoom: 1.8 },
       { f: behind + 16, x: 1180, y: 560, zoom: 0.84 },
       { f: same + 10, x: 1160, y: 560, zoom: 0.86 },
     ]}>
@@ -57,7 +57,7 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
 
       <BrowserWindow {...WIN} url={data.list.pageUrl.replace("https://", "")}>
         <ListPage />
-        {pop > 0.01 && <CornerButton x={WIN.w - 220} y={WIN.h - 64 - 180} scale={pop} />}
+        {pop > 0.01 && <CornerButton x={WIN.w - 120} y={WIN.h - 64 - 110} scale={pop} />}
       </BrowserWindow>
 
       {/* The page source, sliding up over the window. */}

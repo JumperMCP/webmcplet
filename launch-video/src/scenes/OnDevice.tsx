@@ -7,7 +7,7 @@ import { Field, Panel, ResultRow } from "../components/Panel";
 import data from "../generated/data.json";
 import { colors, fonts } from "../theme";
 import type { SceneProps } from "../types";
-import { WIN, at } from "./layout";
+import { WIN, at, cue } from "./layout";
 
 const q = data.queries.timeline;
 const shown = q.items.slice(0, 2);
@@ -35,7 +35,7 @@ export const OnDevice: React.FC<SceneProps> = ({ scene }) => {
       <BrowserWindow {...WIN} url={data.list.pageUrl.replace("https://", "")}>
         <div style={{ position: "absolute", inset: 0, filter: "blur(2px)", opacity: 0.65 }}><ListPage /></div>
         <Panel tab="Ask" p={1}>
-          <div style={{ fontSize: 19, color: colors.inkSoft }}>Chrome's built-in model · Prompt API · runs on this device</div>
+          <div style={{ fontSize: 19, color: colors.inkSoft }}>your browser's on-device model · Prompt API · runs on this device</div>
           {!ready ? (
             <div style={{ marginTop: 26 }}>
               <div style={{ display: "inline-block", background: colors.ink, color: colors.paper, fontFamily: fonts.title, fontWeight: 700, fontSize: 24, padding: "10px 24px", borderRadius: 0 }}>
@@ -57,8 +57,8 @@ export const OnDevice: React.FC<SceneProps> = ({ scene }) => {
           )}
         </Panel>
       </BrowserWindow>
-      {["No account", "No key"].map((t, i) => (
-        <div key={t} style={{ position: "absolute", left: 1500 + i * 30, top: 760 + i * 80, transform: `rotate(${-4 + i * 5}deg) scale(${s(0.86 + i * 0.04)})`,
+      {["No agent", "No account", "No key"].map((t, i) => (
+        <div key={t} style={{ position: "absolute", left: 1500 + (i % 2) * 30, top: 560 + i * 95, transform: `rotate(${-4 + (i % 2) * 6}deg) scale(${spring({ frame: frame - cue(scene, t.toLowerCase(), 0.8 + i * 0.05), fps, config: { damping: 14 } })})`,
           fontFamily: fonts.hand, fontWeight: 700, fontSize: 54, color: colors.accent, background: colors.paper, padding: "0 18px", border: `3px solid ${colors.accent}`, borderRadius: 0 }}>
           {t}
         </div>

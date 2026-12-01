@@ -44,6 +44,7 @@ voice:
   pronounce:
     WebMCPlet: Web M C P-let
     WebMCP: Web M C P
+    Jumper MCP's: Jumper M C P's
     micro:bit: micro bit
   # engine: kokoro
   # name: af_heart
@@ -58,7 +59,7 @@ scenes:
   - id: s01-curated
     component: Curated
     pad: 0.8
-    vo: This is an Awesome List. / Every link on it was picked by a person who cared.
+    vo: This is an Awesome List. / It may look like a bookmark collection, / but every link was picked and described by a person who cared.
     note: picked by a person
 
   - id: s02-heritage
@@ -70,31 +71,38 @@ scenes:
   - id: s03-slop
     component: Slop
     pad: 0.6
-    vo: In a web filling up with slop, / curated data like this is rare and valuable.
+    vo: In a web filling up with slop, / curated data like this is rare.
+    note: deep value
     picture: Grey generic listicle windows crowd in; the inked curated windows stay crisp.
 
   - id: s04-no-search
     component: NoSearch
     pad: 0.6
-    vo: But most of them are still one long page, / with no real search.
-    picture: Cmd+F "video editor timeline" finds 0 on the page. Fast blurred scrolling.
+    vo: Unfortunately, most of them are one long page, / with no search feature and no AI support.
+    picture: The browser's find bar "video editor timeline" finds 0 on the page. Fast blurred scrolling.
 
   - id: s05-agent-guesses
     component: AgentGuesses
     pad: 0.6
-    vo: Send an AI agent, / it has to scrape the page. // Then it guesses.
+    vo: Your AI agent scrapes the page. // And hallucinates.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
 
   - id: s05b-barren
     component: Barren
     pad: 1.0
-    vo: So here's some amazing data, / but it lies barren. // That's a real problem for anyone who wants accurate answers from the web. / Whether it's you, / or your agent.
+    vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who wants accurate answers from the web. / Whether it's you, / or your agent.
     picture: The list, small and dusty, with a person and an agent on either side; neither line reaches it.
+
+  - id: s05c-webmcplet
+    component: Brand
+    pad: 1.2
+    vo: WebMCP solves this problem. // Your drop-in solution is Jumper MCP's WebMCPlet.
+    picture: The WebMCPlet logo, large; small WebMCP and JumperMCP marks in the corners.
 
   - id: s06-one-script
     component: OneScript
     pad: 1.2
-    vo: All the list's maintainer has to do / is add one line. // That does more than pop a search box onto the page. / Behind the scenes, / it gives your agents WebMCP tools, / for more accurate answers. // The list itself does not change.
+    vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list, / but not only. / Behind the scenes, / it gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: same Awesome List
 
   - id: s07-search
@@ -106,24 +114,20 @@ scenes:
   - id: s08-agent-tools
     component: AgentTools
     pad: 1.2
-    vo: Agents find tools right on the page, / through WebMCP. // They call the list's own search, / answering from the list itself. / Not from a guess.
-    note: from the list, not a guess
-
-  - id: s08b-agent-browser
-    component: AgentBrowser
-    pad: 0.8
-    vo: Your own agent can do this on its own. // Just give it the URL. / It finds the tools, / answers from the list.
+    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / calls the list's own search. // The answer comes from the list itself, / not a hallucination.
+    note: from the list itself
+    picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
 
   - id: s08c-simple
     component: Simple
     pad: 0.8
-    vo: That's how simple it gets. // Ask which classroom tools a micro:bit teacher can use. / The answer comes straight from the list. // But… / what if you don't have an agent?
-    picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you wonder "no agent?".
+    vo: That's how simple it gets. // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?
+    picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
 
   - id: s09-on-device
     component: OnDevice
     pad: 0.6
-    vo: Chrome's built-in model runs on your own device, / using the same tools. // No account. / No key.
+    vo: "WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale
