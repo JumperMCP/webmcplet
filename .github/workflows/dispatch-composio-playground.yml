@@ -1,0 +1,18 @@
+name: Publish the Composio playground
+on:
+  push:
+    branches: ['showcase/composio-playground']
+    paths: ['.github/workflows/dispatch-composio-playground.yml']
+permissions: {}
+jobs:
+  dispatch:
+    if: github.event.before == 'd53082e58872569e387c50384d8c32b350b68173'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Start the showcase workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run composio.yml --repo JumperMCP/webmcplet --ref main
