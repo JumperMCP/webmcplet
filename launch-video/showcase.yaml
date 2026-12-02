@@ -49,20 +49,20 @@ scenes:
 
   - id: c03-companion
     component: ShowCompanion
-    caption: "GitHub Pages and the WebMCPlet action rebuild a companion page on every README change."
+    caption: "The WebMCPlet Action rebuilds a companion page on every README change."
     vo: "The maintainer uses GitHub Pages, / with the WebMCPlet action. // Any change to the original README / rebuilds the companion page."
     pad: 0.8
 
   - id: c04-same
     component: ShowSame
-    caption: "The README links to its companion page: same banner, same sections, same links."
+    caption: "Original README and companion page hold the same data."
     vo: "The README links to the companion page. // At first glance, / the page is the same README. / Same banner, / same sections, / same links."
     note: "nothing to maintain twice"
     pad: 1.6
 
   - id: c05-search
     component: ShowSearch
-    caption: "A served page can do more: visitors search and filter the whole list."
+    caption: "A served page can do more: visitors search and filter the list."
     vo: "But a served page can do what a README can't. // Visitors search the whole list, / and filter by section."
 
   - id: c06-agent

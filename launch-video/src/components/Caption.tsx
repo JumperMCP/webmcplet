@@ -13,7 +13,8 @@ export const Caption: React.FC<{ scene: SceneEntry; bright?: boolean }> = ({ sce
   if (!c) return null;
   const on = hl(c);
   const t = (frame - c.from) / 30;
-  // Slow breathing scale (about 3 s a cycle), no shadow change: calm, not flickery.
+  // The caption itself stays still (scaling text shimmers); a pink halo behind
+  // it breathes outward and fades, about every 3 s.
   const pulse = on ? (1 - Math.cos(t * Math.PI * 0.66)) / 2 : 0;
   // Stars around the caption, each fading in and out slowly, in turn.
   const stars = [
@@ -24,7 +25,8 @@ export const Caption: React.FC<{ scene: SceneEntry; bright?: boolean }> = ({ sce
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, display: "flex", justifyContent: "center" }}>
       <div style={{ position: "relative", maxWidth: 1500, textAlign: "center", lineHeight: 1.35, background: colors.ink, color: bright ? "#fff" : colors.paper, fontFamily: fonts.mono, fontSize: 36, padding: "10px 26px",
-        boxShadow: `6px 6px 0 ${colors.accent}`, transform: `scale(${1 + pulse * 0.07})` }}>
+        boxShadow: `6px 6px 0 ${colors.accent}` }}>
+        {on && <div style={{ position: "absolute", inset: -(6 + Math.round(pulse * 24)), border: `4px solid ${colors.accent}`, opacity: 0.55 * (1 - pulse), pointerEvents: "none" }} />}
         {c.text}
         {on && stars.map((st, i) => {
           const k = t > st.d ? (1 - Math.cos((t - st.d) * Math.PI * 0.6)) / 2 : 0;

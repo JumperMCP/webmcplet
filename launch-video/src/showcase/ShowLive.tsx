@@ -18,7 +18,7 @@ export const ShowLive: React.FC<SceneProps> = () => {
         <div style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 29, color: colors.ink, marginTop: -6 }}>Jumper MCP</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 430, display: "flex", flexDirection: "column", alignItems: "center", opacity: sp(6), transform: `translateY(${(1 - sp(6)) * 60}px)` }}>
-        <div style={{ fontFamily: fonts.hand, fontSize: 60, color: colors.ink }}>See it live:</div>
+        <div style={{ fontFamily: fonts.hand, fontWeight: 700, fontSize: 64, color: colors.accent }}>See it live:</div>
         <div style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 26, background: colors.page, padding: "20px 34px", boxShadow: `12px 12px 0 ${colors.ink}`, border: `3px solid ${colors.ink}` }}>
           <div style={{ position: "relative", width: 64, height: 64 }}><CornerButton x={0} y={0} size={64} /></div>
           <div style={{ fontFamily: fonts.mono, fontWeight: 600, fontSize: 50, color: colors.ink }}>{showcase}</div>
