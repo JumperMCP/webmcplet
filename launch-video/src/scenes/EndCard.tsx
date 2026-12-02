@@ -47,13 +47,13 @@ export const EndCard: React.FC<SceneProps> = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 808, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 838, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
         <div style={{ background: colors.ink, color: colors.paper, padding: "16px 34px", fontFamily: fonts.mono, fontSize: 36, boxShadow: `8px 8px 0 ${colors.accent}` }}>
           Docs: {VENDOR}
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 838, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 898, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
         <div style={{ background: colors.ink, color: colors.paper, padding: "16px 34px", fontFamily: fonts.mono, fontSize: 36, boxShadow: `8px 8px 0 ${colors.accent}` }}>
           Install: {VENDORGH}
         </div>
