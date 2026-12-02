@@ -5,6 +5,13 @@
 //
 //   npm run showcase-data                       # fetch the published list.json
 //   npm run showcase-data -- --list <file>      # or use a local build of it
+//   npm run showcase-data -- --shots            # also screenshot the live page
+//   npm run showcase-data -- --shots --from http://127.0.0.1:8000/composio/
+//
+// --shots writes two captures of the real showcase into public/showcase/: the
+// top of the page (toolbar, title, banner) and the search panel with the
+// visitor query typed in. The "design & UX" beat shows them. Without --shots,
+// earlier captures are kept; without any, the beat shows only drawings.
 //
 // A local build comes from showcase/composio/build.cjs (see its README) and is
 // the same document. Nothing on screen that claims to be list data is typed by
@@ -74,6 +81,34 @@ for (const [key, query] of Object.entries(script.queries || {})) {
   };
 }
 
+// Screenshots of the real page, for the "design & UX" beat.
+const shotFiles = { page: "showcase/page.jpg", search: "showcase/search.jpg" };
+if (process.argv.includes("--shots")) {
+  const f = process.argv.indexOf("--from");
+  const url = f > 0 ? process.argv[f + 1] : SHOWCASE.showcaseUrl;
+  const { chromium } = await import("playwright");
+  fs.mkdirSync(at("public", "showcase"), { recursive: true });
+  const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch()).catch(() => {
+    throw new Error("No browser for screenshots: install Google Chrome, or run `npx playwright install chromium`.");
+  });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
+  await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
+  // The top of the page, down to the end of the banner.
+  const banner = await page.locator("main img, article img").first().boundingBox().catch(() => null);
+  const h = banner ? Math.min(900, Math.ceil(banner.y + banner.height + 8)) : 900;
+  await page.screenshot({ path: at("public", shotFiles.page), type: "jpeg", quality: 88, clip: { x: 0, y: 0, width: 1440, height: h } });
+  // The search panel, opened from the toolbar, with the visitor query.
+  await page.getByRole("button", { name: "Search" }).first().click();
+  await page.waitForTimeout(600);
+  await page.keyboard.type(script.queries.visitor);
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: at("public", shotFiles.search), type: "jpeg", quality: 88 });
+  await browser.close();
+  console.log(`captured ${url} into public/showcase/`);
+}
+const shots = Object.fromEntries(Object.entries(shotFiles).filter(([, file]) => fs.existsSync(at("public", file))));
+
 const top = overview.sections.filter((s) => s.parent);
 writeJson(at("src", "generated", "showcase.json"), {
   generatedBy: "scripts/showcase-data.mjs",
@@ -87,5 +122,6 @@ writeJson(at("src", "generated", "showcase.json"), {
   },
   rows: { id: "skills/development-code-tools", title: top.find((s) => s.id === "skills/development-code-tools")?.title, items: sectionRows("skills/development-code-tools") },
   tools: ["list_sections", "list_find", "list_get"],
+  shots,
   queries,
 });

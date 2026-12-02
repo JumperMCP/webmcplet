@@ -11,6 +11,7 @@ import { ShowLimits } from "./showcase/ShowLimits";
 import { ShowReadme } from "./showcase/ShowReadme";
 import { ShowSame } from "./showcase/ShowSame";
 import { ShowSearch } from "./showcase/ShowSearch";
+import { ShowSolution } from "./showcase/ShowSolution";
 import { ShowUplift } from "./showcase/ShowUplift";
 import { AgentTools } from "./scenes/AgentTools";
 import { Curated } from "./scenes/Curated";
@@ -30,7 +31,7 @@ import { Placeholder } from "./scenes/Placeholder";
 import type { SceneEntry, SceneProps } from "./types";
 
 const components: Record<string, React.FC<SceneProps>> = { Curated, Heritage, Slop, NoSearch, AgentGuesses, Barren, Brand, SearchPanel, OnDevice, OneScript, AgentTools, Simple, Finale, EndCard, Placeholder,
-  ShowReadme, ShowLimits, ShowCompanion, ShowSame, ShowSearch, ShowAgent, ShowUplift };
+  ShowReadme, ShowLimits, ShowSolution, ShowCompanion, ShowSame, ShowSearch, ShowAgent, ShowUplift };
 
 export const SceneView: React.FC<{ scene: SceneEntry }> = ({ scene }) => {
   const Scene = components[scene.component] ?? Placeholder;

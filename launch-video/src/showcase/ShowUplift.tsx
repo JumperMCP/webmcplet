@@ -20,6 +20,13 @@ const STAMPS = [
   { text: "design & UX", x: 1440, y: 600, r: -3 },
 ];
 
+// The real page, captured by `npm run showcase-data -- --shots`: the "design &
+// UX" beat lets the live web into the drawing. Skipped when not captured.
+const SHOTS = [
+  { file: (sc.shots as Record<string, string>).page, x: 820, y: 190, w: 940, r: -2, from: 0 },
+  { file: (sc.shots as Record<string, string>).search, x: 1130, y: 450, w: 660, r: 2.5, from: 10 },
+].filter((s) => s.file);
+
 const Stamp: React.FC<{ text: string; x: number; y: number; r: number; p: number }> = ({ text, x, y, r, p }) =>
   p > 0.001 ? (
     <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${r}deg) scale(${1.6 - 0.6 * p})`, opacity: Math.min(1, p * 2), background: colors.page,
@@ -55,7 +62,20 @@ export const ShowUplift: React.FC<SceneProps> = ({ scene }) => {
           <Fit w={R.w}><CompanionPage /></Fit>
           <CornerButton x={R.w - 96} y={R.h - 64 - 90} size={60} />
         </BrowserWindow>
-        {STAMPS.map((s, i) => <Stamp key={s.text} {...s} p={sp(useful + 4 + i * 9, 11)} />)}
+        {SHOTS.map((s) => {
+          const p = sp(useful + 34 + s.from, 15), away = sp(uplift + 4, 18);
+          return p > 0.001 && away < 0.999 ? (
+            <div key={s.file} style={{ position: "absolute", left: s.x, top: s.y, width: s.w, opacity: Math.min(1, p * 1.5) * (1 - away),
+              transform: `translate(${(1 - p) * 300 + away * 400}px, ${(1 - p) * 40}px) rotate(${s.r}deg)`, border: `3px solid ${colors.ink}`, boxShadow: `14px 14px 0 ${colors.ink}`, background: colors.page }}>
+              <Img src={staticFile(s.file)} style={{ display: "block", width: "100%" }} />
+            </div>
+          ) : null;
+        })}
+        {STAMPS.map((s, i) => <Stamp key={s.text} {...s} p={sp(useful + 4 + i * 12, 11)} />)}
+        {SHOTS.length > 0 && (
+          <div style={{ position: "absolute", left: 900, top: 870, fontFamily: fonts.hand, fontWeight: 700, fontSize: 52, color: colors.accent, transform: "rotate(-3deg)", background: colors.paper, padding: "0 14px",
+            opacity: sp(useful + 44) * (1 - sp(uplift + 4, 18)) }}>the live page, today</div>
+        )}
         <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontFamily: fonts.title, fontWeight: 700, fontSize: 40, color: colors.ink, opacity: sp(uplift) }}>
           for people <span style={{ color: colors.accent }}>and</span> their agents
         </div>

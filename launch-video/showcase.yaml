@@ -36,14 +36,19 @@ scenes:
     vo: "A README is made for reading. // GitHub won't run a script inside it. / So there's no search, / and no tools for your agent."
     note: "scripts don't run here"
 
+  - id: c03-solution
+    component: ShowSolution
+    vo: "The answer is a companion page."
+    minSeconds: 4.5
+
   - id: c03-companion
     component: ShowCompanion
-    vo: "The answer is a companion page. // The maintainer turns on GitHub Pages once, / and adds the WebMCPlet action to a workflow. // Every change to the README now rebuilds the page."
+    vo: "The maintainer uses GitHub Pages, / with the WebMCPlet action. // Any change to the original README / rebuilds the companion page."
     pad: 0.8
 
   - id: c04-same
     component: ShowSame
-    vo: "Then they link to it from the README. // At first glance, / the page is the same README. / Same banner, / same sections, / same links."
+    vo: "The README links to the companion page. // At first glance, / the page is the same README. / Same banner, / same sections, / same links."
     note: "nothing to maintain twice"
 
   - id: c05-search

@@ -7,7 +7,7 @@ import { Rough, Sketch } from "../components/Rough";
 import { colors } from "../theme";
 import { cue } from "../scenes/layout";
 import type { SceneProps } from "../types";
-import { CompanionPage, Fit, Illustration, ReadmePage, github, ownPage } from "./Pages";
+import { CompanionPage, Fit, ReadmePage, github, ownPage } from "./Pages";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const L = { x: 70, y: 150, w: 860, h: 800 };
@@ -41,7 +41,6 @@ export const ShowSame: React.FC<SceneProps> = ({ scene }) => {
       <Sketch width={1920} height={1080}>
         <Rough shape={{ kind: "path", d: `M ${lx} ${ly} Q ${(lx + R.x) / 2 + 60} ${ly - 160} ${R.x + 40} ${R.y + 20}` }} stroke={colors.accent} strokeWidth={5} progress={arrow} seed={271} roughness={0.8} />
       </Sketch>
-      <Illustration x={R.x} y={R.y - 56} p={fade(glance)} />
       <HandNote text={scene.note ?? ""} at={cue(scene, "same links", 0.85, true) + 6} x={640} y={40} size={56} rotate={-2} />
     </Camera>
   );

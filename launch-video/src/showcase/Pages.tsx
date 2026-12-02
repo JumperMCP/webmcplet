@@ -110,10 +110,3 @@ export const CompanionPage: React.FC<{ marks?: Marks; pressed?: number; glow?: n
     <Article marks={marks} />
   </div>
 );
-
-/** A small stamp in the corner of an illustrative page: the page is not live on that address. */
-export const Illustration: React.FC<{ x: number; y: number; p?: number }> = ({ x, y, p = 1 }) => (
-  <div style={{ position: "absolute", left: x, top: y, opacity: p, fontFamily: fonts.mono, fontSize: 18, background: colors.ink, color: colors.paper, padding: "6px 12px", boxShadow: `4px 4px 0 ${colors.accent}`, whiteSpace: "nowrap" }}>
-    Illustration · not on this site yet
-  </div>
-);

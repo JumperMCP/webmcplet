@@ -8,7 +8,7 @@ import sc from "../generated/showcase.json";
 import { colors, fonts } from "../theme";
 import { cue } from "../scenes/layout";
 import type { SceneProps } from "../types";
-import { CompanionPage, Fit, Illustration, ownPage } from "./Pages";
+import { CompanionPage, Fit, ownPage } from "./Pages";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -26,14 +26,14 @@ const SET = { x: 90, y: 120, w: 820, h: 280 };
 const WF = { x: 90, y: 470, w: 900, h: 360 };
 const PAGE = { x: 1080, y: 150, w: 780, h: 700 };
 
-// c03: the one-time setup. GitHub Pages switched to "GitHub Actions", then the
+// c03b: the one-time setup. GitHub Pages switched to "GitHub Actions", then the
 // WebMCPlet step in a workflow; then the loop: README change -> build -> page.
 export const ShowCompanion: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pages = cue(scene, "The maintainer turns", 0.25);
-  const action = cue(scene, "and adds the WebMCPlet", 0.45);
-  const every = cue(scene, "Every change", 0.72);
+  const pages = cue(scene, "The maintainer uses", 0.05);
+  const action = cue(scene, "with the WebMCPlet", 0.3);
+  const every = cue(scene, "Any change", 0.6);
   const setIn = spring({ frame: frame - pages + 6, fps, config: { damping: 16 } });
   const wfIn = spring({ frame: frame - action + 4, fps, config: { damping: 16 } });
   const chars = WORKFLOW.join("\n").length;
@@ -44,21 +44,14 @@ export const ShowCompanion: React.FC<SceneProps> = ({ scene }) => {
   const arrow = interpolate(frame, [every, every + 16], [0, 1], clamp);
   // The page rebuilds on each change: a pulse travels along the arrow, twice.
   const pulse = (k: number) => interpolate(frame, [every + 20 + k * 40, every + 50 + k * 40], [0, 1], clamp);
-  const intro = cue(scene, "The answer", 0.02);
   return (
     <Camera shots={[
-      { f: 0, x: 960, y: 540, zoom: 1.0 },
-      { f: pages, x: SET.x + SET.w / 2 + 80, y: SET.y + SET.h / 2 + 60, zoom: 1.35 },
+      { f: 0, x: SET.x + SET.w / 2 + 80, y: SET.y + SET.h / 2 + 60, zoom: 1.35 },
       { f: action - 4, x: SET.x + SET.w / 2 + 80, y: SET.y + SET.h / 2 + 60, zoom: 1.35 },
       { f: action + 14, x: WF.x + WF.w / 2 + 60, y: WF.y + WF.h / 2 - 20, zoom: 1.3 },
       { f: every - 6, x: WF.x + WF.w / 2 + 60, y: WF.y + WF.h / 2 - 20, zoom: 1.3 },
       { f: every + 18, x: 960, y: 520, zoom: 1.0 },
     ]}>
-      {/* Before the setup: the title card for the idea. */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 420, textAlign: "center", fontFamily: fonts.title, fontWeight: 700, fontSize: 96, color: colors.ink,
-        opacity: interpolate(frame, [intro, intro + 10, pages - 14, pages - 2], [0, 1, 1, 0], clamp) }}>
-        a companion page
-      </div>
 
       {/* Repository settings, Pages: build from GitHub Actions. */}
       <div style={{ position: "absolute", left: SET.x, top: SET.y, width: SET.w, height: SET.h, opacity: setIn, transform: `translateY(${(1 - setIn) * 40}px)` }}>
@@ -97,7 +90,6 @@ export const ShowCompanion: React.FC<SceneProps> = ({ scene }) => {
       <BrowserWindow {...PAGE} url={ownPage} seed={241} style={{ opacity: pageIn, transform: `scale(${0.85 + 0.15 * pageIn})`, transformOrigin: "0 50%" }}>
         <Fit w={PAGE.w}><CompanionPage /></Fit>
       </BrowserWindow>
-      <Illustration x={PAGE.x + PAGE.w - 360} y={PAGE.y + PAGE.h + 26} p={pageIn} />
     </Camera>
   );
 };

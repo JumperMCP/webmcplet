@@ -9,7 +9,7 @@ import sc from "../generated/showcase.json";
 import { colors, fonts } from "../theme";
 import { WIN, cue } from "../scenes/layout";
 import type { SceneProps } from "../types";
-import { CompanionPage, Fit, Illustration, ownPage } from "./Pages";
+import { CompanionPage, Fit, ownPage } from "./Pages";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const q = sc.queries.visitor;
@@ -70,7 +70,6 @@ export const ShowSearch: React.FC<SceneProps> = ({ scene }) => {
           </div>
         )}
       </BrowserWindow>
-      <Illustration x={WIN.x} y={WIN.y - 56} />
       <HandNote text="only a served page can" at={visitors + 40} x={1280} y={40} size={50} rotate={-3} />
     </Camera>
   );
