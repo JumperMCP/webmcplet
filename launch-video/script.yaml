@@ -93,7 +93,7 @@ scenes:
 
   - id: s04-no-search
     component: NoSearch
-    caption: "Sadly, most lists are a long page: no search, no AI support."
+    caption: "Most lists are just a long page: no search, no AI support."
     pad: 1.0
     vo: Unfortunately, most of them are one long page, / with no search feature and no AI support.
     picture: The browser's find bar "video editor timeline" finds 0 on the page. Fast blurred scrolling.
@@ -117,14 +117,14 @@ scenes:
     component: Brand
     caption: "WebMCP solves this. The drop-in: Jumper MCP's WebMCPlet."
     pad: 1.6
-    vo: WebMCP solves this problem. // Your drop-in solution is Jumper MCP's WebMCPlet.
+    vo: WebMCP solves this problem. // Your drop-in solution is the WebMCPlet by Jumper MCP.
     picture: The WebMCPlet logo, large; small WebMCP and JumperMCP marks in the corners.
 
   - id: s06-one-script
     component: OneScript
     caption: "One simple code change brings search widget for visitors, and WebMCP tools for agents."
     pad: 1.2
-    vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list – but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
+    vo: The list maintainer simply adds one line of code. // This brings a search widget to the list - but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: same Awesome List, no visible changes
     hold: 1
 
