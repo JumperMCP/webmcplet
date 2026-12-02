@@ -98,7 +98,7 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
           return (
             <div key={e.repo} style={{ opacity: vis }}>
               <div style={{ position: "absolute", left: bx - 12, top: p.y - 42, width: w + 24, height: 250, background: colors.paper, boxShadow: `6px 6px 0 ${colors.paperShade}` }} />
-              <div style={{ position: "absolute", left: p.x, top: p.y - 30, fontFamily: fonts.mono, fontSize: 11, color: colors.paper, background: colors.inkSoft, padding: "2px 8px" }}>{scene.label}</div>
+              {scene.label && <div style={{ position: "absolute", left: p.x, top: p.y - 30, fontFamily: fonts.mono, fontSize: 11, color: colors.paper, background: colors.inkSoft, padding: "2px 8px" }}>{scene.label}</div>}
               <div style={{ position: "absolute", left: bx, top: p.y - 30, width: w, fontFamily: fonts.hand, fontSize: 22, lineHeight: 1.1, color: colors.ink }}>
                 “{e.question}”
               </div>
@@ -111,9 +111,9 @@ export const Finale: React.FC<SceneProps> = ({ scene }) => {
               </div>
               {/* After: the list's own answer, from WebMCPlet's search on its README. */}
               <div style={{ position: "absolute", left: bx, top: p.y + 100, width: w, transform: `scale(${after})`, transformOrigin: "0 0", background: colors.page, padding: "8px 10px", fontFamily: fonts.mono, color: colors.ink, boxShadow: `4px 4px 0 ${colors.accent}` }}>
-                <div style={{ fontSize: 10, color: colors.inkSoft }}>{e.call.tool}({JSON.stringify(e.call.args)})</div>
+                <div style={{ fontSize: 10, color: colors.inkSoft, overflowWrap: "anywhere" }}>{e.call.tool}({JSON.stringify(e.call.args)})</div>
                 <div style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{e.total} matches</div>
-                <div style={{ fontSize: 13 }}>{e.results.slice(0, 2).map((r) => r.name).join(" · ")}{e.total > 2 ? " …" : ""}</div>
+                <div style={{ fontSize: 13, overflowWrap: "anywhere" }}>{e.results.slice(0, 2).map((r) => r.name).join(" · ")}{e.total > 2 ? " …" : ""}</div>
               </div>
             </div>
           );

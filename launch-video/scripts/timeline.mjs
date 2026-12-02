@@ -33,7 +33,7 @@ function timedPhrases(scene, voice) {
   let t = 0;
   const list = phrases(scene.vo).map((p) => {
     const s = { text: p.text, start: t, end: t + words(p.text).length / WORDS_PER_SECOND };
-    t = s.end + (p.pause ? beats[p.pause] : 0);
+    t = s.end + (p.pause ? beats[p.pause] ?? p.pause : 0);
     return s;
   });
   return { list, speech: voice?.seconds ?? t };

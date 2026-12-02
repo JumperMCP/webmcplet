@@ -7,7 +7,8 @@
 # `minSeconds` holds a scene longer than its line. `hold` adds seconds of still
 # picture after all of a scene's animation, without slowing it.
 #
-# Beats in `vo`: " / " is a short pause, " // " a long one. Each phrase is spoken
+# Beats in `vo`: " / " is a short pause, " // " a long one, " /1.5/ " a pause
+# of exactly 1.5 seconds (any number). Each phrase is spoken
 # separately and joined with exact silence. A scene's `voice:` overrides the
 # delivery settings below for that line only.
 #
@@ -148,7 +149,7 @@ scenes:
     component: Simple
     caption: "Another example"
     pad: 1.2
-    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?"
+    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. /1.5/ But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
     hold: 2
 
