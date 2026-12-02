@@ -118,6 +118,7 @@ npm run render:showcase    # out/webmcplet-showcase.mp4
 
 `showcase-data` fetches the published `list.json`; where that site is not
 reachable, build the showcase locally (see `showcase/composio/README.md` on
-`main`) and pass `-- --list <path to list.json>`. The pages on screen show
-Composio's address with an "Illustration · not on this site yet" label, and the
-end card says the showcase is independent and not endorsed by Composio.
+`main`) and pass `-- --list <path to list.json>`. Add `--shots` to capture the
+live page and its search panel into `public/showcase/` for the "design & UX"
+beat (`--from <url>` points it at a local build). The end card says the
+showcase is independent and not endorsed by Composio.
