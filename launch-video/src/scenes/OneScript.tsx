@@ -20,13 +20,13 @@ const CODE = { x: 330, y: 520, w: 1260, h: 330 };
 export const OneScript: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const line = cue(scene, "The maintainer", 0.02);
-  const more = cue(scene, "This adds", 0.45);
+  const line = cue(scene, "The list maintainer", 0.02);
+  const more = cue(scene, "This brings", 0.45);
   const behind = cue(scene, "It gives", 0.6);
   const same = cue(scene, "The list itself", 0.85);
   const codeIn = spring({ frame, fps, config: { damping: 20 } });
   const codeOut = spring({ frame: frame - (more - 8), fps, config: { damping: 20 } });
-  const typed = Math.floor(interpolate(frame, [line + 10, cue(scene, "The maintainer", 0.3, true)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const typed = Math.floor(interpolate(frame, [line + 10, cue(scene, "The list maintainer", 0.3, true)], [0, TAG.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const pop = spring({ frame: frame - more - 6, fps, config: { damping: 9, mass: 0.6 } });
   // The tools come out from behind the page: the part a visitor never sees.
   const tools = spring({ frame: frame - behind, fps, config: { damping: 15 } });

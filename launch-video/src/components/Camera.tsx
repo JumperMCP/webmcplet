@@ -9,7 +9,10 @@ const ease = Easing.bezier(0.65, 0, 0.25, 1);
 // The world is a 1920x1080 plane; the camera glides between shots.
 export const Camera: React.FC<{ shots: Shot[]; children: React.ReactNode }> = ({ shots, children }) => {
   const frame = useCurrentFrame();
-  const fs = shots.map((s) => s.f);
+  // Keyframes must rise strictly. When a script edit moves cues so that two
+  // shots collide or swap, keep the order and nudge the later one along.
+  const fs: number[] = [];
+  shots.forEach((s, i) => fs.push(i === 0 ? s.f : Math.max(s.f, fs[i - 1] + 1)));
   const pick = (k: "x" | "y" | "zoom") =>
     shots.length === 1 ? shots[0][k] : interpolate(frame, fs, shots.map((s) => s[k]), { easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const x = pick("x"), y = pick("y"), zoom = pick("zoom");
