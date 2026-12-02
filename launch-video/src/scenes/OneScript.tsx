@@ -32,6 +32,11 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
   const tools = spring({ frame: frame - behind, fps, config: { damping: 15 } });
   const toolIn = (i: number) => spring({ frame: frame - behind - 14 - i * 6, fps, config: { damping: 12 } });
   const btn = { x: WIN.x + WIN.w - 230, y: WIN.y + WIN.h - 110 };
+  // Pink circles drawn on: first around the new Search button, then around the tools.
+  const draw = (f: number) => interpolate(frame, [f, f + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const ring = draw(more + 20), toolRing = draw(behind + 34);
+  const BTN_C = { x: WIN.x + WIN.w - 120 + 38, y: WIN.y + 64 + WIN.h - 64 - 110 + 38 };
+  const TOOLS = { x: WIN.x + WIN.w + 40, y: 300, w: 430, h: 250 };
   return (
     <Camera shots={[
       { f: 0, x: 960, y: 560, zoom: 1 },
@@ -76,6 +81,11 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
         </Sketch>
         <div style={{ position: "absolute", left: 14, top: -46, fontFamily: fonts.hand, fontSize: 44, color: colors.ink, transform: "rotate(-2deg)", background: colors.paper, padding: "0 12px" }}>index.html</div>
       </div>
+
+      <Sketch width={1920} height={1080}>
+        {ring > 0 && <Rough shape={{ kind: "ellipse", cx: BTN_C.x, cy: BTN_C.y, w: 160, h: 140 }} stroke={colors.accent} strokeWidth={5} seed={141} progress={ring} single />}
+        {toolRing > 0 && <Rough shape={{ kind: "ellipse", cx: TOOLS.x + TOOLS.w / 2, cy: TOOLS.y + TOOLS.h / 2, w: TOOLS.w + 140, h: TOOLS.h + 120 }} stroke={colors.accent} strokeWidth={5} seed={143} progress={toolRing} single />}
+      </Sketch>
 
       <HandNote text={scene.note ?? ""} at={same} x={btn.x - 820} y={btn.y - 210} size={64}
         arrow={{ x1: btn.x - 520, y1: btn.y - 225, x2: btn.x - 640, y2: btn.y - 380 }} />
