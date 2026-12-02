@@ -68,13 +68,14 @@ function renderPage({ article, doc, report, stock }) {
 <script src="playground.js" defer></script></head><body>
 <a class="skip" href="#contents">Skip to contents</a>
 <header class="edition"><div class="shell edition-inner">
-<p>Independent showcase by <a href="${project}">JumperMCP</a> · Composio’s README with WebMCPlet search</p>
-<div class="edition-links"><a href="${readme}">Source README</a><a href="default/">Default Action output</a></div></div></header>
-<nav class="tools" aria-label="Browse and search"><div class="shell toolbar">
-<a href="#contents">Contents</a><span class="list-search"><button id="open-search" type="button" aria-haspopup="dialog" disabled>Search</button></span>
-<a href="#agent-example">Let your agent search</a></div></nav>
+<p>Showcase by <a href="${project}">JumperMCP</a> · Composio’s Awesome List plus WebMCPlet · No affiliation</p>
+<div class="edition-links"><a href="${readme}">Source data</a><a href="default/">Default output</a></div></div></header>
+<div class="tools list-search"><div class="shell toolbar">
+<button id="open-search" type="button" aria-haspopup="dialog" disabled>Search</button></div></div>
 <main class="shell">
 <article class="readme" aria-label="Composio’s README">${article}</article>
+</main>
+<footer class="edition-footer"><div class="shell footer-columns">
 <section class="console" id="agent-example" aria-labelledby="agent-heading">
 <h2 id="agent-heading">Let your agent search</h2>
 <p>In a WebMCP-enabled browser, ask your agent to find Webapp Testing in this list and open its skill instructions.</p>
@@ -86,14 +87,14 @@ function renderPage({ article, doc, report, stock }) {
 <div id="example-result" class="result" hidden><h3 id="result-name"></h3><p id="result-description"></p>
 <a id="result-link">Open SKILL.md <span aria-hidden="true">↗</span></a>
 <details><summary>Inspect the two tool calls</summary><pre id="trace"></pre></details></div></div>
-</section></main>
-<footer><div class="shell">
-<h2>Build this with WebMCPlet</h2><p>This edition renders the full README and indexes the Skills section.
+</section>
+<section aria-labelledby="build-heading">
+<h2 id="build-heading">Build this with WebMCPlet</h2><p>This edition renders the full README and indexes the Skills section.
 <a href="list.json">${report.readme_items} README entries</a> are searchable.${report.directory_additions ? ' The directory adds ' + report.directory_additions + ' skills.' : ''}
 <a href="coverage.json">${unresolved.length} entries have unavailable links</a> at <a href="${readme}">revision ${revision.slice(0,7)}</a>.</p>
 <p>The unfiltered v${runtime} Action imports ${stock.items.length} entries across ${stock.sections.length} sections from the same README.</p>
 <div class="footer-links"><a href="default/">See the default Action output</a><a href="${project}#add-it-to-your-site">Add WebMCPlet to your list</a></div>
-<p class="licenses"><a href="LICENSE-Apache-2.0.txt">README license</a> · <a href="LICENSE-WebMCPlet.txt">WebMCPlet license</a></p></div></footer>
+<p class="licenses"><a href="LICENSE-Apache-2.0.txt">README license</a> · <a href="LICENSE-WebMCPlet.txt">WebMCPlet license</a></p></section></div></footer>
 </body></html>\n`;
 }
 
