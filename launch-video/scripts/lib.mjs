@@ -9,8 +9,22 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const repo = path.resolve(root, "..");
 export const at = (...p) => path.join(root, ...p);
 
-export function readScript() {
-  return YAML.parse(fs.readFileSync(at("script.yaml"), "utf8"));
+/** The script file a stage works on: `--script <file>`, else script.yaml. */
+export const scriptArg = () => {
+  const i = process.argv.indexOf("--script");
+  return i > 0 ? process.argv[i + 1] : "script.yaml";
+};
+
+/**
+ * Reads a script. A script with `extends: <file>` takes that file's settings
+ * (fps, size, voice, watermark) and replaces only what it sets itself, so the
+ * showcase video speaks and looks like the launch video.
+ */
+export function readScript(file = scriptArg()) {
+  const own = YAML.parse(fs.readFileSync(at(file), "utf8"));
+  if (!own.extends) return own;
+  const { scenes, queries, ...base } = readScript(own.extends);
+  return { ...base, ...own, voice: { ...base.voice, ...own.voice } };
 }
 
 export function sha256(data) {

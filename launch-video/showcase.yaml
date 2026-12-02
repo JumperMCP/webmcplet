@@ -1,0 +1,61 @@
+# The showcase video for list maintainers, scene by scene: Composio's Awesome
+# Claude Skills before and after WebMCPlet. Same format as script.yaml (see the
+# notes at its top); fps, size, voice and watermark come from script.yaml.
+#
+# The page shown is the independent showcase JumperMCP hosts at
+# https://jumpermcp.github.io/webmcplet/composio/. Composio has not adopted it;
+# the video says so on screen.
+#
+# Read-aloud copy for recording: launch-video/narration-showcase-read-aloud.md
+# in the project files (keep it in step with the vo lines here).
+
+extends: script.yaml
+
+voice:
+  pronounce:
+    WebMCPlet: Web M C P-let
+    WebMCP: Web M C P
+    Jumper MCP: Jumper M C P
+    README: read me
+    Composio: Com-poh-zee-oh
+
+# Queries the scenes show. `npm run showcase-data` runs each through WebMCPlet's
+# own search on the showcase's list.json.
+queries:
+  visitor: testing
+  agent: test a web app
+
+scenes:
+  - id: c01-readme
+    component: ShowReadme
+    vo: "This is Awesome Claude Skills, by Composio. // Like most Awesome Lists, / it lives as a README on GitHub."
+    pad: 0.8
+
+  - id: c02-limits
+    component: ShowLimits
+    vo: "A README is made for reading. // GitHub won't run a script inside it. / So there's no search, / and no tools for your agent."
+    note: "scripts don't run here"
+
+  - id: c03-companion
+    component: ShowCompanion
+    vo: "The answer is a companion page. // The maintainer turns on GitHub Pages once, / and adds the WebMCPlet action to a workflow. // Every change to the README now rebuilds the page."
+    pad: 0.8
+
+  - id: c04-same
+    component: ShowSame
+    vo: "Then they link to it from the README. // At first glance, / the page is the same README. / Same banner, / same sections, / same links."
+    note: "nothing to maintain twice"
+
+  - id: c05-search
+    component: ShowSearch
+    vo: "But a served page can do what a README can't. // Visitors search the whole list, / and filter by section."
+
+  - id: c06-agent
+    component: ShowAgent
+    vo: "And their agents find WebMCP tools. // Ask for a skill to test a web app. / The agent searches the list, / and opens that skill's own instructions."
+    pad: 2.2
+
+  - id: c07-uplift
+    component: ShowUplift
+    vo: "Same list, / one-time setup. // Far more useful, / to people and to their agents. // That's the uplift Jumper MCP builds for curated lists. // See it live, on Composio's own README."
+    pad: 2.5

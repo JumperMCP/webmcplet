@@ -11,6 +11,9 @@
     "studio": "node scripts/timeline.mjs && remotion studio src/index.ts",
     "stills": "node scripts/timeline.mjs && node scripts/stills.mjs",
     "render": "node scripts/timeline.mjs && remotion render src/index.ts LaunchVideo out/webmcplet-launch.mp4",
+    "showcase-data": "node scripts/showcase-data.mjs",
+    "voice:showcase": "node scripts/voice.mjs --script showcase.yaml",
+    "render:showcase": "node scripts/timeline.mjs && remotion render src/index.ts ShowcaseVideo out/webmcplet-showcase.mp4",
     "check": "tsc --noEmit"
   },
   "dependencies": {

@@ -100,3 +100,24 @@ stills and render run first, builds the list data when it is missing.
 
 Remotion is free for individuals and companies of up to three people
 ([licence](https://www.remotion.dev/license)).
+
+## The showcase video (for list maintainers)
+
+A second, shorter video from the same setup: Composio's Awesome Claude Skills
+before (a README on GitHub) and after (the companion page the WebMCPlet Action
+builds), based on the independent showcase at
+https://jumpermcp.github.io/webmcplet/composio/. Its script is `showcase.yaml`,
+which takes fps, size, voice and watermark from `script.yaml`; its scenes are in
+`src/showcase/`.
+
+```sh
+npm run showcase-data      # the showcase's list.json, run through WebMCPlet's search
+npm run voice:showcase     # voice lines, or record them (recorded: true per scene)
+npm run render:showcase    # out/webmcplet-showcase.mp4
+```
+
+`showcase-data` fetches the published `list.json`; where that site is not
+reachable, build the showcase locally (see `showcase/composio/README.md` on
+`main`) and pass `-- --list <path to list.json>`. The pages on screen show
+Composio's address with an "Illustration · not on this site yet" label, and the
+end card says the showcase is independent and not endorsed by Composio.
