@@ -70,10 +70,6 @@ export const ShowUplift: React.FC<SceneProps> = ({ scene }) => {
           ) : null;
         })}
         {STAMPS.map((s, i) => <Stamp key={s.text} {...s} p={sp(useful + 4 + i * 12, 11)} />)}
-        {SHOTS.length > 0 && (
-          <div style={{ position: "absolute", left: 900, top: 870, fontFamily: fonts.hand, fontWeight: 700, fontSize: 52, color: colors.accent, transform: "rotate(-3deg)", background: colors.paper, padding: "0 14px",
-            opacity: sp(useful + 44) * (1 - sp(uplift + 4, 18)) }}>the live page, today</div>
-        )}
         <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontFamily: fonts.title, fontWeight: 700, fontSize: 40, color: colors.ink, opacity: sp(uplift) }}>
           for people <span style={{ color: colors.accent }}>and</span> their agents
         </div>

@@ -64,7 +64,8 @@ scenes:
   - id: c07-uplift
     component: ShowUplift
     vo: "Same list, / one-time setup. // Far more useful, / to people and to their agents. // That's the uplift Jumper MCP builds for curated lists."
-    pad: 1.2
+    pad: 2.8
+    highlight: "That's the uplift"
 
   # Silent: the end card with the live showcase's address, no voice, no caption.
   - id: c08-live

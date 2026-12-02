@@ -82,7 +82,7 @@ function timeline(file, out) {
       id: scene.id, component: scene.component, from: start, frames,
       voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
       vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
-      visit: scene.visit ?? [], label: scene.label ?? null, captions: captionsFor(list, fps), phrases: phrasesFor(list, fps),
+      visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: captionsFor(list, fps), phrases: phrasesFor(list, fps),
     };
     start += frames;
     return entry;
