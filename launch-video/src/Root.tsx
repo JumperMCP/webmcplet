@@ -15,7 +15,7 @@ export const Root: React.FC = () => (
     <Composition id="ShowcaseVideo" component={ShowcaseVideo} durationInFrames={showcase.frames} fps={fps} width={width} height={height} />
     <Folder name="ShowcaseScenes">
       {(showcase.scenes as unknown as SceneEntry[]).map((scene) => (
-        <Composition key={scene.id} id={scene.id} component={SceneView} defaultProps={{ scene }} durationInFrames={scene.frames} fps={fps} width={width} height={height} />
+        <Composition key={scene.id} id={scene.id} component={SceneView} defaultProps={{ scene, bright: true }} durationInFrames={scene.frames} fps={fps} width={width} height={height} />
       ))}
     </Folder>
     <Folder name="Scenes">

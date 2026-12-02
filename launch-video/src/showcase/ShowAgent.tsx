@@ -51,20 +51,21 @@ export const ShowAgent: React.FC<SceneProps> = ({ scene }) => {
       <Person x={YOU.x} y={YOU.y} p={sp(0)} label="you" />
       <Bot x={BOT.x} y={BOT.y} p={sp(4)} label="your agent" />
 
-      <Speech x={110} y={70} w={900} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="You" p={sp(ask)} fill={colors.paperShade}>
-        find a skill to test a web app on <span style={{ fontFamily: fonts.mono, fontSize: 25 }}>{ownPage}</span>
+      <Speech x={110} y={70} w={900} h={130} tx={YOU.x + 20} ty={YOU.y - 150} p={sp(ask)} fill={colors.paperShade}>
+        Find a skill to test a web app on <span style={{ fontFamily: fonts.mono, fontSize: 25 }}>{ownPage}</span>
       </Speech>
 
-      <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(ask + 30)} title="thinking · in my own browser">
+      <Thought {...TH} tx={BOT.x} ty={BOT.y - 200} p={sp(ask + 30)} title="thinking · in my own browser"
+        trail={[{ x: BOT.x + 4, y: BOT.y - 236, r: 9 }, { x: BOT.x - 4, y: BOT.y - 310, r: 13 }, { x: BOT.x - 70, y: BOT.y - 372, r: 17 }]}>
         <BrowserWindow {...PANE} url={ownPage} seed={301} shadow={false}>
           <Fit w={PANE.w}><CompanionPage /></Fit>
         </BrowserWindow>
         <div style={{ position: "absolute", left: PANE.x + PANE.w - 236, top: PANE.y + 90, width: 220, transform: `scale(${sp(ask + 44, 10)})`, transformOrigin: "100% 0",
-          background: colors.code, color: colors.codeText, padding: "10px 14px", fontFamily: fonts.mono, fontSize: 19, lineHeight: 1.5, boxShadow: `5px 5px 0 ${colors.accent}` }}>
+          background: colors.code, color: "#fff", padding: "10px 14px", fontFamily: fonts.mono, fontSize: 19, lineHeight: 1.5, boxShadow: `5px 5px 0 ${colors.accent}` }}>
           <div style={{ opacity: 0.7, fontSize: 14 }}>found: WebMCP tools</div>
           {sc.tools.map((t) => <div key={t} style={{ color: hot(t) ? colors.accent : undefined }}>{t}</div>)}
         </div>
-        <div style={{ position: "absolute", left: CODE.x, top: CODE.y, width: CODE.w, height: CODE.h, background: colors.code, color: colors.codeText, padding: "16px 20px", fontFamily: fonts.mono, fontSize: 18, overflow: "hidden", opacity: sp(searches - 6) }}>
+        <div style={{ position: "absolute", left: CODE.x, top: CODE.y, width: CODE.w, height: CODE.h, background: colors.code, color: "#fff", padding: "16px 20px", fontFamily: fonts.mono, fontSize: 18, overflow: "hidden", opacity: sp(searches - 6) }}>
           <div style={{ whiteSpace: "nowrap" }}><span style={{ color: colors.accent }}>→ </span>{call1.slice(0, t1)}</div>
           <div style={{ marginTop: 8, opacity: Math.min(1, r1 * 1.5), transform: `translateX(${(1 - r1) * -200}px)` }}>
             <div><span style={{ color: colors.accent }}>← </span>{`{ "total": ${q.find.total}, "items": [`}</div>
@@ -79,7 +80,7 @@ export const ShowAgent: React.FC<SceneProps> = ({ scene }) => {
         </div>
       </Thought>
 
-      <Speech x={440} y={700} w={1060} h={180} tx={BOT.x - 110} ty={BOT.y - 60} who="Agent" p={sp(opens + 40)}>
+      <Speech x={400} y={690} w={1120} h={200} tx={BOT.x - 110} ty={BOT.y - 60} p={sp(opens + 40)} fontSize={50}>
         For the stack we're working on, <Link>{q.get?.name}</Link> is the best fit. Want me to install it for this current project?
       </Speech>
       <div style={{ position: "absolute", left: 1330, top: 80, fontFamily: fonts.hand, fontSize: 40, color: colors.inkSoft, opacity: sp(tools) * (1 - sp(ask)) }}>WebMCP: tools a page offers to agents</div>

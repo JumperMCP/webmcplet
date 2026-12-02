@@ -39,7 +39,7 @@ export const Bot: React.FC<Figure> = (f) => (
  * A speech bubble: a square box with a tail toward the speaker at (tx, ty).
  * Text is handwriting, prefixed with who speaks.
  */
-export const Speech: React.FC<{ x: number; y: number; w: number; h: number; tx: number; ty: number; who: string; p: number; seed?: number; fill?: string; children: React.ReactNode }> = ({ x, y, w, h, tx, ty, who, p, seed = 90, fill = colors.page, children }) => {
+export const Speech: React.FC<{ x: number; y: number; w: number; h: number; tx: number; ty: number; who?: string; p: number; seed?: number; fill?: string; fontSize?: number; children: React.ReactNode }> = ({ x, y, w, h, tx, ty, who, p, seed = 90, fill = colors.page, fontSize = 38, children }) => {
   if (p <= 0.001) return null;
   // The tail leaves from the bubble edge nearest the speaker.
   const bx = Math.min(Math.max(tx, x + 60), x + w - 60);
@@ -56,8 +56,8 @@ export const Speech: React.FC<{ x: number; y: number; w: number; h: number; tx: 
         {/* Cover the tail's base so it joins the box. */}
         <line x1={bx - 22} y1={by} x2={bx + 22} y2={by} stroke={fill} strokeWidth={6} />
       </Sketch>
-      <div style={{ position: "absolute", left: x + 26, top: y + 16, width: w - 52, fontFamily: fonts.hand, fontSize: 38, lineHeight: 1.2, color: colors.ink }}>
-        <b>{who}:</b> {children}
+      <div style={{ position: "absolute", left: x + 26, top: y + 16, width: w - 52, fontFamily: fonts.hand, fontSize, lineHeight: 1.2, color: colors.ink }}>
+        {who && <><b>{who}:</b>{" "}</>}{children}
       </div>
     </div>
   );
@@ -67,11 +67,12 @@ export const Speech: React.FC<{ x: number; y: number; w: number; h: number; tx: 
  * A thinking bubble: a dashed box with a trail of small circles down to the
  * thinker at (tx, ty). What happens inside is the agent's own work.
  */
-export const Thought: React.FC<{ x: number; y: number; w: number; h: number; tx: number; ty: number; p: number; title?: string; seed?: number; children?: React.ReactNode }> = ({ x, y, w, h, tx, ty, p, title, seed = 95, children }) => {
+export const Thought: React.FC<{ x: number; y: number; w: number; h: number; tx: number; ty: number; p: number; title?: string; seed?: number; trail?: { x: number; y: number; r: number }[]; children?: React.ReactNode }> = ({ x, y, w, h, tx, ty, p, title, seed = 95, trail, children }) => {
   if (p <= 0.001) return null;
   // Three dots from the thinker toward the box's nearest corner.
   const cx = Math.min(Math.max(tx, x), x + w), cy = Math.min(Math.max(ty, y), y + h);
-  const dots = [0.25, 0.5, 0.75].map((t, i) => ({ x: tx + (cx - tx) * t, y: ty + (cy - ty) * t, r: 10 + i * 6 }));
+  // `trail` places the dots by hand, e.g. up from the thinker first, then sideways.
+  const dots = trail ?? [0.25, 0.5, 0.75].map((t, i) => ({ x: tx + (cx - tx) * t, y: ty + (cy - ty) * t, r: 10 + i * 6 }));
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, pointerEvents: "none" }}>
       <Sketch width={1920} height={1080}>

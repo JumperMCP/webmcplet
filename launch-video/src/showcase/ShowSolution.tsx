@@ -24,7 +24,7 @@ export const ShowSolution: React.FC<SceneProps> = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 230, display: "flex", justifyContent: "center", opacity: line, transform: `translateY(${(1 - line) * 30}px)` }}>
         <div style={{ position: "relative", fontFamily: fonts.title, fontWeight: 700, fontSize: 84, color: colors.ink }}>
           a companion page with{" "}
-          <span style={{ position: "relative", display: "inline-block", background: colors.code, color: colors.codeText, fontFamily: fonts.mono, fontWeight: 600, fontSize: 72, padding: "4px 22px", boxShadow: `8px 8px 0 ${colors.accent}` }}>WebMCP</span>
+          <span style={{ position: "relative", display: "inline-block", background: colors.code, color: "#fff", fontFamily: fonts.mono, fontWeight: 600, fontSize: 72, padding: "4px 22px", boxShadow: `8px 8px 0 ${colors.accent}` }}>WebMCP</span>
           <Sketch width={1400} height={140} style={{ top: 100 }}>
             <Rough shape={{ kind: "line", x1: 0, y1: 20, x2: 690, y2: 14 }} stroke={colors.accent} strokeWidth={6} progress={mark} seed={341} roughness={0.8} />
           </Sketch>

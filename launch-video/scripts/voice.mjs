@@ -122,6 +122,7 @@ const speak = engines[base.engine];
 if (!speak) throw new Error(`Unknown voice engine "${base.engine}"; use chatterbox or kokoro.`);
 
 for (const scene of script.scenes) {
+  if (!scene.vo) continue; // a silent scene
   const file = at("public", "voice", `${scene.id}.wav`);
   if (scene.recorded) {
     manifest[scene.id] = { file: `voice/${scene.id}.wav`, seconds: wavSeconds(file), recorded: true };

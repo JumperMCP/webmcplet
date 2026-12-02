@@ -72,7 +72,7 @@ export const ShowCompanion: React.FC<SceneProps> = ({ scene }) => {
 
       {/* The workflow step. */}
       <div style={{ position: "absolute", left: WF.x, top: WF.y, width: WF.w, height: WF.h, opacity: wfIn, transform: `translateY(${(1 - wfIn) * 60}px)` }}>
-        <div style={{ position: "absolute", inset: 0, background: colors.code, color: colors.codeText, padding: "28px 34px", fontFamily: fonts.mono, fontSize: 25, lineHeight: 1.75, whiteSpace: "pre", boxShadow: `10px 10px 0 ${colors.ink}` }}>
+        <div style={{ position: "absolute", inset: 0, background: colors.code, color: "#fff", padding: "28px 34px", fontFamily: fonts.mono, fontSize: 25, lineHeight: 1.75, whiteSpace: "pre", boxShadow: `10px 10px 0 ${colors.ink}` }}>
           <div style={{ opacity: 0.55 }}>{"# .github/workflows/pages.yml"}</div>
           {lines.map((l, i) => <div key={i} style={{ background: i === 0 && l ? colors.accentMisprint : undefined, display: "table" }}>{l || " "}</div>)}
         </div>

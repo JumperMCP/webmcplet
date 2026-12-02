@@ -70,7 +70,7 @@ export const ShowSearch: React.FC<SceneProps> = ({ scene }) => {
           </div>
         )}
       </BrowserWindow>
-      <HandNote text="only a served page can" at={visitors + 40} x={1280} y={40} size={50} rotate={-3} />
+      <HandNote text="hosted on GitHub" at={visitors + 40} x={1280} y={40} size={50} rotate={-3} />
     </Camera>
   );
 };

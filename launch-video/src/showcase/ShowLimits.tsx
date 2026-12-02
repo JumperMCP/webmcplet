@@ -49,7 +49,7 @@ export const ShowLimits: React.FC<SceneProps> = ({ scene }) => {
       </BrowserWindow>
 
       <div style={{ position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, opacity: frame >= wont ? 1 : 0, transform: `translateX(${dx}px) rotate(${bounce * 3}deg)` }}>
-        <div style={{ position: "absolute", inset: 0, background: colors.code, color: colors.codeText, fontFamily: fonts.mono, fontSize: 26, display: "flex", alignItems: "center", paddingLeft: 30, boxShadow: `8px 8px 0 ${colors.ink}` }}>{TAG}</div>
+        <div style={{ position: "absolute", inset: 0, background: colors.code, color: "#fff", fontFamily: fonts.mono, fontSize: 26, display: "flex", alignItems: "center", paddingLeft: 30, boxShadow: `8px 8px 0 ${colors.ink}` }}>{TAG}</div>
         <Sketch width={CARD.w} height={CARD.h}>
           <Rough shape={{ kind: "line", x1: 20, y1: CARD.h / 2, x2: CARD.w - 20, y2: CARD.h / 2 - 6 }} stroke={colors.accent} strokeWidth={7} progress={strike} seed={215} />
         </Sketch>

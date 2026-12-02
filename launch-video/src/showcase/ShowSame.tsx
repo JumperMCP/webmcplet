@@ -41,7 +41,7 @@ export const ShowSame: React.FC<SceneProps> = ({ scene }) => {
       <Sketch width={1920} height={1080}>
         <Rough shape={{ kind: "path", d: `M ${lx} ${ly} Q ${(lx + R.x) / 2 + 60} ${ly - 160} ${R.x + 40} ${R.y + 20}` }} stroke={colors.accent} strokeWidth={5} progress={arrow} seed={271} roughness={0.8} />
       </Sketch>
-      <HandNote text={scene.note ?? ""} at={cue(scene, "same links", 0.85, true) + 6} x={640} y={40} size={56} rotate={-2} />
+      <HandNote text={scene.note ?? ""} at={cue(scene, "Same banner", 0.55) - 10} x={640} y={40} size={56} rotate={-2} />
     </Camera>
   );
 };
