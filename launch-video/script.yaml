@@ -13,11 +13,10 @@
 #
 # After editing, run `npm run studio` to preview; `npm run timeline` re-times.
 
-# Released silent (Vy, 2026-12-02): no audio track. Each scene shows its own
-# `caption` once, as it starts, for about 4-5 s; then the picture plays on its
-# own. `caption: ""` shows none. The `vo` lines still pace the scenes and their
-# cues, and stay as the narration script for a later voiced cut (drop `silent`).
-silent: true
+# Voiced again (Vy, 2026-12-02): captions alone are too small on a phone, so
+# the `vo` lines are spoken by a stock Kokoro voice (npm run voice). Each scene
+# still shows its own short `caption` once, as it starts. `silent: true` drops
+# the audio track and goes back to estimated pacing.
 
 # Handwriting font for notes, speech bubbles and labels. One of: Caveat, Yuyu,
 # Kalam, PatrickHand, GochiHand, Handlee, ShadowsIntoLight, ArchitectsDaughter
@@ -31,11 +30,15 @@ height: 1080
 # server with the owner's own "British female" reference voice (clone mode, fixed
 # seed so a line sounds the same each time). Kokoro is the fallback that needs no server.
 voice:
-  engine: chatterbox
+  # A stock Kokoro voice (Apache-2.0, runs inside Node, no server). Other ids:
+  # af_bella, bf_emma, bf_isabella, am_michael, bm_george, ...
+  engine: kokoro
+  name: af_heart
+  # For the cloned Chatterbox voice instead: engine: chatterbox (settings below).
   url: http://127.0.0.1:5801
   reference: British_female_The-basement-horror-films.wav
   seed: 1234
-  speed: 1.1
+  speed: 1.0
   # Delivery. Chatterbox defaults are exaggeration 0.5, cfg_weight 0.5; lower
   # exaggeration is calmer, lower cfg_weight is slower and more deliberate.
   exaggeration: 0.35
@@ -58,8 +61,6 @@ voice:
     WebMCP: Web M C P
     Jumper MCP's: Jumper M C P's
     micro:bit: micro bit
-  # engine: kokoro
-  # name: af_heart
 watermark: brand/jumper01_256.png # file under public/; skipped when missing
 
 # Queries the scenes show. `npm run data` runs each through WebMCPlet's own
