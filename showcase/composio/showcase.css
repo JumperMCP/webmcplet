@@ -56,18 +56,17 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: fixed; left: .5rem; top: -6rem; z-index: 4; background: #fff; padding: .5rem; }
 .skip:focus { top: .5rem; }
 .edition { background: #f4f7f9; border-bottom: 1px solid var(--rule); }
-.edition-inner, .edition-links, .toolbar, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.3rem; }
-.edition-inner { justify-content: space-between; padding-block: .62rem; font-size: .82rem; color: var(--muted); }
+.edition-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: .62rem; font-size: .82rem; color: var(--muted); }
+.edition-links { display: grid; justify-items: end; }
 .edition-inner p { margin: 0; }
 .edition-inner a { color: var(--ink); }
 .tools { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--rule); background: #fff; }
-.toolbar { min-height: 3.2rem; padding-block: .45rem; font-size: .9rem; font-weight: 620; }
-.toolbar > a:last-child { margin-left: auto; }
+.toolbar { display: flex; align-items: center; min-height: 3.2rem; padding-block: .45rem; }
 h1, h2, h3, h4 { line-height: 1.24; text-wrap: balance; }
 [id] { scroll-margin-top: 4.5rem; }
 .readme { padding-block: 1.4rem 2rem; overflow-wrap: anywhere; }
 .readme h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; letter-spacing: -.045em; }
-.readme h2, .console h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); letter-spacing: -.035em; }
+.readme h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); letter-spacing: -.035em; }
 .readme h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin: 2.6rem 0 .75rem; }
 .readme h3 { margin: 1.7rem 0 .7rem; font-size: 1.25rem; letter-spacing: -.02em; }
 .readme :is(p, ul, ol, blockquote) { margin: .85rem 0; }
@@ -86,27 +85,24 @@ h1, h2, h3, h4 { line-height: 1.24; text-wrap: balance; }
 pre { padding: .95rem 1.15rem; overflow-x: auto; background: #f3f6f8; border-radius: 4px; }
 .unavailable { font-weight: 600; }
 .link-status { display: inline-block; padding: 0 .4em; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); font-size: .73rem; }
-.console { border-top: 3px solid var(--blue); padding: 1.4rem 0 2.5rem; }
-.console h2, .console h3, footer h2 { margin: 0 0 .4rem; }
-.console p, footer p { margin: .6rem 0; }
+.console h3 { margin: 0 0 .4rem; font-size: 1rem; }
 #registration, #example-status { color: var(--muted); font-size: .86rem; }
-.example { background: #f5f8fb; border: 1px solid var(--rule); padding: clamp(1rem,3vw,1.5rem); border-radius: 6px; margin-top: 1rem; }
+.example { background: #fff; border: 1px solid var(--rule); padding: 1rem; border-radius: 6px; margin-top: 1rem; }
 #run-example { border: 0; border-radius: 4px; padding: .55rem 1rem; color: #fff; background: var(--blue); font: inherit; font-weight: 640; cursor: pointer; }
 #run-example:disabled { opacity: .65; }
 .result { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 1rem; overflow-wrap: anywhere; }
 .result pre { white-space: pre-wrap; background: white; }
 details { margin-top: .6rem; }
 summary { cursor: pointer; }
-footer { border-top: 1px solid var(--rule); background: #f4f7f9; }
-footer .shell { padding-block: 1.5rem 2rem; padding-right: 2rem; }
-footer h2 { font-size: 1.15rem; }
-footer p { max-width: 70ch; font-size: .93rem; }
-.footer-links { margin-block: .8rem; }
-.licenses { color: var(--muted); font-size: .8rem; }
+.edition-footer { border-top: 1px solid var(--rule); background: #f4f7f9; }
+.footer-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4rem); padding-block: 2rem 3.5rem; }
+.edition-footer h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.edition-footer p { margin: .6rem 0; font-size: .93rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-block: .8rem; }
+.edition-footer .licenses { color: var(--muted); font-size: .8rem; }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 2rem); }
-  .edition-inner { gap: .2rem .8rem; }
-  .toolbar { gap: .35rem .7rem; font-size: .84rem; }
+  .footer-columns { grid-template-columns: 1fr; }
   #open-search { padding-inline: .75rem; }
 }
 @media print {

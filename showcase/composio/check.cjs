@@ -54,13 +54,12 @@ async function call(page, name, args) {
       .map(a => a.hash.slice(1)).filter(id => !document.getElementById(id))), []);
     assert.equal(await article.locator('pre code').filter({ hasText: '## When to Use This Skill' }).count(), 1);
     assert.equal(await article.getByRole('heading', { name: 'License', exact: true }).count(), 1);
-    await articlePage.getByRole('navigation').getByRole('link', { name: 'Contents', exact: true }).click();
     await article.getByRole('link', { name: 'Development & Code Tools', exact: true }).click();
     assert.equal(new URL(articlePage.url()).hash, '#development--code-tools');
     const browsed = articlePage.locator('#development--code-tools + ul').getByRole('link', { name: item.name, exact: true });
     assert.equal(await browsed.getAttribute('href'), detail.fields.instructions);
     assert.ok(await articlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await articlePage.getByRole('link', { name: 'Default Action output', exact: true }).click();
+    await articlePage.getByRole('banner').getByRole('link', { name: 'Default output', exact: true }).click();
     assert.equal(new URL(articlePage.url()).pathname, new URL('default/', url).pathname);
     assert.equal(await articlePage.getByRole('heading', { level: 1 }).textContent(), 'Awesome Claude Skills');
     const stock = await checkJSON('default/list.json');
@@ -69,7 +68,7 @@ async function call(page, name, args) {
     assert.equal(stock.list.source_revision, detail.list.source_revision);
     assert.equal(stock.list.page_url, new URL('default/', (await checkJSON('list.json')).list.page_url).href);
     await reader.close();
-    const runExample = page.getByRole('button', { name: 'Run example' });
+    const runExample = page.getByRole('contentinfo').getByRole('button', { name: 'Run example' });
     await runExample.click();
     const result = page.locator('#example-result');
     await result.waitFor();
