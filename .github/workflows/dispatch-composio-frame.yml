@@ -1,0 +1,17 @@
+name: Publish the showcase layout
+on:
+  push:
+    branches: [showcase/header-footer-layout]
+    paths: ['.github/workflows/dispatch-composio-frame.yml']
+permissions: {}
+jobs:
+  publish-showcase:
+    if: github.event.before == '5e7726602e30d76c9092ca842f09bf51fd0b2ec1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the Composio Pages workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run composio.yml --repo JumperMCP/webmcplet --ref main
