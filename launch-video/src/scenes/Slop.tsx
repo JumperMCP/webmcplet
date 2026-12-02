@@ -27,7 +27,7 @@ const ORDER = Array.from({ length: N }, (_, k) => (k < HEADLINES.length ? k : (k
 export const Slop: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const clear = interpolate(frame, [at(F, 0.55), at(F, 0.72)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Camera shots={[{ f: 0, x: 960, y: 540, zoom: 1.05 }, { f: at(F, 1), x: 960, y: 540, zoom: 1.12 }]}>

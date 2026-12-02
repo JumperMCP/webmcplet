@@ -4,7 +4,8 @@
 # line and optional on-screen words. Scene length follows the voice-over: the
 # recorded or generated WAV when it exists (npm run voice), else an estimate of
 # 2.6 words per second. `pad` adds seconds of picture after the line ends;
-# `minSeconds` holds a scene longer than its line.
+# `minSeconds` holds a scene longer than its line. `hold` adds seconds of still
+# picture after all of a scene's animation, without slowing it.
 #
 # Beats in `vo`: " / " is a short pause, " // " a long one. Each phrase is spoken
 # separately and joined with exact silence. A scene's `voice:` overrides the
@@ -17,6 +18,11 @@
 # own. `caption: ""` shows none. The `vo` lines still pace the scenes and their
 # cues, and stay as the narration script for a later voiced cut (drop `silent`).
 silent: true
+
+# Handwriting font for notes, speech bubbles and labels. One of: Caveat, Yuyu,
+# Kalam, PatrickHand, GochiHand, Handlee, ShadowsIntoLight, ArchitectsDaughter
+# (more can be added in src/theme.ts).
+handFont: Yuyu
 
 fps: 30
 width: 1920

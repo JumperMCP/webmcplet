@@ -18,7 +18,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const press = interpolate(frame, [at(F, 0.1), at(F, 0.13), at(F, 0.16)], [0, 1, 0], clamp);
   const open = spring({ frame: frame - at(F, 0.15), fps, config: { damping: 16 } });
   const typed = Math.floor(interpolate(frame, [at(F, 0.25), at(F, 0.5)], [0, q.query.length], clamp));

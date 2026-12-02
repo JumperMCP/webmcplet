@@ -14,7 +14,7 @@ const PICK = 0; // the entry the camera visits
 export const Curated: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const enter = spring({ frame, fps, config: { damping: 18, mass: 0.8 } });
   const y = rowY(PICK);
   // Then a quick run down the rest of the visible rows: every entry was picked.

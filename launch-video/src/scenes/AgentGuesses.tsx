@@ -27,7 +27,7 @@ const SOUP = [
 export const AgentGuesses: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const s = (f: number) => spring({ frame: frame - at(F, f), fps, config: { damping: 14 } });
   const sweep = interpolate(frame, [at(F, 0.12), at(F, 0.55)], [0, 1], clamp);
   const strike = interpolate(frame, [at(F, 0.78), at(F, 0.86)], [0, 1], clamp);

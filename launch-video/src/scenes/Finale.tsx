@@ -52,7 +52,7 @@ const FALLBACK = [
 export const Finale: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const all = lists.lists;
   const visits = (scene.visit as string[]).map((n) => all.findIndex((e) => e.name === n)).filter((k) => k >= 0);
   // Timing: wall builds 0-0.2, each visit gets an equal slice of 0.22-0.8, pull back after.

@@ -2,7 +2,9 @@
 // src/generated/timeline.json: each scene's start and length in frames, its
 // voice file, and caption chunks. Scenes without a WAV get an estimated length
 // (2.6 words per second plus beats), so the video previews before any voice exists.
-// A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`.
+// A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`; that is
+// its `body`, which its animations are timed against. `hold` then adds seconds
+// of still picture after the body, without slowing any animation.
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { at, readJson, readScript, writeJson } from "./lib.mjs";
@@ -87,9 +89,10 @@ const scenes = script.scenes.map((scene) => {
   const hasWav = !script.silent && voice && fs.existsSync(at("public", voice.file));
   const { list, speech } = timedPhrases(scene, hasWav ? voice : null);
   const seconds = Math.max(LEAD_IN + speech + (scene.pad ?? 0.6), scene.minSeconds ?? 0);
-  const frames = Math.ceil(seconds * fps);
+  const body = Math.ceil(seconds * fps);
+  const frames = body + Math.round((scene.hold ?? 0) * fps);
   const out = {
-    id: scene.id, component: scene.component, from: start, frames,
+    id: scene.id, component: scene.component, from: start, frames, body,
     voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
     vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
     visit: scene.visit ?? [], label: scene.label ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps, captionStart(scene, list)) : captionsFor(list), phrases: phrasesFor(list),
@@ -101,6 +104,6 @@ const scenes = script.scenes.map((scene) => {
 const watermark = script.watermark && fs.existsSync(at("public", script.watermark)) ? script.watermark : null;
 writeJson(at("src", "generated", "timeline.json"), {
   generatedBy: "scripts/timeline.mjs",
-  fps, width: script.width, height: script.height, frames: start, watermark, scenes,
+  fps, width: script.width, height: script.height, frames: start, watermark, handFont: script.handFont ?? "Caveat", scenes,
 });
 console.log(`${scenes.length} scenes, ${(start / fps).toFixed(1)} s` + (scenes.some((s) => s.estimated) ? " (some lengths estimated: run npm run voice)" : ""));
