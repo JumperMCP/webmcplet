@@ -102,7 +102,7 @@ scenes:
     component: Barren
     caption: "Awesome data, lying barren, for you and your agent."
     pad: 1.0
-    vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who wants accurate answers from the web. / Whether it's you, / or your agent.
+    vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who needs accurate data. / Whether it's you, / or your agent.
     picture: The list, small and dusty, with a person and an agent on either side; neither line reaches it.
 
   - id: s05c-webmcplet
@@ -116,7 +116,7 @@ scenes:
     component: OneScript
     caption: "The maintainer adds one line: search for visitors, WebMCP tools for agents."
     pad: 1.2
-    vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list, / but not only. / Behind the scenes, / it gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
+    vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list – but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: same Awesome List
 
   - id: s07-search
@@ -128,17 +128,17 @@ scenes:
 
   - id: s08-agent-tools
     component: AgentTools
-    caption: "Ask your agent: it finds the list's WebMCP tools and answers from the list."
+    caption: "The answer comes from the list itself, not a hallucination."
+    captionAt: "The answer"
     pad: 1.2
     vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / calls the list's own search. // The answer comes from the list itself, / not a hallucination.
-    note: from the list itself
     picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
 
   - id: s08c-simple
     component: Simple
-    caption: ""
+    caption: "Another example:"
     pad: 0.8
-    vo: That's how simple it gets. // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?
+    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
 
   - id: s09-on-device

@@ -36,10 +36,10 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
       <Bot x={BOT.x} y={BOT.y} p={sp(4) * (1 - away)} label="your agent" />
 
       <div style={{ opacity: 1 - away }}>
-        <Speech x={200} y={120} w={980} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="You" p={sp(ask)} fill={colors.paperShade}>
+        <Speech x={200} y={120} w={980} h={130} tx={YOU.x + 20} ty={YOU.y - 150} p={sp(ask)} fill={colors.paperShade}>
           {e.question.replace(/\.$/, "")} <span style={{ fontFamily: fonts.mono, fontSize: 24, color: colors.inkSoft }}>({e.name})</span>
         </Speech>
-        <Speech x={700} y={320} w={780} h={180} tx={BOT.x - 110} ty={BOT.y - 40} who="Agent" p={sp(reply)}>
+        <Speech x={700} y={320} w={780} h={180} tx={BOT.x - 110} ty={BOT.y - 40} p={sp(reply)}>
           From the list: <b>{names[0]}</b>{names[1] ? <> and <b>{names[1]}</b></> : null}.
         </Speech>
         <HandNote text="that simple." at={reply + 20} x={760} y={560} size={80} rotate={-4} />

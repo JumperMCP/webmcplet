@@ -56,7 +56,8 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         find me a video editor with a timeline on <span style={{ fontFamily: fonts.mono, fontSize: 26 }}>{url.slice(0, typedUrl)}</span>
       </Speech>
 
-      <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(visits - 4)} title="thinking · in my own browser">
+      <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(visits - 4)}
+        trail={[{ x: BOT.x - 10, y: BOT.y - 215, r: 9 }, { x: BOT.x - 35, y: BOT.y - 265, r: 13 }, { x: BOT.x - 85, y: BOT.y - 305, r: 18 }]} title="thinking · in my own browser">
         <BrowserWindow {...PANE} url={url} seed={83} shadow={false}>
           <div style={{ transform: "scale(0.33)", transformOrigin: "0 0", width: "303%" }}><ListPage /></div>
         </BrowserWindow>
@@ -88,7 +89,7 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         I found two on the list: <Link>{shown[0].name}</Link> and <Link>{shown[1].name}</Link>.
       </Speech>
 
-      <HandNote text={scene.note ?? ""} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />
+      {scene.note && <HandNote text={scene.note} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />}
     </Camera>
   );
 };

@@ -22,7 +22,7 @@ export const OneScript: React.FC<SceneProps> = ({ scene }) => {
   const { fps } = useVideoConfig();
   const line = cue(scene, "The maintainer", 0.02);
   const more = cue(scene, "This adds", 0.45);
-  const behind = cue(scene, "Behind the scenes", 0.6);
+  const behind = cue(scene, "It gives", 0.6);
   const same = cue(scene, "The list itself", 0.85);
   const codeIn = spring({ frame, fps, config: { damping: 20 } });
   const codeOut = spring({ frame: frame - (more - 8), fps, config: { damping: 20 } });

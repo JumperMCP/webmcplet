@@ -69,7 +69,12 @@ function captionsFor(list) {
 // cut): one caption as the scene starts, up for its reading time, then gone so
 // the viewer watches the picture. `caption: ""` shows none.
 const readFrames = (text, fps) => Math.round(Math.max(4, 1.2 + words(text).length * 0.3) * fps);
-const sceneCaption = (text, fps) => (text ? [{ text, from: 6, to: 6 + readFrames(text, fps) }] : []);
+// `captionAt: "<first words of a vo phrase>"` shows it when that phrase starts instead.
+const sceneCaption = (text, fps, from = 6) => (text ? [{ text, from, to: from + readFrames(text, fps) }] : []);
+const captionStart = (scene, list) => {
+  const seg = scene.captionAt && list.find((p) => p.text.startsWith(scene.captionAt));
+  return seg ? Math.round((LEAD_IN + seg.start) * fps) : 6;
+};
 
 // Each spoken phrase with its frames, for scenes that time pictures to a line (cue()).
 const phrasesFor = (list) => list.map((seg) => ({ text: seg.text, from: Math.round((LEAD_IN + seg.start) * fps), to: Math.round((LEAD_IN + seg.end) * fps) }));
@@ -87,7 +92,7 @@ const scenes = script.scenes.map((scene) => {
     id: scene.id, component: scene.component, from: start, frames,
     voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
     vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
-    visit: scene.visit ?? [], label: scene.label ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps) : captionsFor(list), phrases: phrasesFor(list),
+    visit: scene.visit ?? [], label: scene.label ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps, captionStart(scene, list)) : captionsFor(list), phrases: phrasesFor(list),
   };
   start += frames;
   return out;
