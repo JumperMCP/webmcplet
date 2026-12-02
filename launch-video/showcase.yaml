@@ -49,7 +49,7 @@ scenes:
 
   - id: c03-companion
     component: ShowCompanion
-    caption: "The WebMCPlet Action rebuilds a companion page on every README change."
+    caption: "The WebMCPlet Action rebuilds the page on every README change."
     vo: "The maintainer uses GitHub Pages, / with the WebMCPlet action. // Any change to the original README / rebuilds the companion page."
     pad: 0.8
 
