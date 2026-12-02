@@ -85,8 +85,8 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         </div>
       </Thought>
 
-      <Speech x={540} y={700} w={900} h={130} tx={BOT.x - 110} ty={BOT.y - 60} who="" p={sp(answer)}>
-        4 hits total. For our project, I recommend <Link>{shown[0].name}</Link> or <Link>{shown[1].name}</Link>. Both support arranging clips along a horizontal load-bearing time axis.
+      <Speech x={540} y={700} w={900} h={200} tx={BOT.x - 110} ty={BOT.y - 60} who="" p={sp(answer)}>
+        Four hits in total on this list. For our project, I recommend <Link>{shown[0].name}</Link> or <Link>{shown[1].name}</Link>. Both support arranging clips along a horizontal load-bearing time axis.
       </Speech>
 
       {scene.note && <HandNote text={scene.note} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />}
