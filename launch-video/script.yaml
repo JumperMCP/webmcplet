@@ -94,7 +94,7 @@ scenes:
   - id: s05-agent-guesses
     component: AgentGuesses
     caption: "Your AI agent scrapes the page ... and hallucinates."
-    pad: 1.0
+    pad: 1.6
     vo: Your AI agent scrapes the page. // And hallucinates.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
 
@@ -157,7 +157,6 @@ scenes:
     # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
-    label: "Illustration · not on this site yet"
 
   - id: s11-real-list
     component: EndCard
