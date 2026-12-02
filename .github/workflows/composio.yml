@@ -18,8 +18,7 @@ jobs:
           ref: be2a406907dbc61b73e6827ded415c96139d13a2
           path: source
           persist-credentials: false
-      - name: Check out the showcase's pinned v0.4.1 source for PR tests
-        if: github.event_name == 'pull_request'
+      - name: Check out the pinned v0.4.1 Action
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: 62c768fd94eae4ab2dce41e0db4144adc29fbbc1
@@ -42,6 +41,9 @@ jobs:
           tar xzf webmcplet-v0.4.1.tar.gz
       - name: Build and test Pages layout
         run: |
+          mkdir -p install/scripts
+          cp release-source/scripts/action-build.cjs install/scripts/
+          npm ci --prefix showcase/composio --ignore-scripts
           node showcase/composio/build.cjs source install public/composio https://jumpermcp.github.io/webmcplet/composio/
           npm ci
           npx --no-install playwright install --with-deps chromium
