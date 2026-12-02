@@ -65,13 +65,21 @@ function captionsFor(list) {
   return out.map(({ text, from, to }) => ({ text, from, to }));
 }
 
+// A scene's own `caption:` replaces the spoken-line captions (for a silent
+// cut): one caption as the scene starts, up for its reading time, then gone so
+// the viewer watches the picture. `caption: ""` shows none.
+const readFrames = (text, fps) => Math.round(Math.max(4, 1.2 + words(text).length * 0.3) * fps);
+const sceneCaption = (text, fps) => (text ? [{ text, from: 6, to: 6 + readFrames(text, fps) }] : []);
+
 // Each spoken phrase with its frames, for scenes that time pictures to a line (cue()).
 const phrasesFor = (list) => list.map((seg) => ({ text: seg.text, from: Math.round((LEAD_IN + seg.start) * fps), to: Math.round((LEAD_IN + seg.end) * fps) }));
 
 let start = 0;
 const scenes = script.scenes.map((scene) => {
   const voice = manifest[scene.id];
-  const hasWav = voice && fs.existsSync(at("public", voice.file));
+  // `silent: true` (script.yaml): no audio track, and scenes keep the
+  // estimated pacing, so the cut is the same with or without a voice take.
+  const hasWav = !script.silent && voice && fs.existsSync(at("public", voice.file));
   const { list, speech } = timedPhrases(scene, hasWav ? voice : null);
   const seconds = Math.max(LEAD_IN + speech + (scene.pad ?? 0.6), scene.minSeconds ?? 0);
   const frames = Math.ceil(seconds * fps);
@@ -79,7 +87,7 @@ const scenes = script.scenes.map((scene) => {
     id: scene.id, component: scene.component, from: start, frames,
     voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
     vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
-    visit: scene.visit ?? [], label: scene.label ?? null, captions: captionsFor(list), phrases: phrasesFor(list),
+    visit: scene.visit ?? [], label: scene.label ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps) : captionsFor(list), phrases: phrasesFor(list),
   };
   start += frames;
   return out;
