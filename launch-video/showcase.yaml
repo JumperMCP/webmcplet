@@ -62,5 +62,5 @@ scenes:
 
   - id: c07-uplift
     component: ShowUplift
-    vo: "Same list, / one-time setup. // Far more useful, / to people and to their agents. // That's the uplift Jumper MCP builds for curated lists. // See it live, on Composio's own README."
+    vo: "Same list, / one-time setup. // Far more useful, / to people and to their agents. // That's the uplift Jumper MCP builds for curated lists. // See it live:"
     pad: 2.5

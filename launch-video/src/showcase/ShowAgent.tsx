@@ -79,8 +79,8 @@ export const ShowAgent: React.FC<SceneProps> = ({ scene }) => {
         </div>
       </Thought>
 
-      <Speech x={520} y={720} w={940} h={130} tx={BOT.x - 110} ty={BOT.y - 60} who="Agent" p={sp(opens + 40)}>
-        Use <Link>{q.get?.name}</Link>. Its instructions are in <span style={{ fontFamily: fonts.mono, fontSize: 26 }}>{file}</span>.
+      <Speech x={440} y={700} w={1060} h={180} tx={BOT.x - 110} ty={BOT.y - 60} who="Agent" p={sp(opens + 40)}>
+        For the stack we're working on, <Link>{q.get?.name}</Link> is the best fit. Want me to install it for this current project?
       </Speech>
       <div style={{ position: "absolute", left: 1330, top: 80, fontFamily: fonts.hand, fontSize: 40, color: colors.inkSoft, opacity: sp(tools) * (1 - sp(ask)) }}>WebMCP: tools a page offers to agents</div>
     </Camera>

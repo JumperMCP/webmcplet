@@ -84,18 +84,18 @@ export const ShowUplift: React.FC<SceneProps> = ({ scene }) => {
       {/* JumperMCP: arrives with "the uplift", stays for the end card. */}
       <div style={{ position: "absolute", left: interpolate(out, [0, 1], [1700, 960 - 85]), top: interpolate(out, [0, 1], [760, 170]), width: 170, textAlign: "center", opacity: sp(uplift + 6), transform: `scale(${interpolate(out, [0, 1], [0.8, 1.2])})` }}>
         <Img src={staticFile("brand/jumper01_256.png")} style={{ width: 130 }} />
-        <div style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 24, color: colors.ink, marginTop: -6 }}>JumperMCP</div>
+        <div style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 24, color: colors.ink, marginTop: -6 }}>Jumper MCP</div>
       </div>
 
       {/* End card. */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 430, display: "flex", flexDirection: "column", alignItems: "center", opacity: out, transform: `translateY(${(1 - out) * 60}px)` }}>
-        <div style={{ fontFamily: fonts.hand, fontSize: 60, color: colors.ink }}>see it live, on {sc.showcase.owner}'s own README</div>
+        <div style={{ fontFamily: fonts.hand, fontSize: 60, color: colors.ink }}>See it live:</div>
         <div style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 26, background: colors.page, padding: "20px 34px", boxShadow: `12px 12px 0 ${colors.ink}`, border: `3px solid ${colors.ink}` }}>
           <div style={{ position: "relative", width: 64, height: 64 }}><CornerButton x={0} y={0} size={64} /></div>
           <div style={{ fontFamily: fonts.mono, fontWeight: 600, fontSize: 50, color: colors.ink }}>{showcase}</div>
         </div>
         <div style={{ marginTop: 34, fontFamily: fonts.mono, fontSize: 22, color: colors.inkSoft }}>
-          Independent showcase by JumperMCP · not made or endorsed by {sc.showcase.owner}
+          Independent showcase by Jumper MCP · not made or endorsed by {sc.showcase.owner}
         </div>
       </div>
     </div>
