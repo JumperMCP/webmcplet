@@ -19,7 +19,7 @@ export const EndCard: React.FC<SceneProps> = () => {
   return (
     <div style={{ position: "absolute", inset: 0 }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", fontFamily: fonts.title, fontWeight: 700, fontSize: 84, color: colors.ink, opacity: title, transform: `translateY(${(1 - title) * 30}px)` }}>
-        See it on a real list
+        See it live
       </div>
 
       <BrowserWindow {...WIN} url={SHOWCASE} seed={141} style={{ opacity: win, transform: `translateY(${(1 - win) * 60}px) rotate(${(1 - win) * 2}deg)` }}>

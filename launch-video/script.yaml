@@ -22,7 +22,7 @@ silent: true
 # Handwriting font for notes, speech bubbles and labels. One of: Caveat, Yuyu,
 # Kalam, PatrickHand, GochiHand, Handlee, ShadowsIntoLight, ArchitectsDaughter
 # (more can be added in src/theme.ts).
-handFont: Yuyu
+handFont: CoveredByYourGrace
 
 fps: 30
 width: 1920
@@ -84,7 +84,7 @@ scenes:
 
   - id: s03-slop
     component: Slop
-    caption: "In a web filling up with slop, curated data is rare."
+    caption: "In a web filling up with slop, such curated data is rare."
     pad: 1.0
     vo: In a web filling up with slop, / curated data like this is rare.
     note: Deep Value
@@ -92,7 +92,7 @@ scenes:
 
   - id: s04-no-search
     component: NoSearch
-    caption: "Unfortunately, most lists are a long page: no search, no AI support."
+    caption: "Sadly, most lists are a long page: no search, no AI support."
     pad: 1.0
     vo: Unfortunately, most of them are one long page, / with no search feature and no AI support.
     picture: The browser's find bar "video editor timeline" finds 0 on the page. Fast blurred scrolling.
@@ -103,11 +103,12 @@ scenes:
     pad: 1.6
     vo: Your AI agent scrapes the page. // And hallucinates.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
+    hold: 2
 
   - id: s05b-barren
     component: Barren
     caption: "The awesome data lies barren, for you and your agent."
-    pad: 1.4
+    pad: 1.0
     vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who needs accurate data. / Whether it's you, / or your agent.
     picture: The list, small and dusty, with a person and an agent on either side; neither line reaches it.
 
@@ -146,10 +147,11 @@ scenes:
     pad: 1.2
     vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
+    hold: 2
 
   - id: s09-on-device
     component: OnDevice
-    caption: "No agent? WebMCPlet uses your browser's on-device AI."
+    caption: "Don't have an agent? WebMCPlet uses your browser's on-device AI."
     pad: 1.0
     vo: "WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.

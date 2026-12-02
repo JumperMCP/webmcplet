@@ -8,6 +8,7 @@ import { loadFont as loadShadowsIntoLight } from "@remotion/google-fonts/Shadows
 import { loadFont as loadYuyu } from "@remotion/google-fonts/Yuyu";
 import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
 import { loadFont as loadGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { loadFont as loadCoveredBy } from "@remotion/google-fonts/CoveredByYourGrace";
 import timeline from "./generated/timeline.json";
 
 // The handwriting font for notes, bubbles and labels: `handFont` in script.yaml.
@@ -21,6 +22,7 @@ const HAND_FONTS: Record<string, () => string> = {
   Handlee: () => loadHandlee("normal", { subsets: ["latin"] }).fontFamily,
   ShadowsIntoLight: () => loadShadowsIntoLight("normal", { subsets: ["latin"] }).fontFamily,
   ArchitectsDaughter: () => loadArchitectsDaughter("normal", { subsets: ["latin"] }).fontFamily,
+  CoveredByYourGrace: () => loadCoveredBy("normal", { subsets: ["latin"] }).fontFamily,
 };
 const handFont = (timeline as { handFont?: string }).handFont ?? "Caveat";
 

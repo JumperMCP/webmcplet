@@ -53,7 +53,7 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
       <Bot x={BOT.x} y={BOT.y} p={sp(4)} label="your agent" />
 
       <Speech x={110} y={90} w={860} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="" p={sp(8)} fill={colors.paperShade}>
-        find me a video editor with a timeline on {url.slice(0, typedUrl)}
+        Find me a video editor with a timeline on {url.slice(0, typedUrl)}
       </Speech>
 
       <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(visits - 4)}
@@ -86,7 +86,7 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
       </Thought>
 
       <Speech x={540} y={700} w={900} h={130} tx={BOT.x - 110} ty={BOT.y - 60} who="" p={sp(answer)}>
-        I found two on the list: <Link>{shown[0].name}</Link> and <Link>{shown[1].name}</Link>.
+        I found two on the list: <Link>{shown[0].name}</Link> and <Link>{shown[1].name}</Link>. Both support arranging clips along a horizontal load-bearing time axis.
       </Speech>
 
       {scene.note && <HandNote text={scene.note} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />}
