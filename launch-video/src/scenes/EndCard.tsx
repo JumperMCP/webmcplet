@@ -8,6 +8,8 @@ import type { SceneProps } from "../types";
 // The live showcase: the Awesome Claude Skills list as it could look with
 // WebMCPlet, published by JumperMCP (not by the list's maintainers).
 const SHOWCASE = "jumpermcp.github.io/webmcplet/composio/";
+const VENDOR = "webmcplet.jumpermcp.dev";
+const VENDORGH = "github.com/JumperMCP/webmcplet";
 const WIN = { x: 460, y: 210, w: 1000, h: 520 };
 
 // Scene 11: after the finale, one card that points to a real list running WebMCPlet.
@@ -41,7 +43,19 @@ export const EndCard: React.FC<SceneProps> = () => {
 
       <div style={{ position: "absolute", left: 0, right: 0, top: 778, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
         <div style={{ background: colors.ink, color: colors.paper, padding: "16px 34px", fontFamily: fonts.mono, fontSize: 36, boxShadow: `8px 8px 0 ${colors.accent}` }}>
-          {SHOWCASE}
+          Showcase: {SHOWCASE}
+        </div>
+      </div>
+
+      <div style={{ position: "absolute", left: 0, right: 0, top: 778, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
+        <div style={{ background: colors.ink, color: colors.paper, padding: "16px 34px", fontFamily: fonts.mono, fontSize: 36, boxShadow: `8px 8px 0 ${colors.accent}` }}>
+          Docs: {VENDOR}
+        </div>
+      </div>
+
+      <div style={{ position: "absolute", left: 0, right: 0, top: 778, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
+        <div style={{ background: colors.ink, color: colors.paper, padding: "16px 34px", fontFamily: fonts.mono, fontSize: 36, boxShadow: `8px 8px 0 ${colors.accent}` }}>
+          Install: {VENDORGH}
         </div>
       </div>
 
