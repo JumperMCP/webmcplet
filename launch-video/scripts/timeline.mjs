@@ -64,6 +64,12 @@ function captionsFor(list, fps) {
   return out.map(({ text, from, to }) => ({ text, from, to }));
 }
 
+// A scene's own `caption:` replaces the spoken-line captions (for a silent
+// cut): one caption as the scene starts, up for its reading time, then gone so
+// the viewer watches the picture. `caption: ""` shows none.
+const readFrames = (text, fps) => Math.round(Math.max(2.6, 1.2 + words(text).length * 0.3) * fps);
+const sceneCaption = (text, fps) => (text ? [{ text, from: 6, to: 6 + readFrames(text, fps) }] : []);
+
 // Each spoken phrase with its frames, for scenes that time pictures to a line (cue()).
 const phrasesFor = (list, fps) => list.map((seg) => ({ text: seg.text, from: Math.round((LEAD_IN + seg.start) * fps), to: Math.round((LEAD_IN + seg.end) * fps) }));
 
@@ -82,7 +88,7 @@ function timeline(file, out) {
       id: scene.id, component: scene.component, from: start, frames,
       voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
       vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
-      visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: captionsFor(list, fps), phrases: phrasesFor(list, fps),
+      visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps) : captionsFor(list, fps), phrases: phrasesFor(list, fps),
     };
     start += frames;
     return entry;

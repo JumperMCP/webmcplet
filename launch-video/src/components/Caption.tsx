@@ -13,18 +13,24 @@ export const Caption: React.FC<{ scene: SceneEntry; bright?: boolean }> = ({ sce
   if (!c) return null;
   const on = hl(c);
   const t = (frame - c.from) / 30;
-  const pulse = on ? (1 - Math.cos(t * Math.PI * 1.2)) / 2 : 0; // 0..1, about every 1.7 s
-  const sparkles = [{ x: -3, y: -24, d: 0 }, { x: 99, y: -28, d: 0.6 }, { x: 97, y: 56, d: 1.2 }];
+  // Slow breathing scale (about 3 s a cycle), no shadow change: calm, not flickery.
+  const pulse = on ? (1 - Math.cos(t * Math.PI * 0.66)) / 2 : 0;
+  // Stars around the caption, each fading in and out slowly, in turn.
+  const stars = [
+    { x: -4, y: -34, s: 52, d: 0 }, { x: 22, y: -48, s: 36, d: 1.4 }, { x: 50, y: -52, s: 44, d: 0.5 },
+    { x: 78, y: -46, s: 36, d: 1.9 }, { x: 101, y: -30, s: 54, d: 0.9 }, { x: 99, y: 54, s: 40, d: 2.3 },
+    { x: -3, y: 50, s: 38, d: 1.6 },
+  ];
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, display: "flex", justifyContent: "center" }}>
       <div style={{ position: "relative", maxWidth: 1500, textAlign: "center", lineHeight: 1.35, background: colors.ink, color: bright ? "#fff" : colors.paper, fontFamily: fonts.mono, fontSize: 36, padding: "10px 26px",
-        boxShadow: `${6 + pulse * 4}px ${6 + pulse * 4}px 0 ${colors.accent}`, transform: `scale(${1 + pulse * 0.025})` }}>
+        boxShadow: `6px 6px 0 ${colors.accent}`, transform: `scale(${1 + pulse * 0.07})` }}>
         {c.text}
-        {on && sparkles.map((s, i) => {
-          const k = Math.max(0, Math.sin((t - s.d) * Math.PI * 0.9));
-          return t > s.d ? (
-            <span key={i} style={{ position: "absolute", left: `${s.x}%`, top: s.y, color: colors.accent, fontSize: 34, opacity: k, transform: `scale(${0.6 + 0.5 * k}) rotate(${k * 30}deg)` }}>✦</span>
-          ) : null;
+        {on && stars.map((st, i) => {
+          const k = t > st.d ? (1 - Math.cos((t - st.d) * Math.PI * 0.6)) / 2 : 0;
+          return (
+            <span key={i} style={{ position: "absolute", left: `${st.x}%`, top: st.y, marginLeft: -st.s / 2, color: colors.accent, fontSize: st.s, lineHeight: 1, opacity: k, transform: `scale(${0.7 + 0.3 * k})` }}>✦</span>
+          );
         })}
       </div>
     </div>
