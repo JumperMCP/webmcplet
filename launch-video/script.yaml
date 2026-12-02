@@ -139,3 +139,10 @@ scenes:
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
     label: "Illustration · not on this site yet"
+
+  - id: s11-real-list
+    component: EndCard
+    pad: 3.0
+    minSeconds: 6
+    vo: See it on a real list.
+    picture: End card pointing to the live showcase at jumpermcp.github.io/webmcplet/composio/ (Awesome Claude Skills with WebMCPlet, published by JumperMCP).
