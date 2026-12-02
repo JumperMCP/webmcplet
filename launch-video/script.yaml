@@ -174,4 +174,5 @@ scenes:
     caption: ""
     pad: 3.4
     minSeconds: 6
+    vo:
     picture: End card pointing to the live showcase at jumpermcp.github.io/webmcplet/composio/ (Awesome Claude Skills with WebMCPlet, published by JumperMCP).
