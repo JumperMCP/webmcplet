@@ -12,7 +12,7 @@ tools and a search panel on your page.
 WebMCPlet is a drop-in solution: No server to install, no dependencies, nothing is 
 imported, no telemetry.
 
-Try the [Composio Awesome Claude Skills showcase](https://jumpermcp.github.io/webmcplet/composio/). Search for “Webapp Testing” to open its instructions.
+Browse the [complete Composio README with WebMCPlet search](https://jumpermcp.github.io/webmcplet/composio/), or compare the [default Action output](https://jumpermcp.github.io/webmcplet/composio/default/) from the same source. Try “Webapp Testing” to open the skill instructions.
 
 ## Try it (preview)
 
