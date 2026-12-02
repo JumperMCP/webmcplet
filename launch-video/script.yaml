@@ -71,14 +71,14 @@ queries:
 scenes:
   - id: s01-curated
     component: Curated
-    caption: "This is an Awesome List: every link curated by an enthusiast."
+    caption: "This is an Awesome List"
     pad: 1.2
     vo: This is an Awesome List. / It may look like a bookmark collection, / but every link was picked and described by a person who cared.
-    note: A+ trust
+    note: Hand-curated bookmarks. A+ trust.
 
   - id: s02-heritage
     component: Heritage
-    caption: "There are thousands of lists, on any topic imaginable."
+    caption: "Enthusiasts created 1000s of them, on any topic imaginable."
     pad: 1.0
     vo: For more than a decade, / enthusiasts have built thousands of them, / on every topic you can think of.
     picture: The window shrinks into a grid that multiplies. Counter runs from 2012 to today.
@@ -126,6 +126,7 @@ scenes:
     pad: 1.2
     vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list – but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: same Awesome List, no visible changes
+    hold: 1
 
   - id: s07-search
     component: SearchPanel
@@ -141,6 +142,7 @@ scenes:
     pad: 1.6
     vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / calls the list's own search. // The answer comes from the list itself, / not a hallucination.
     picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
+    hold: 2
 
   - id: s08c-simple
     component: Simple
@@ -148,7 +150,7 @@ scenes:
     pad: 1.2
     vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
-    hold: 2
+    hold: 4
 
   - id: s09-on-device
     component: OnDevice
