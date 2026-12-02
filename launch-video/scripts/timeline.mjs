@@ -67,7 +67,7 @@ function captionsFor(list, fps) {
 // A scene's own `caption:` replaces the spoken-line captions (for a silent
 // cut): one caption as the scene starts, up for its reading time, then gone so
 // the viewer watches the picture. `caption: ""` shows none.
-const readFrames = (text, fps) => Math.round(Math.max(2.6, 1.2 + words(text).length * 0.3) * fps);
+const readFrames = (text, fps) => Math.round(Math.max(4, 1.2 + words(text).length * 0.3) * fps);
 const sceneCaption = (text, fps) => (text ? [{ text, from: 6, to: 6 + readFrames(text, fps) }] : []);
 
 // Each spoken phrase with its frames, for scenes that time pictures to a line (cue()).
@@ -80,7 +80,9 @@ function timeline(file, out) {
   let start = 0;
   const scenes = script.scenes.map((scene) => {
     const voice = manifest[scene.id];
-    const hasWav = voice && fs.existsSync(at("public", voice.file));
+    // `silent: true` (script.yaml, inherited by showcase.yaml): no audio track,
+    // and scenes keep the estimated pacing, so the cut is the same with or without a voice take.
+    const hasWav = !script.silent && voice && fs.existsSync(at("public", voice.file));
     const { list, speech } = timedPhrases(scene, hasWav ? voice : null, beats);
     const seconds = Math.max(LEAD_IN + speech + (scene.pad ?? 0.6), scene.minSeconds ?? 0);
     const frames = Math.ceil(seconds * fps);
