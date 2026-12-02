@@ -24,11 +24,12 @@ import { Slop } from "./scenes/Slop";
 import { OneScript } from "./scenes/OneScript";
 import { Barren } from "./scenes/Barren";
 import { Brand } from "./scenes/Brand";
+import { EndCard } from "./scenes/EndCard";
 import { Simple } from "./scenes/Simple";
 import { Placeholder } from "./scenes/Placeholder";
 import type { SceneEntry, SceneProps } from "./types";
 
-const components: Record<string, React.FC<SceneProps>> = { Curated, Heritage, Slop, NoSearch, AgentGuesses, Barren, Brand, SearchPanel, OnDevice, OneScript, AgentTools, Simple, Finale, Placeholder,
+const components: Record<string, React.FC<SceneProps>> = { Curated, Heritage, Slop, NoSearch, AgentGuesses, Barren, Brand, SearchPanel, OnDevice, OneScript, AgentTools, Simple, Finale, EndCard, Placeholder,
   ShowReadme, ShowLimits, ShowCompanion, ShowSame, ShowSearch, ShowAgent, ShowUplift };
 
 export const SceneView: React.FC<{ scene: SceneEntry }> = ({ scene }) => {
