@@ -150,7 +150,7 @@ scenes:
     pad: 1.2
     vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
-    hold: 4
+    hold: 2
 
   - id: s09-on-device
     component: OnDevice
