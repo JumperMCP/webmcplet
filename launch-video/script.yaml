@@ -86,7 +86,7 @@ scenes:
 
   - id: s04-no-search
     component: NoSearch
-    caption: "Unfortunately, most lists are one long page: no search, no AI support."
+    caption: "Unfortunately, most lists are a long page: no search, no AI support."
     pad: 1.0
     vo: Unfortunately, most of them are one long page, / with no search feature and no AI support.
     picture: The browser's find bar "video editor timeline" finds 0 on the page. Fast blurred scrolling.
@@ -114,8 +114,8 @@ scenes:
 
   - id: s06-one-script
     component: OneScript
-    caption: "One simple code changes: search widget for visitors, WebMCP tools for agents."
-    pad: 1.6
+    caption: "One simple code change brings search widget for visitors, and WebMCP tools for agents."
+    pad: 1.2
     vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list – but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
     note: same Awesome List, no visible changes
 
