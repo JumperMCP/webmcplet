@@ -36,7 +36,7 @@ export const EndCard: React.FC<SceneProps> = () => {
         <CornerButton x={WIN.w - 110} y={WIN.h - 64 - 100} scale={btn} />
       </BrowserWindow>
       <div style={{ position: "absolute", left: WIN.x, top: WIN.y - 34, fontFamily: fonts.mono, fontSize: 15, color: colors.paper, background: colors.inkSoft, padding: "3px 10px", opacity: win }}>
-        Showcase · how the list could look with WebMCPlet
+        (Render)
       </div>
 
       <div style={{ position: "absolute", left: 0, right: 0, top: 778, display: "flex", justifyContent: "center", opacity: link, transform: `translateY(${(1 - link) * 30}px)` }}>
@@ -45,10 +45,12 @@ export const EndCard: React.FC<SceneProps> = () => {
         </div>
       </div>
 
+      {/* 
       <div style={{ position: "absolute", right: 50, top: 820, width: 170, textAlign: "center", opacity: link }}>
         <Img src={staticFile("brand/jumper01_256.png")} style={{ width: 110 }} />
         <div style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 22, color: colors.ink, marginTop: -6 }}>JumperMCP</div>
       </div>
+      */}
     </div>
   );
 };

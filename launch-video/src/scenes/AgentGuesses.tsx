@@ -48,11 +48,11 @@ export const AgentGuesses: React.FC<SceneProps> = ({ scene }) => {
       {/* The chat. */}
       <div style={{ position: "absolute", left: 1110, top: 220, width: 720, opacity: s(0.04), fontFamily: fonts.hand, fontSize: 36, lineHeight: 1.25,
         background: colors.paperShade, border: `2.5px solid ${colors.ink}`, borderRadius: 0, padding: "14px 24px" }}>
-        <b>You:</b> find me a video editor with a timeline
+        Find me a video editor with a timeline
       </div>
       <div style={{ position: "absolute", left: 1110, top: 460, width: 720, opacity: s(0.6), transform: `translateY(${(1 - s(0.6)) * 30}px)`, fontFamily: fonts.hand, fontSize: 36, lineHeight: 1.25,
         background: colors.page, border: `2.5px solid ${colors.ink}`, borderRadius: 0, padding: "14px 24px" }}>
-        <b>Agent:</b> The list recommends <span style={{ position: "relative" }}>{GUESS}
+        The list recommends <span style={{ position: "relative" }}>{GUESS}
           <Sketch width={250} height={60}><Rough shape={{ kind: "line", x1: -6, y1: 28, x2: 240, y2: 22 }} stroke={colors.accent} strokeWidth={6} progress={strike} seed={92} /></Sketch>
         </span>, the best one.
       </div>

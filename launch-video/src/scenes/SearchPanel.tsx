@@ -49,9 +49,9 @@ export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
           ))}
         </Panel>
       </BrowserWindow>
-      <HandNote text="found as you type" at={at(F, 0.62)} x={1160} y={30} size={52} rotate={-3} />
+      <HandNote text="accurate search results " at={at(F, 0.62)} x={1160} y={30} size={52} rotate={-3} />
       <div style={{ position: "absolute", left: 1500, top: 52, fontFamily: fonts.hand, fontSize: 34, color: colors.inkSoft, opacity: interpolate(frame, [at(F, 0.68), at(F, 0.74)], [0, 1], clamp) }}>
-        browser search found {q.pagePhraseMatches}
+        &nbsp;browser search found {q.pagePhraseMatches}
       </div>
     </Camera>
   );
