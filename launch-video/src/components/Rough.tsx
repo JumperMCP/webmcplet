@@ -40,15 +40,17 @@ export const Rough: React.FC<{
   boil?: boolean;
   /** Dash and gap lengths, for dashed (thinking) outlines. */
   dash?: [number, number];
-}> = ({ shape, seed = 1, stroke = colors.ink, strokeWidth = 2.5, roughness = 1.4, fill, fillStyle = "hachure", progress = 1, boil = true, dash }) => {
+  /** One stroke instead of rough.js's usual two: a calmer line. */
+  single?: boolean;
+}> = ({ shape, seed = 1, stroke = colors.ink, strokeWidth = 2.5, roughness = 1.4, fill, fillStyle = "hachure", progress = 1, boil = true, dash, single = false }) => {
   const frame = useCurrentFrame();
   const tick = boil ? Math.min(Math.floor(frame / BOIL), SETTLE) : 0;
   const key = JSON.stringify(shape);
   const paths = useMemo(() => {
-    const drawable = draw(shape, { seed: seed * 7 + tick + 1, stroke, strokeWidth, roughness, fill, fillStyle, fillWeight: 2, hachureGap: 7, bowing: 1.2 });
+    const drawable = draw(shape, { seed: seed * 7 + tick + 1, stroke, strokeWidth, roughness, fill, fillStyle, fillWeight: 2, hachureGap: 7, bowing: 1.2, disableMultiStroke: single });
     return generator.toPaths(drawable);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, seed, tick, stroke, strokeWidth, roughness, fill, fillStyle]);
+  }, [key, seed, tick, stroke, strokeWidth, roughness, fill, fillStyle, single]);
   return (
     <>
       {paths.map((p, i) => (
