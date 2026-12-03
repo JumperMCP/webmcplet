@@ -796,7 +796,10 @@
       if (!found.length) continue;
       // One query, not a merge: a mixed result ("pdf or form") made the model reject
       // even the right first item. The narrowest query is taken.
-      found.sort(function (a, b) { return a.items.length - b.items.length; });
+      // Prefer a query that starts an item's name ("PDF" for the item "pdf"), then
+      // the narrowest: measured, "fill" (1 unrelated item) had beaten "PDF".
+      function named(f) { return f.items.some(function (item) { return f.query.split(" ").every(function (t) { return startsWord(item.name, t); }); }) ? 0 : 1; }
+      found.sort(function (a, b) { return named(a) - named(b) || a.items.length - b.items.length; });
       var best = found[0], query = best.query;
       var out = Object.assign({}, best.result, { query: query, offset: 0, total: best.items.length, items: best.items });
       delete out.next_offset;
