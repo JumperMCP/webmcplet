@@ -74,7 +74,7 @@ scenes:
     component: Curated
     caption: "This is an Awesome List"
     pad: 1.2
-    vo: This is an Awesome List. / It may look like a bookmark collection, / but every link was picked and described by a person who cared.
+    vo: This is an Awesome List. / It LOOKs like a simple bookmark collection, / but every link was picked and described by a person who cared.
     note: Hand-curated bookmarks. A+ trust.
 
   - id: s02-heritage
@@ -86,9 +86,9 @@ scenes:
 
   - id: s03-slop
     component: Slop
-    caption: "In a web filling up with slop, such curated data is rare."
+    caption: "In a web filling up with slop, curated data is rare."
     pad: 1.0
-    vo: In a web filling up with slop, / curated data like this is rare.
+    vo: In a web filling up with slop, / curated data is rare.
     note: Deep Value
     picture: Grey generic listicle windows crowd in; the inked curated windows stay crisp.
 
@@ -138,10 +138,10 @@ scenes:
 
   - id: s08-agent-tools
     component: AgentTools
-    caption: "The answer comes from the list itself, not a hallucination."
+    caption: "Non-hallucinated answer based on trusted data."
     captionAt: "The answer"
     pad: 1.6
-    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / calls the list's own search. // The answer comes from the list itself, / not a hallucination.
+    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, finds the WebMCP tools, and calls the list's own search. Your result is based on trusted, verifiable data.
     picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
     hold: 2
 
@@ -149,7 +149,7 @@ scenes:
     component: Simple
     caption: "Another example"
     pad: 1.2
-    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. /1.5/ But what if you don't have an agent?"
+    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. /2.0/ But what if you don't have an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
     hold: 1
 
@@ -157,15 +157,15 @@ scenes:
     component: OnDevice
     caption: "Don't have an agent? WebMCPlet uses your browser's on-device AI."
     pad: 1.0
-    vo: "WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
+    vo: "No Problem. / WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale
     component: Finale
-    caption: "It works for any list: real questions, the list's own answers."
+    caption: "It works for any list: real questions, the list answers."
     pad: 2.9
     minSeconds: 24 # the card wall needs time to read
-    vo: It works for any list. // Ask a real question, / get the list's own answer. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings it to the agentic web.
+    vo: It works for any list. // Ask a real question, / get the truth. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings the agentic web.
     # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
