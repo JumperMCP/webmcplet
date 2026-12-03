@@ -155,6 +155,12 @@ Following the link closes the panel and dispatches a cancelable `webmcplet:view`
 `window` with `detail.href`; unless the page cancels it to show the view itself, the
 browser goes to `href`.
 
+When the assistant's search of several words finds nothing, it searches again with fewer
+words and tells the model which shorter query matched.
+
+While the assistant is offered, the panel's footer notes that AI responses depend on what
+the list's data includes and how well it describes each item.
+
 **Status: opt-in.** 
 
 ## List document

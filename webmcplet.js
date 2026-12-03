@@ -8,7 +8,7 @@
 })(typeof globalThis === "object" ? globalThis : this, function () {
   "use strict";
 
-  var RELEASE = "0.4.1"; // This script's version; CHANGELOG.md records each with its SHA-256.
+  var RELEASE = "0.4.2"; // This script's version; CHANGELOG.md records each with its SHA-256.
   var VERSION = 1; // The list document schema.
   var PAGE = 12;
   var MAX_QUERY = 160;
@@ -744,6 +744,71 @@
       .replace(/^[ \t]*[*-][ \t]+/gm, "• ").replace(/^#{1,6}[ \t]+/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
 
+  // A search the model phrased too long finds nothing: every item must contain
+  // every word. In testing the model answered "no match" instead of searching
+  // again, so the assistant retries with fewer words itself: the most words that
+  // still find something, the narrowest such query. Measured on the Composio
+  // showcase (86 skills), so the retries leave out:
+  // - common words such as "for" or "my";
+  // - words that alone match more than a page of items, such as "skill" there;
+  // - items where a word matches only inside another word ("book" in "NotebookLM").
+  var FILLER = new Set(("a an and any are as at be best by can do find for from get good help how i in is it me my need of on or " +
+    "our please some that the this to tool tools use want what which with you your").split(" "));
+  function startsWord(text, token) {
+    var literal = fold(token).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^|[^\\p{L}\\p{N}])" + literal, "u").test(fold(text));
+  }
+  async function broaden(tool, args, signal, turnMs) {
+    async function search(query) {
+      var result;
+      try { result = await timedCall(tool, Object.assign({}, args, { query: query, offset: 0 }), signal, turnMs); }
+      catch (_) { return null; }
+      if (typeof result === "string") { try { result = JSON.parse(result); } catch (_) { result = null; } }
+      return isObject(result) && result.ok === true && Array.isArray(result.items) ? result : null;
+    }
+    var all = args.query.split(/\s+/).filter(Boolean);
+    var tokens = all.filter(function (t) { return !FILLER.has(fold(t)); });
+    if (tokens.length > 6) return null;
+    // A word is broad when it, or its singular or plural, matches more than a page
+    // ("skills" is as broad as "skill" on a list of skills).
+    var specific = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var forms = [tokens[i], /s$/i.test(tokens[i]) ? tokens[i].slice(0, -1) : tokens[i] + "s"], broad = false;
+      for (var f = 0; f < forms.length && !broad; f++) {
+        var alone = forms[f].length > 1 ? await search(forms[f]) : null;
+        if (alone && alone.total > PAGE) broad = true;
+      }
+      if (!broad) specific.push(tokens[i]);
+    }
+    for (var size = Math.min(specific.length, all.length - 1); size >= 1; size--) {
+      var found = [];
+      for (var mask = 1; mask < (1 << specific.length); mask++) {
+        var kept = specific.filter(function (_, i) { return mask & (1 << i); });
+        if (kept.length !== size) continue;
+        var result = await search(kept.join(" "));
+        if (!result || !result.total || result.total > PAGE) continue;
+        var items = result.items.filter(function (item) {
+          var text = [item.name, item.description].concat(item.aliases || []).join(" ");
+          return kept.every(function (token) { return startsWord(text, token); });
+        });
+        if (items.length) found.push({ query: kept.join(" "), items: items, result: result });
+      }
+      if (!found.length) continue;
+      // One query, not a merge: a mixed result ("pdf or form") made the model reject
+      // even the right first item. The narrowest query is taken.
+      // Prefer a query that starts an item's name ("PDF" for the item "pdf"), then
+      // the narrowest: measured, "fill" (1 unrelated item) had beaten "PDF".
+      function named(f) { return f.items.some(function (item) { return f.query.split(" ").every(function (t) { return startsWord(item.name, t); }); }) ? 0 : 1; }
+      found.sort(function (a, b) { return named(a) - named(b) || a.items.length - b.items.length; });
+      var best = found[0], query = best.query;
+      var out = Object.assign({}, best.result, { query: query, offset: 0, total: best.items.length, items: best.items });
+      delete out.next_offset;
+      if (byteLength(JSON.stringify(out)) > RESULT_BYTES) return null;
+      return { query: query, result: out };
+    }
+    return null;
+  }
+
   // Runs one request to an answer, the turn limit or cancellation. The answer's
   // rows come from tool results; the model's text is returned separately, and is
   // withheld when it names an item the tools did not return. A conversation passes
@@ -753,7 +818,7 @@
     var session = options.session, available = options.tools, refs = conversation.refs || Refs(), rows = conversation.rows || new Map(), views = new Map();
     var count = requestedCount(options.request);
     var constraint = actionSchema(available, count), maxTurns = options.maxTurns || MAX_TURNS, turnMs = options.turnMs || TURN_MS;
-    var trace = [], input = recap(conversation.turns, refs) + options.request, retried = false;
+    var trace = [], input = recap(conversation.turns, refs) + options.request, retried = false, nudged = false;
     function report(entry) { trace.push(entry); if (options.onStep) options.onStep(entry); }
     for (var turn = 0; turn < maxTurns; turn++) {
       if (options.signal && options.signal.aborted) return { status: "cancelled", rows: [], trace: trace };
@@ -789,6 +854,11 @@
         input = "Invalid arguments. Use a smaller request."; continue;
       }
       var args = refs.reveal(action.args);
+      // An empty search lists the first page of the list, which the model then
+      // presented as matches; the assistant searches with keywords instead.
+      if (/_find$/.test(tool.name) && !(typeof args.query === "string" && args.query.trim())) {
+        report({ invalid: "empty_query" }); input = "Search with keywords from the request."; continue;
+      }
       var result;
       try {
         result = await timedCall(tool, args, options.signal, turnMs);
@@ -809,7 +879,27 @@
         // A page tool can name a view of its result, such as the page's own comparison.
         if (isObject(result.view) && isText(result.view.label) && isText(result.view.href)) views.set(result.view.href, result.view);
       }
-      report({ tool: tool.name, args: args, ok: Boolean(result && result.ok), code: result && result.code, prompt: input });
+      var broadened = null;
+      if (result && result.ok === true && result.total === 0 && /_find$/.test(tool.name) && typeof args.query === "string") {
+        broadened = await broaden(tool, args, options.signal, turnMs);
+        if (!broadened && !nudged) {
+          nudged = true;
+          // Measured: the model answered "no match" after one search, even where a
+          // word for the same thing finds the item ("spreadsheet" for "Excel").
+          result.message = "Nothing matches these words. Before answering, search once more with a different word for the same thing: a synonym or a broader term.";
+        }
+        if (broadened) {
+          result = broadened.result;
+          // Measured: opening with "No item contains every word" read as a verdict
+          // (the model rejected the right items); "Present the ones that fit" made it
+          // accept unrelated ones. This wording asks it to judge each description.
+          result.message = "Found " + result.total + " items containing only " + broadened.query +
+            ". They may not fit: present only items whose description fits the request; if none does, say this list has no match.";
+          result.items.forEach(function (row) { collectRows(row, rows); });
+        }
+      }
+      report({ tool: tool.name, args: args, ok: Boolean(result && result.ok), code: result && result.code, prompt: input,
+        broadened: broadened ? broadened.query : undefined });
       input = "Result of " + tool.name + ": " + JSON.stringify(refs.hide(result));
     }
     return { status: "turn_limit", rows: [], trace: trace };
@@ -841,7 +931,7 @@
     ".views a{color:var(--wm-accent)}ol{list-style:none;margin:8px 0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--wm-rule)}",
     "li a{color:var(--wm-accent);font:400 18px/1.3 var(--wm-heading)}li p{margin:4px 0 0}.meta,.note,.state{color:var(--wm-muted);font-size:13px}",
     ".status{min-height:1.6em}.generated{white-space:pre-line}footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--wm-rule);font-size:12px;line-height:1.5;color:var(--wm-muted)}",
-    "footer p{margin:0}footer a,footer .link{color:inherit;text-decoration:underline}code{font-size:11px}",
+    "footer p{margin:0}footer p+p{margin-top:6px}footer a,footer .link{color:inherit;text-decoration:underline}code{font-size:11px}",
     ".frame footer .link{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}",
     "progress{width:100%;accent-color:var(--wm-accent)}[hidden]{display:none!important}",
     "@media(max-width:560px){.frame{padding:16px}h2{font-size:24px}dialog{width:calc(100vw - 16px);max-height:calc(100vh - 16px)}}"
@@ -920,7 +1010,10 @@
     element(doc, "h4", {}, answer, "AI response:");
     var generated = element(doc, "p", { class: "generated" }, answer);
     var views = element(doc, "p", { class: "views", hidden: "" }, answer);
-    var note = element(doc, "p", {}, element(doc, "footer", {}, frame));
+    var footer = element(doc, "footer", {}, frame);
+    // Shown with the assistant: its answers can only be as good as the list's own data.
+    var modelNote = element(doc, "p", { hidden: "" }, footer, "AI responses depend on what the list's data includes and how well it describes each item.");
+    var note = element(doc, "p", {}, footer);
     note.append("List source: ");
     var sourceLink = element(doc, "a", {}, note, title);
     note.append(" · Search by ");
@@ -1031,6 +1124,7 @@
       var state;
       try { state = await model.availability(LANG); } catch (_) { state = "unavailable"; }
       assistant.hidden = state === "unavailable";
+      modelNote.hidden = assistant.hidden;
       download.hidden = state !== "downloadable";
       askForm.hidden = state !== "available";
       progress.hidden = state !== "downloading";

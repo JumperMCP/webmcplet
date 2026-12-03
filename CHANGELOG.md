@@ -3,6 +3,15 @@
 Each release names the SHA-256 of `webmcplet.js`. Compare it with
 `shasum -a 256 webmcplet.js` after copying, or run `node build.cjs version`.
 
+## 0.4.2
+
+`webmcplet.js` SHA-256 `eb4a508c0011f6552fcba8df3eac12cd80216c7dd691a874404a3bf1aada6c05`
+
+- When the assistant's search of several words finds nothing, the assistant searches again with fewer words and gives the model one search that finds items, preferring a word that starts an item's name, then the narrowest. Retries leave out common words such as "for", words that alone (or in singular or plural) match more than a page of items, and items where a word matches only inside another word. The model reads "Found N items containing only … They may not fit" and judges each description.
+- When nothing matches even with fewer words, the model is asked once to search again with a synonym or a broader term before answering.
+- The assistant asks the model for keywords instead of running an empty search, which had listed the first page of the list as matches.
+- With the assistant on, the panel's footer notes that AI responses depend on what the list's data includes and how well it describes each item.
+
 ## 0.4.1
 
 `webmcplet.js` SHA-256 `a3d8706fa5ed3d5e1f42766cbc60b679d07edab773d64d6793d71b9c1d9c777f`

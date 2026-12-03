@@ -64,7 +64,7 @@ function renderPage({ article, doc, report, stock }) {
 <meta name="description" content="Browse Composio’s complete Awesome Claude Skills README and search its skills with WebMCPlet.">
 <link rel="icon" type="image/png" sizes="32x32" href="jumper01_32.png">
 <link rel="stylesheet" href="showcase.css">
-<script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="button" data-webmcplet-label="Search Awesome Claude Skills" data-webmcplet-caption="" defer></script>
+<script src="webmcplet.js" data-webmcplet-title="Awesome Claude Skills" data-webmcplet-src="list.json" data-webmcplet-panel="button" data-webmcplet-assistant="on" data-webmcplet-label="Search Awesome Claude Skills" data-webmcplet-caption="" defer></script>
 <script src="playground.js" defer></script></head><body>
 <a class="skip" href="#contents">Skip to contents</a>
 <header class="edition"><div class="shell edition-inner">
