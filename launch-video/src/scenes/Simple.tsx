@@ -22,7 +22,7 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
   const { fps } = useVideoConfig();
   const sp = (f: number) => spring({ frame: frame - f, fps, config: { damping: 14 } });
   const ask = cue(scene, "Ask", 0.2);
-  const reply = cue(scene, "get the picks", 0.4);
+  const reply = cue(scene, "the Awesome List knows", 0.4);
   const but = cue(scene, "But", 2.7);
   const away = interpolate(frame, [but, but + 12], [0, 1], clamp);
   const names = e.results.slice(0, 2).map((r) => r.name);
