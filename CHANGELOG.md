@@ -3,6 +3,12 @@
 Each release names the SHA-256 of `webmcplet.js`. Compare it with
 `shasum -a 256 webmcplet.js` after copying, or run `node build.cjs version`.
 
+## 0.4.2
+
+`webmcplet.js` SHA-256 `1a55a24fd375eeca585ea4ffb32c051a18319f8f8f8764b884c90407fd932908`
+
+- With the assistant on, the panel's footer notes that AI responses depend on what the list's data includes and how well it describes each item.
+
 ## 0.4.1
 
 `webmcplet.js` SHA-256 `a3d8706fa5ed3d5e1f42766cbc60b679d07edab773d64d6793d71b9c1d9c777f`

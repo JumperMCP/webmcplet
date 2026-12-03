@@ -8,7 +8,7 @@
 })(typeof globalThis === "object" ? globalThis : this, function () {
   "use strict";
 
-  var RELEASE = "0.4.1"; // This script's version; CHANGELOG.md records each with its SHA-256.
+  var RELEASE = "0.4.2"; // This script's version; CHANGELOG.md records each with its SHA-256.
   var VERSION = 1; // The list document schema.
   var PAGE = 12;
   var MAX_QUERY = 160;
@@ -841,7 +841,7 @@
     ".views a{color:var(--wm-accent)}ol{list-style:none;margin:8px 0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--wm-rule)}",
     "li a{color:var(--wm-accent);font:400 18px/1.3 var(--wm-heading)}li p{margin:4px 0 0}.meta,.note,.state{color:var(--wm-muted);font-size:13px}",
     ".status{min-height:1.6em}.generated{white-space:pre-line}footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--wm-rule);font-size:12px;line-height:1.5;color:var(--wm-muted)}",
-    "footer p{margin:0}footer a,footer .link{color:inherit;text-decoration:underline}code{font-size:11px}",
+    "footer p{margin:0}footer p+p{margin-top:6px}footer a,footer .link{color:inherit;text-decoration:underline}code{font-size:11px}",
     ".frame footer .link{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}",
     "progress{width:100%;accent-color:var(--wm-accent)}[hidden]{display:none!important}",
     "@media(max-width:560px){.frame{padding:16px}h2{font-size:24px}dialog{width:calc(100vw - 16px);max-height:calc(100vh - 16px)}}"
@@ -920,7 +920,10 @@
     element(doc, "h4", {}, answer, "AI response:");
     var generated = element(doc, "p", { class: "generated" }, answer);
     var views = element(doc, "p", { class: "views", hidden: "" }, answer);
-    var note = element(doc, "p", {}, element(doc, "footer", {}, frame));
+    var footer = element(doc, "footer", {}, frame);
+    // Shown with the assistant: its answers can only be as good as the list's own data.
+    var modelNote = element(doc, "p", { hidden: "" }, footer, "AI responses depend on what the list's data includes and how well it describes each item.");
+    var note = element(doc, "p", {}, footer);
     note.append("List source: ");
     var sourceLink = element(doc, "a", {}, note, title);
     note.append(" · Search by ");
@@ -1031,6 +1034,7 @@
       var state;
       try { state = await model.availability(LANG); } catch (_) { state = "unavailable"; }
       assistant.hidden = state === "unavailable";
+      modelNote.hidden = assistant.hidden;
       download.hidden = state !== "downloadable";
       askForm.hidden = state !== "available";
       progress.hidden = state !== "downloading";
