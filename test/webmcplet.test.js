@@ -190,6 +190,24 @@ test("a follow-up sees earlier turns, and their refs and items stay valid", asyn
   assert.deepEqual(inspected.rows, first.rows);
 });
 
+test("the assistant searches again with fewer words when a long query finds nothing", async () => {
+  const model = session([{ action: "call", tool: "list_find", args: { query: "skill video trims" } },
+    { action: "answer", text: "r1 fits.", ids: ["r1"] }]);
+  const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "Find a skill that trims video.", names: fixture().items.map(i => i.name) });
+  assert.equal(outcome.trace[0].broadened, "video trims");
+  assert.match(model.prompts[1].input, /No item contains every word of \\"skill video trims\\"/);
+  assert.match(model.prompts[1].input, /"total":1/);
+  assert.deepEqual(outcome.rows.map(r => r.name), ["Video Editor"]);
+});
+
+test("a query whose words each find nothing is not broadened", async () => {
+  const model = session([{ action: "call", tool: "list_find", args: { query: "book flights" } },
+    { action: "answer", text: "This list has no match.", ids: [] }]);
+  const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "Book flights.", names: fixture().items.map(i => i.name) });
+  assert.equal(outcome.trace[0].broadened, undefined);
+  assert.match(model.prompts[1].input, /"total":0/);
+});
+
 test("the assistant withholds text naming an item the tools did not return", async () => {
   const model = session([{ action: "call", tool: "list_find", args: { query: "family photos" } },
     { action: "answer", text: "Try Broadcaster, or see https://apple.example/Apple.", ids: [] }]);

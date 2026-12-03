@@ -744,6 +744,42 @@
       .replace(/^[ \t]*[*-][ \t]+/gm, "• ").replace(/^#{1,6}[ \t]+/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
 
+  // A search the model phrased too long finds nothing: every item must contain
+  // every word. In testing the model answered "no match" instead of searching
+  // again, so the assistant retries with fewer words itself: the most words that
+  // still find something. Items from every such query are merged, narrowest query
+  // first. Common words such as "for" or "my" are left out of the retries.
+  var FILLER = new Set(("a an and any are as at be best by can do find for from get good help how i in is it me my need of on or " +
+    "our please some that the this to tool tools use want what which with you your").split(" "));
+  async function broaden(tool, args, signal, turnMs) {
+    var tokens = args.query.split(/\s+/).filter(function (t) { return t && !FILLER.has(fold(t)); });
+    if (!tokens.length || tokens.length > 6) return null;
+    for (var size = Math.min(tokens.length, args.query.split(/\s+/).filter(Boolean).length - 1); size >= 1; size--) {
+      var found = [];
+      for (var mask = 1; mask < (1 << tokens.length); mask++) {
+        var kept = tokens.filter(function (_, i) { return mask & (1 << i); });
+        if (kept.length !== size) continue;
+        var query = kept.join(" "), result;
+        try { result = await timedCall(tool, Object.assign({}, args, { query: query, offset: 0 }), signal, turnMs); }
+        catch (_) { return null; }
+        if (typeof result === "string") { try { result = JSON.parse(result); } catch (_) { result = null; } }
+        if (isObject(result) && result.ok === true && result.total > 0 && Array.isArray(result.items)) found.push({ query: query, result: result });
+      }
+      if (!found.length) continue;
+      found.sort(function (a, b) { return a.result.total - b.result.total; });
+      // A word that matches more than a page of items, such as "skill" on a list of
+      // skills, says little; keep it only when nothing narrower matched.
+      if (found[0].result.total <= PAGE) found = found.filter(function (f) { return f.result.total <= PAGE; });
+      var seen = new Set(), items = [];
+      found.forEach(function (f) { f.result.items.forEach(function (item) { if (!seen.has(item.id) && items.length < PAGE) { seen.add(item.id); items.push(item); } }); });
+      var merged = Object.assign({}, found[0].result, { query: found.map(function (f) { return f.query; }).join(" | "), offset: 0, total: items.length, items: items });
+      delete merged.next_offset;
+      if (byteLength(JSON.stringify(merged)) > RESULT_BYTES) return null;
+      return { query: merged.query, result: merged };
+    }
+    return null;
+  }
+
   // Runs one request to an answer, the turn limit or cancellation. The answer's
   // rows come from tool results; the model's text is returned separately, and is
   // withheld when it names an item the tools did not return. A conversation passes
@@ -809,7 +845,18 @@
         // A page tool can name a view of its result, such as the page's own comparison.
         if (isObject(result.view) && isText(result.view.label) && isText(result.view.href)) views.set(result.view.href, result.view);
       }
-      report({ tool: tool.name, args: args, ok: Boolean(result && result.ok), code: result && result.code, prompt: input });
+      var broadened = null;
+      if (result && result.ok === true && result.total === 0 && /_find$/.test(tool.name) && typeof args.query === "string") {
+        broadened = await broaden(tool, args, options.signal, turnMs);
+        if (broadened) {
+          result = broadened.result;
+          result.message = "No item contains every word of \"" + args.query + "\". These items match fewer words (" + broadened.query +
+            "); present only the ones that fit the request.";
+          result.items.forEach(function (row) { collectRows(row, rows); });
+        }
+      }
+      report({ tool: tool.name, args: args, ok: Boolean(result && result.ok), code: result && result.code, prompt: input,
+        broadened: broadened ? broadened.query : undefined });
       input = "Result of " + tool.name + ": " + JSON.stringify(refs.hide(result));
     }
     return { status: "turn_limit", rows: [], trace: trace };
