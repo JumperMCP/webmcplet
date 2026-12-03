@@ -1,10 +1,11 @@
-// Splits a voice-over line at beat marks: " / " is a short pause, " // " a long one.
+// Splits a voice-over line at beat marks: " / " is a short pause, " // " a long
+// one, and " /1.5/ " a pause of exactly that many seconds.
 export function phrases(vo) {
   const out = [];
-  const re = /\s*(\/\/|\/)\s*/g;
+  const re = /\s*(\/\d+(?:\.\d+)?\/|\/\/|\/)\s*/g;
   let last = 0, m;
   while ((m = re.exec(vo))) {
-    out.push({ text: vo.slice(last, m.index).trim(), pause: m[1] === "//" ? "long" : "short" });
+    out.push({ text: vo.slice(last, m.index).trim(), pause: m[1] === "//" ? "long" : m[1] === "/" ? "short" : Number(m[1].slice(1, -1)) });
     last = re.lastIndex;
   }
   out.push({ text: vo.slice(last).trim(), pause: null });

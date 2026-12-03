@@ -57,7 +57,7 @@ export const Barren: React.FC<SceneProps> = ({ scene }) => {
         <div style={{ transform: `scale(${SCALE})`, transformOrigin: "0 0", width: `${100 / SCALE}%` }}><ListPage /></div>
       </BrowserWindow>
       <HandNote text="awesome data" at={cue(scene, "So you have", 0.02) + 6} x={640} y={60} size={60} rotate={-3} />
-      <div style={{ position: "absolute", left: 1010, top: 74, fontFamily: fonts.hand, fontSize: 52, color: colors.inkSoft, opacity: fade, transform: "rotate(-3deg)" }}>…lying barren</div>
+      <div style={{ position: "absolute", left: 1010, top: 74, fontFamily: fonts.hand, fontSize: 52, color: colors.inkSoft, opacity: fade, transform: "rotate(-3deg)" }}>… not awesome to use</div>
 
       {/* The person. */}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, opacity: people, transform: `translateY(${(1 - people) * 30}px)` }}>

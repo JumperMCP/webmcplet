@@ -14,7 +14,7 @@ const PICK = 0; // the entry the camera visits
 export const Curated: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const enter = spring({ frame, fps, config: { damping: 18, mass: 0.8 } });
   const y = rowY(PICK);
   // Then a quick run down the rest of the visible rows: every entry was picked.
@@ -32,7 +32,7 @@ export const Curated: React.FC<SceneProps> = ({ scene }) => {
       </BrowserWindow>
       <Tick at={at(F, 0.45)} x={140} y={y - 4} />
       {rest.map((i, k) => <Tick key={i} at={runAt(k)} x={140} y={rowY(i) - 4} scale={0.8} seed={20 + i} />)}
-      <HandNote text="picked by a person" at={at(F, 0.55)} x={560} y={y + 96} size={60}
+      <HandNote text="Hand-curated bookmarks. A+ trust." at={at(F, 0.55)} x={560} y={y + 96} size={60}
         arrow={{ x1: 550, y1: y + 130, x2: 470, y2: y + 34 }} />
       <div style={{ display: "none" }}>{pageRows[PICK].name}</div>
     </Camera>

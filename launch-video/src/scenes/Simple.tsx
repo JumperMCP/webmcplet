@@ -22,8 +22,8 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
   const { fps } = useVideoConfig();
   const sp = (f: number) => spring({ frame: frame - f, fps, config: { damping: 14 } });
   const ask = cue(scene, "Ask", 0.2);
-  const reply = cue(scene, "get the picks", 0.4);
-  const but = cue(scene, "But", 0.7);
+  const reply = cue(scene, "the Awesome List knows", 0.4);
+  const but = cue(scene, "But", 2.7);
   const away = interpolate(frame, [but, but + 12], [0, 1], clamp);
   const names = e.results.slice(0, 2).map((r) => r.name);
   return (
@@ -36,11 +36,11 @@ export const Simple: React.FC<SceneProps> = ({ scene }) => {
       <Bot x={BOT.x} y={BOT.y} p={sp(4) * (1 - away)} label="your agent" />
 
       <div style={{ opacity: 1 - away }}>
-        <Speech x={200} y={120} w={980} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="You" p={sp(ask)} fill={colors.paperShade}>
-          {e.question.replace(/\.$/, "")} <span style={{ fontFamily: fonts.mono, fontSize: 24, color: colors.inkSoft }}>({e.name})</span>
+        <Speech x={200} y={120} w={980} h={130} tx={YOU.x + 20} ty= {YOU.y - 150} p={sp(ask)} fill={colors.paperShade}>
+          {e.question.replace(/\.$/, "")} From the ({e.name}) list.
         </Speech>
-        <Speech x={700} y={320} w={780} h={180} tx={BOT.x - 110} ty={BOT.y - 40} who="Agent" p={sp(reply)}>
-          From the list: <b>{names[0]}</b>{names[1] ? <> and <b>{names[1]}</b></> : null}.
+        <Speech x={700} y={320} w={780} h={180} tx={BOT.x - 110} ty={BOT.y - 40} p={sp(reply)}>
+          From the list: <b><u>{names[0]}</u></b>{names[1] ? <> and <b><u>{names[1]}</u></b></> : null}.
         </Speech>
         <HandNote text="that simple." at={reply + 20} x={760} y={560} size={80} rotate={-4} />
       </div>

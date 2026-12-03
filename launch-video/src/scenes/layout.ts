@@ -15,10 +15,14 @@ export const at = (frames: number, fraction: number) => Math.round(frames * frac
  * `end`), from the scene's spoken phrases, so a picture lands on its line. Falls back
  * to a fraction of the scene when the phrase is not found.
  */
+const warned = new Set<string>();
+const warnOnce = (msg: string) => { if (!warned.has(msg)) { warned.add(msg); console.warn(msg); } };
+
 export const cue = (
-  scene: { frames: number; phrases: { text: string; from: number; to: number }[] },
+  scene: { body: number; phrases: { text: string; from: number; to: number }[] },
   words: string, fallback: number, end = false,
 ) => {
   const c = scene.phrases.find((c) => c.text.toLowerCase().startsWith(words.toLowerCase()));
-  return c ? (end ? c.to : c.from) : at(scene.frames, fallback);
+  if (!c && scene.phrases.length) warnOnce(`cue "${words}" matches no vo phrase; using ${fallback} of the scene. Update the cue text in the scene file.`);
+  return c ? (end ? c.to : c.from) : at(scene.body, fallback);
 };

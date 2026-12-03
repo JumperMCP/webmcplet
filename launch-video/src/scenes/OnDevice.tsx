@@ -20,7 +20,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const OnDevice: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const s = (f: number) => spring({ frame: frame - at(F, f), fps, config: { damping: 14 } });
   const dl = interpolate(frame, [at(F, 0.12), at(F, 0.4)], [0, 1], clamp);
   const ready = dl >= 1;

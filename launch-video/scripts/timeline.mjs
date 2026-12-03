@@ -2,7 +2,9 @@
 // src/generated/timeline.json: each scene's start and length in frames, its
 // voice file, and caption chunks. Scenes without a WAV get an estimated length
 // (2.6 words per second plus beats), so the video previews before any voice exists.
-// A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`.
+// A scene lasts LEAD_IN + speech + `pad`, and at least `minSeconds`; that is
+// its `body`, which its animations are timed against. `hold` then adds seconds
+// of still picture after the body, without slowing any animation.
 // Both videos are timed on every run: script.yaml (the launch video) into
 // timeline.json, showcase.yaml (the maintainer video) into timeline-showcase.json.
 import fs from "node:fs";
@@ -30,7 +32,7 @@ function timedPhrases(scene, voice, beats) {
   let t = 0;
   const list = phrases(scene.vo).map((p) => {
     const s = { text: p.text, start: t, end: t + words(p.text).length / WORDS_PER_SECOND };
-    t = s.end + (p.pause ? beats[p.pause] : 0);
+    t = s.end + (p.pause ? beats[p.pause] ?? p.pause : 0);
     return s;
   });
   return { list, speech: voice?.seconds ?? t };
@@ -68,7 +70,12 @@ function captionsFor(list, fps) {
 // cut): one caption as the scene starts, up for its reading time, then gone so
 // the viewer watches the picture. `caption: ""` shows none.
 const readFrames = (text, fps) => Math.round(Math.max(4, 1.2 + words(text).length * 0.3) * fps);
-const sceneCaption = (text, fps) => (text ? [{ text, from: 6, to: 6 + readFrames(text, fps) }] : []);
+// `captionAt: "<first words of a vo phrase>"` shows it when that phrase starts instead.
+const sceneCaption = (text, fps, from = 6) => (text ? [{ text, from, to: from + readFrames(text, fps) }] : []);
+const captionStart = (scene, list, fps) => {
+  const seg = scene.captionAt && list.find((p) => p.text.startsWith(scene.captionAt));
+  return seg ? Math.round((LEAD_IN + seg.start) * fps) : 6;
+};
 
 // Each spoken phrase with its frames, for scenes that time pictures to a line (cue()).
 const phrasesFor = (list, fps) => list.map((seg) => ({ text: seg.text, from: Math.round((LEAD_IN + seg.start) * fps), to: Math.round((LEAD_IN + seg.end) * fps) }));
@@ -85,12 +92,13 @@ function timeline(file, out) {
     const hasWav = !script.silent && voice && fs.existsSync(at("public", voice.file));
     const { list, speech } = timedPhrases(scene, hasWav ? voice : null, beats);
     const seconds = Math.max(LEAD_IN + speech + (scene.pad ?? 0.6), scene.minSeconds ?? 0);
-    const frames = Math.ceil(seconds * fps);
+    const body = Math.ceil(seconds * fps);
+    const frames = body + Math.round((scene.hold ?? 0) * fps);
     const entry = {
-      id: scene.id, component: scene.component, from: start, frames,
+      id: scene.id, component: scene.component, from: start, frames, body,
       voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
       vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
-      visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps) : captionsFor(list, fps), phrases: phrasesFor(list, fps),
+      visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps, captionStart(scene, list, fps)) : captionsFor(list, fps), phrases: phrasesFor(list, fps),
     };
     start += frames;
     return entry;
@@ -99,7 +107,7 @@ function timeline(file, out) {
   const watermark = script.watermark && fs.existsSync(at("public", script.watermark)) ? script.watermark : null;
   writeJson(at("src", "generated", out), {
     generatedBy: "scripts/timeline.mjs",
-    fps, width: script.width, height: script.height, frames: start, watermark, scenes,
+    fps, width: script.width, height: script.height, frames: start, watermark, handFont: script.handFont ?? "Caveat", scenes,
   });
   console.log(`${file}: ${scenes.length} scenes, ${(start / fps).toFixed(1)} s` + (scenes.some((s) => s.estimated) ? " (some lengths estimated: run npm run voice)" : ""));
 }

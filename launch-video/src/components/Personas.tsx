@@ -76,12 +76,12 @@ export const Thought: React.FC<{ x: number; y: number; w: number; h: number; tx:
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, pointerEvents: "none" }}>
       <Sketch width={1920} height={1080}>
-        {dots.map((d, i) => p > 0.2 + i * 0.2 && <Rough key={i} shape={{ kind: "ellipse", cx: d.x, cy: d.y, w: d.r * 2, h: d.r * 2 }} strokeWidth={3} seed={seed + 3 + i} fill={colors.page} fillStyle="solid" />)}
+        {dots.map((d, i) => p > 0.2 + i * 0.2 && <Rough key={i} shape={{ kind: "ellipse", cx: d.x, cy: d.y, w: d.r * 2, h: d.r * 2 }} strokeWidth={2} seed={seed + 3 + i} fill={colors.page} fillStyle="solid" single />)}
       </Sketch>
       <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `scale(${Math.min(1, p * 1.1)})`, transformOrigin: `${cx - x}px ${cy - y}px`, opacity: Math.min(1, p * 1.5) }}>
         <div style={{ position: "absolute", inset: 0, background: colors.page }} />
         <Sketch width={w} height={h}>
-          <Rough shape={{ kind: "rect", x: 0, y: 0, w, h }} strokeWidth={3} seed={seed} dash={[14, 12]} />
+          <Rough shape={{ kind: "rect", x: 0, y: 0, w, h }} strokeWidth={1.8} roughness={0.9} seed={seed} dash={[10, 10]} single />
         </Sketch>
         {title && <div style={{ position: "absolute", left: 24, top: 14, fontFamily: fonts.hand, fontSize: 34, color: colors.inkSoft }}>{title}</div>}
         {children}

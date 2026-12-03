@@ -9,14 +9,14 @@ import { at } from "./layout";
 
 // Tongue-in-cheek listicle and hype headlines. Each one shows up at most twice.
 const HEADLINES = [
-  "TOP 10 BEST TOOLS (2026)", "Ultimate guide to everything", "47 must-have apps!!", "Best ___ for ___",
+  "TOP 10 BEST TOOLS (2029)", "Ultimate guide to everything", "42 must-have apps!!", "Best ___ for ___",
   "You won't believe #7", "Every tool, ranked by AI", "The only list you need", "10 tools experts love",
-  "Finally: ___-anything", "Open ___ replaced my SaaS", "WebMCP is dead. Here is what…", "This agent is insane",
-  "99 AI tools to 10x your workflow", "Stop using ___ (do this instead)", "The ___ killer is here", "I tried every app so you don't have to",
+  "Finally: ___-anything", "Open ___ replaced my SaaS", "WebMCP is dead. Here is what that means.", "This new agent is insane",
+  "67 AI tools to 10x your workflow", "Stop using ___ (do this instead)", "The ___ killer is here", "I tried every app so you don't have to",
   "Unlock your productivity NOW", "25 hidden gems nobody talks about", "___ vs ___: the TRUTH", "Game-changing tools for 2027",
   "Why everyone is switching to ___", "Build a SaaS in 5 minutes", "The last ___ you'll ever need", "Free alternatives to EVERYTHING",
   "Secret tools the pros use", "Top picks (sponsored)", "AI wrote this list", "12 tools that print money",
-  "Ditch ___ forever", "This changes everything",
+  "Ditch ___ forever", "This changes everything", "I was wrong about DOS",
 ];
 const N = HEADLINES.length * 2;
 // Each headline twice, in an order where the two copies land far apart.
@@ -27,7 +27,7 @@ const ORDER = Array.from({ length: N }, (_, k) => (k < HEADLINES.length ? k : (k
 export const Slop: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const clear = interpolate(frame, [at(F, 0.55), at(F, 0.72)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Camera shots={[{ f: 0, x: 960, y: 540, zoom: 1.05 }, { f: at(F, 1), x: 960, y: 540, zoom: 1.12 }]}>

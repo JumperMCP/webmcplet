@@ -34,8 +34,8 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
   const sp = (f: number, damping = 14) => spring({ frame: frame - f, fps, config: { damping } });
   const visits = cue(scene, "It visits", 0.25);
   const finds = cue(scene, "finds the WebMCP", 0.38);
-  const calls = cue(scene, "calls the list", 0.5);
-  const answer = cue(scene, "The answer", 0.68);
+  const calls = cue(scene, "and calls the list", 0.5);
+  const answer = cue(scene, "Your result", 0.68);
   const call = `${q.call.tool}(${JSON.stringify(q.call.args)})`;
   const typed = Math.floor(interpolate(frame, [calls, calls + 24], [0, call.length], clamp));
   const lift = sp(calls + 28, 16);
@@ -52,11 +52,12 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
       <Person x={YOU.x} y={YOU.y} p={sp(0)} label="you" />
       <Bot x={BOT.x} y={BOT.y} p={sp(4)} label="your agent" />
 
-      <Speech x={110} y={90} w={860} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="You" p={sp(8)} fill={colors.paperShade}>
-        find me a video editor with a timeline on <span style={{ fontFamily: fonts.mono, fontSize: 26 }}>{url.slice(0, typedUrl)}</span>
+      <Speech x={110} y={90} w={860} h={130} tx={YOU.x + 20} ty={YOU.y - 150} who="" p={sp(8)} fill={colors.paperShade}>
+        Find me a video editor with a timeline on {url.slice(0, typedUrl)}
       </Speech>
 
-      <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(visits - 4)} title="thinking · in my own browser">
+      <Thought {...TH} tx={BOT.x - 85} ty={BOT.y - 105} p={sp(visits - 4)}
+        trail={[{ x: BOT.x - 10, y: BOT.y - 215, r: 9 }, { x: BOT.x - 35, y: BOT.y - 265, r: 13 }, { x: BOT.x - 85, y: BOT.y - 305, r: 18 }]} title="thinking · in my own browser">
         <BrowserWindow {...PANE} url={url} seed={83} shadow={false}>
           <div style={{ transform: "scale(0.33)", transformOrigin: "0 0", width: "303%" }}><ListPage /></div>
         </BrowserWindow>
@@ -84,11 +85,11 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
         </div>
       </Thought>
 
-      <Speech x={540} y={700} w={900} h={130} tx={BOT.x - 110} ty={BOT.y - 60} who="Agent" p={sp(answer)}>
-        I found two on the list: <Link>{shown[0].name}</Link> and <Link>{shown[1].name}</Link>.
+      <Speech x={540} y={700} w={900} h={200} tx={BOT.x - 110} ty={BOT.y - 60} who="" p={sp(answer)}>
+        Four hits in total on this list. For our project, I recommend <Link>{shown[0].name}</Link> or <Link>{shown[1].name}</Link>. Both support arranging clips along a horizontal load-bearing time axis.
       </Speech>
 
-      <HandNote text={scene.note ?? ""} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />
+      {scene.note && <HandNote text={scene.note} at={answer + 24} x={1120} y={120} size={48} rotate={-2} />}
     </Camera>
   );
 };

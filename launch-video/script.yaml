@@ -4,19 +4,25 @@
 # line and optional on-screen words. Scene length follows the voice-over: the
 # recorded or generated WAV when it exists (npm run voice), else an estimate of
 # 2.6 words per second. `pad` adds seconds of picture after the line ends;
-# `minSeconds` holds a scene longer than its line.
+# `minSeconds` holds a scene longer than its line. `hold` adds seconds of still
+# picture after all of a scene's animation, without slowing it.
 #
-# Beats in `vo`: " / " is a short pause, " // " a long one. Each phrase is spoken
+# Beats in `vo`: " / " is a short pause, " // " a long one, " /1.5/ " a pause
+# of exactly 1.5 seconds (any number). Each phrase is spoken
 # separately and joined with exact silence. A scene's `voice:` overrides the
 # delivery settings below for that line only.
 #
 # After editing, run `npm run studio` to preview; `npm run timeline` re-times.
 
-# Released silent (Vy, 2026-12-02): no audio track. Each scene shows its own
-# `caption` once, as it starts, for about 4-5 s; then the picture plays on its
-# own. `caption: ""` shows none. The `vo` lines still pace the scenes and their
-# cues, and stay as the narration script for a later voiced cut (drop `silent`).
-silent: true
+# Voiced again (Vy, 2026-12-02): captions alone are too small on a phone, so
+# the `vo` lines are spoken by a stock Kokoro voice (npm run voice). Each scene
+# still shows its own short `caption` once, as it starts. `silent: true` drops
+# the audio track and goes back to estimated pacing.
+
+# Handwriting font for notes, speech bubbles and labels. One of: Caveat, Yuyu,
+# Kalam, PatrickHand, GochiHand, Handlee, ShadowsIntoLight, ArchitectsDaughter
+# (more can be added in src/theme.ts).
+handFont: CoveredByYourGrace
 
 fps: 30
 width: 1920
@@ -25,36 +31,38 @@ height: 1080
 # server with the owner's own "British female" reference voice (clone mode, fixed
 # seed so a line sounds the same each time). Kokoro is the fallback that needs no server.
 voice:
-  engine: chatterbox
+  # A stock Kokoro voice (Apache-2.0, runs inside Node, no server). Other ids:
+  # af_bella, bf_emma, bf_isabella, am_michael, bm_george, ...
+  engine: kokoro
+  name: af_heart
+  # For the cloned Chatterbox voice instead: engine: chatterbox (settings below).
   url: http://127.0.0.1:5801
   reference: British_female_The-basement-horror-films.wav
   seed: 1234
-  speed: 1.1
+  speed: 1.1 # was 1.0
   # Delivery. Chatterbox defaults are exaggeration 0.5, cfg_weight 0.5; lower
   # exaggeration is calmer, lower cfg_weight is slower and more deliberate.
-  exaggeration: 0.35
-  cfg_weight: 0.5
-  temperature: 0.6
+  exaggeration: 0.4 # was 0.35
+  cfg_weight: 0.55 # was 0.5
+  temperature: 0.65 # was 0.6
   beats: { short: 0.2, long: 0.5 }
   # Clean-up pass on each finished line, a stopgap for a muffled reference
   # recording (a cleaner recording is the real fix). Needs ffmpeg on PATH
   # (brew install ffmpeg); skipped with a warning without it. `polish: false`
   # turns it off. Gains in dB; loudness in LUFS (-16 is usual for web video).
   polish:
-    highpass: 80        # cut rumble below this many Hz
-    mud: -2             # dip around 300 Hz, where a small room sounds boxy
-    presence: 3         # lift around 3 kHz, for clearer consonants
-    air: 4              # high shelf from 8 kHz, against the muffled sound
+    highpass: 80 # cut rumble below this many Hz
+    mud: -2 # dip around 300 Hz, where a small room sounds boxy
+    presence: 3 # lift around 3 kHz, for clearer consonants
+    air: 4 # high shelf from 8 kHz, against the muffled sound
     loudness: -16
   # How names are spoken; captions keep the written form. Tune by ear.
   pronounce:
-    WebMCPlet: Web M C P-let
-    WebMCP: Web M C P
-    Jumper MCP's: Jumper M C P's
+    WebMCPlet: Web MCP-let
+    WebMCP: Web MCP
+    Jumper MCP's: Jumper MCP's
     micro:bit: micro bit
-  # engine: kokoro
-  # name: af_heart
-watermark: brand/jumper01_256.png   # file under public/; skipped when missing
+watermark: brand/jumper01_256.png # file under public/; skipped when missing
 
 # Queries the scenes show. `npm run data` runs each through WebMCPlet's own
 # search on the pinned list and counts exact-phrase matches in the README.
@@ -64,105 +72,107 @@ queries:
 scenes:
   - id: s01-curated
     component: Curated
-    caption: "An Awesome List: every link picked and described by a person."
-    pad: 0.8
-    vo: This is an Awesome List. / It may look like a bookmark collection, / but every link was picked and described by a person who cared.
-    note: picked by a person
+    caption: "This is an Awesome List"
+    pad: 1.2
+    vo: This is an Awesome List. / It LOOKs like a simple bookmark collection, / but THESE links were curated by a person who cared.
+    note: Hand-curated. A+ trust.
 
   - id: s02-heritage
     component: Heritage
-    caption: "For more than a decade: thousands of lists, on every topic."
-    pad: 0.6
-    vo: For more than a decade, / enthusiasts have built thousands of them, / on every topic you can think of.
+    caption: "Enthusiasts created 1000s of them, on any topic imaginable."
+    pad: 1.0
+    vo: For more than a decade, / enthusiasts have built thousands of Awesome Lists, / on every topic you can think of.
     picture: The window shrinks into a grid that multiplies. Counter runs from 2012 to today.
 
   - id: s03-slop
     component: Slop
     caption: "In a web filling up with slop, curated data is rare."
-    pad: 0.6
-    vo: In a web filling up with slop, / curated data like this is rare.
-    note: deep value
+    pad: 1.0
+    vo: And in a web filling up with slop, / curated data is rare.
+    note: Deep Value
     picture: Grey generic listicle windows crowd in; the inked curated windows stay crisp.
 
   - id: s04-no-search
     component: NoSearch
-    caption: "Most are one long page: no search, no AI support."
-    pad: 0.6
-    vo: Unfortunately, most of them are one long page, / with no search feature and no AI support.
+    caption: "Most lists are just a long page: no search, no AI support."
+    pad: 1.0
+    vo: Unfortunately, most of those lists are one long page, / with no search feature and no AI support.
     picture: The browser's find bar "video editor timeline" finds 0 on the page. Fast blurred scrolling.
 
   - id: s05-agent-guesses
     component: AgentGuesses
-    caption: "Your AI agent scrapes the page, and hallucinates."
-    pad: 0.6
-    vo: Your AI agent scrapes the page. // And hallucinates.
+    caption: "Your AI agent scrapes the page ... and hallucinates."
+    pad: 1.6
+    vo: When you send your AI agent to a list, it scrapes the page. // And is prone to hallucinations.
     picture: An agent cursor chews raw HTML and returns a made-up project, struck through in red.
+    hold: 2
 
   - id: s05b-barren
     component: Barren
-    caption: "Awesome data, lying barren, for you and your agent."
+    caption: "The awesome data lies barren, for you and your agent."
     pad: 1.0
-    vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who wants accurate answers from the web. / Whether it's you, / or your agent.
+    vo: So you have this awesome data, / but it lies barren. // That's a problem for anyone who needs accurate information. / Whether it's you, / or your agent.
     picture: The list, small and dusty, with a person and an agent on either side; neither line reaches it.
 
   - id: s05c-webmcplet
     component: Brand
     caption: "WebMCP solves this. The drop-in: Jumper MCP's WebMCPlet."
-    pad: 1.2
-    vo: WebMCP solves this problem. // Your drop-in solution is Jumper MCP's WebMCPlet.
+    pad: 1.6
+    vo: WebMCP solves this problem. // Your drop-in solution is the WebMCPlet by Jumper MCP.
     picture: The WebMCPlet logo, large; small WebMCP and JumperMCP marks in the corners.
 
   - id: s06-one-script
     component: OneScript
-    caption: "The maintainer adds one line: search for visitors, WebMCP tools for agents."
+    caption: "One simple code change brings search widget for visitors, and WebMCP tools for agents."
     pad: 1.2
-    vo: The maintainer simply adds one line of code to the list. // This adds a search widget to the list, / but not only. / Behind the scenes, / it gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
-    note: same Awesome List
+    vo: The list maintainer simply adds one line of code. // This brings a search widget to the list - but not only. / It gives your AI agent WebMCP tools, / for more accurate answers. // The list itself does not change.
+    note: same Awesome List, no visible changes
+    hold: 1
 
   - id: s07-search
     component: SearchPanel
     caption: ""
-    pad: 0.6
+    pad: 1.0
     vo: Visitors get a fast search, / with filters from the list's own data.
     picture: The corner button opens the panel; "video editor timeline" returns results as you type.
 
   - id: s08-agent-tools
     component: AgentTools
-    caption: "Ask your agent: it finds the list's WebMCP tools and answers from the list."
-    pad: 1.2
-    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / calls the list's own search. // The answer comes from the list itself, / not a hallucination.
-    note: from the list itself
+    caption: "Non-hallucinated answer based on trusted data."
+    captionAt: "Your result"
+    pad: 1.6
+    vo: Ask your AI agent to find a good video editor, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / and calls the list's own search. // Your result is based on trusted, verifiable data.
     picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
+    hold: 2
 
   - id: s08c-simple
     component: Simple
-    caption: ""
-    pad: 0.8
-    vo: That's how simple it gets. // Ask which classroom tools a micro:bit teacher can use, / get the picks straight from the list. // But what if you don't have an agent?
+    caption: "Another example"
+    pad: 1.2
+    vo: "Another example: // Ask which classroom tools a micro:bit teacher can use, / the Awesome List knows. /2.0/ But what if you don't HAVE an agent?"
     picture: A second list and question (Awesome micro:bit), answered from the list; then the agent steps away and you think "I don't have an agent… :("".
+    hold: 1
 
   - id: s09-on-device
     component: OnDevice
-    caption: "No agent? WebMCPlet uses your browser's on-device model."
-    pad: 0.6
-    vo: "WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
+    caption: "Don't have an agent? WebMCPlet uses your browser's on-device AI."
+    pad: 1.0
+    vo: "No Problem. / WebMCPlet supports your browser's on-device model. / It will use the same WebMCP tools. // You need: / no agent, / no account, / no key."
     picture: A visitor clicks Ask; on-device model downloads (time-lapse); list rows first, AI words labelled.
 
   - id: s10-finale
     component: Finale
-    caption: "It works for any list: real questions, the list's own answers."
-    pad: 2.5
-    minSeconds: 24   # the card wall needs time to read
-    vo: It works for any list. // Ask a real question, / get the list's own answer. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings it to the agentic web.
+    pad: 2.9
+    minSeconds: 24 # the card wall needs time to read
+    vo: It works for any list. // Ask a real question, / get the truth. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings the agentic web.
     # Cards and answers come from lists.yaml via `npm run lists`. The lists have not
     # adopted WebMCPlet: each zoomed card is labelled as an illustration.
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
-    label: "Illustration · not on this site yet"
 
   - id: s11-real-list
     component: EndCard
     caption: ""
-    pad: 3.0
+    pad: 3.4
     minSeconds: 6
-    vo: See it on a real list.
+    vo: Upgrade your own Awesome List today!
     picture: End card pointing to the live showcase at jumpermcp.github.io/webmcplet/composio/ (Awesome Claude Skills with WebMCPlet, published by JumperMCP).

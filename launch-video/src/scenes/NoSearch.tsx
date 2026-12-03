@@ -16,7 +16,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const NoSearch: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const bar = spring({ frame: frame - at(F, 0.05), fps, config: { damping: 16 } });
   const typed = Math.floor(interpolate(frame, [at(F, 0.1), at(F, 0.35)], [0, q.query.length], clamp));
   const none = typed >= q.query.length;

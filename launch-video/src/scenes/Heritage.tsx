@@ -39,7 +39,7 @@ export const Grid: React.FC<{ grow: number; dim?: (k: number) => number; lit?: (
 // Scene 2: the one list multiplies into a wall of lists while the years count up.
 export const Heritage: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
-  const F = scene.frames;
+  const F = scene.body; // animation length; `hold` frames follow it
   const c = cell(CENTRE);
   const year = Math.round(interpolate(frame, [at(F, 0.1), at(F, 0.8)], [2012, 2026], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   return (

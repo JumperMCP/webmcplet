@@ -5,7 +5,7 @@
 //   npm run voice -- --all   # every phrase again
 //
 // Beats: in `vo`, " / " is a short pause and " // " a long one (lengths in
-// script.yaml `voice.beats`). Each phrase between beats is spoken on its own and
+// script.yaml `voice.beats`); " /1.5/ " is a pause of exactly 1.5 s. Each phrase between beats is spoken on its own and
 // the phrases are joined with exact silence, so pauses land where the script
 // says, not where the model guesses. Each phrase is cached by its text and
 // settings in .cache/voice/, so editing one phrase re-speaks only that phrase.
@@ -151,7 +151,7 @@ for (const scene of script.scenes) {
     pcm.push(w.data);
     t += seconds;
     if (part.pause) {
-      const len = Math.round((beats[part.pause] * w.byteRate) / w.blockAlign) * w.blockAlign;
+      const len = Math.round(((beats[part.pause] ?? part.pause) * w.byteRate) / w.blockAlign) * w.blockAlign;
       pcm.push(Buffer.alloc(len)); // zero bytes are silence for 16-bit and float PCM
       t += len / w.byteRate;
     }
