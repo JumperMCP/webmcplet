@@ -14,8 +14,9 @@ cd launch-video
 npm install          # Remotion, rough.js, and Kokoro as a fallback voice
 npm run voice        # speak each line of both videos (see Voice); -- --all re-speaks every line
 npm run studio       # preview in the browser, scrub, hot reload
-npm run render       # out/webmcplet-launch.mp4, 1920x1080, 30 fps
-npm run render:all   # both videos: launch, then the showcase
+npm run render       # both videos, 1920x1080, 30 fps: out/webmcplet-launch.mp4
+                     # and out/webmcplet-showcase.mp4 (render:launch or
+                     # render:showcase for one)
 ```
 
 Screenshots for the finale (`npm run lists -- --shots`) use your installed Google
@@ -45,7 +46,7 @@ stills and render run first, builds the list data when it is missing.
 | Voice | `npm run voice` (`-- --script <file>` for one video) | `script.yaml`, `showcase.yaml` | `public/voice/*.wav`, `public/voice/manifest.json` |
 | Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, `showcase.yaml`, voice manifest | `src/generated/timeline.json`, `timeline-showcase.json` |
 | Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png`, `out/stills/showcase/*.png` |
-| Render | `npm run render` | everything above | `out/webmcplet-launch.mp4` |
+| Render | `npm run render` (`render:launch` / `render:showcase` for one) | everything above | `out/webmcplet-launch.mp4`, `out/webmcplet-showcase.mp4` |
 
 - **Script** (`script.yaml`): one entry per scene: the component that draws it, the
   voice-over line, an optional handwritten note, and for scenes not animated yet a
