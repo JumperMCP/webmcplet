@@ -747,36 +747,55 @@
   // A search the model phrased too long finds nothing: every item must contain
   // every word. In testing the model answered "no match" instead of searching
   // again, so the assistant retries with fewer words itself: the most words that
-  // still find something. Items from every such query are merged, narrowest query
-  // first. Common words such as "for" or "my" are left out of the retries.
+  // still find something, merged narrowest first. Measured on the Composio
+  // showcase (86 skills), so the retries leave out:
+  // - common words such as "for" or "my";
+  // - words that alone match more than a page of items, such as "skill" there;
+  // - items where a word matches only inside another word ("book" in "NotebookLM").
   var FILLER = new Set(("a an and any are as at be best by can do find for from get good help how i in is it me my need of on or " +
     "our please some that the this to tool tools use want what which with you your").split(" "));
+  function startsWord(text, token) {
+    var literal = fold(token).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^|[^\\p{L}\\p{N}])" + literal, "u").test(fold(text));
+  }
   async function broaden(tool, args, signal, turnMs) {
-    var tokens = args.query.split(/\s+/).filter(function (t) { return t && !FILLER.has(fold(t)); });
-    if (!tokens.length || tokens.length > 6) return null;
-    for (var size = Math.min(tokens.length, args.query.split(/\s+/).filter(Boolean).length - 1); size >= 1; size--) {
+    async function search(query) {
+      var result;
+      try { result = await timedCall(tool, Object.assign({}, args, { query: query, offset: 0 }), signal, turnMs); }
+      catch (_) { return null; }
+      if (typeof result === "string") { try { result = JSON.parse(result); } catch (_) { result = null; } }
+      return isObject(result) && result.ok === true && Array.isArray(result.items) ? result : null;
+    }
+    var all = args.query.split(/\s+/).filter(Boolean);
+    var tokens = all.filter(function (t) { return !FILLER.has(fold(t)); });
+    if (tokens.length > 6) return null;
+    var specific = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var alone = await search(tokens[i]);
+      if (alone && alone.total <= PAGE) specific.push(tokens[i]);
+    }
+    for (var size = Math.min(specific.length, all.length - 1); size >= 1; size--) {
       var found = [];
-      for (var mask = 1; mask < (1 << tokens.length); mask++) {
-        var kept = tokens.filter(function (_, i) { return mask & (1 << i); });
+      for (var mask = 1; mask < (1 << specific.length); mask++) {
+        var kept = specific.filter(function (_, i) { return mask & (1 << i); });
         if (kept.length !== size) continue;
-        var query = kept.join(" "), result;
-        try { result = await timedCall(tool, Object.assign({}, args, { query: query, offset: 0 }), signal, turnMs); }
-        catch (_) { return null; }
-        if (typeof result === "string") { try { result = JSON.parse(result); } catch (_) { result = null; } }
-        if (isObject(result) && result.ok === true && result.total > 0 && Array.isArray(result.items)) found.push({ query: query, result: result });
+        var result = await search(kept.join(" "));
+        if (!result || !result.total || result.total > PAGE) continue;
+        var items = result.items.filter(function (item) {
+          var text = [item.name, item.description].concat(item.aliases || []).join(" ");
+          return kept.every(function (token) { return startsWord(text, token); });
+        });
+        if (items.length) found.push({ query: kept.join(" "), items: items, result: result });
       }
       if (!found.length) continue;
-      // A query matching more than a page of items, such as "skill" on a list of
-      // skills, says little about the request; it is left out.
-      found = found.filter(function (f) { return f.result.total <= PAGE; });
-      if (!found.length) continue;
-      found.sort(function (a, b) { return a.result.total - b.result.total; });
-      var seen = new Set(), items = [];
-      found.forEach(function (f) { f.result.items.forEach(function (item) { if (!seen.has(item.id) && items.length < PAGE) { seen.add(item.id); items.push(item); } }); });
-      var merged = Object.assign({}, found[0].result, { query: found.map(function (f) { return f.query; }).join(" or "), offset: 0, total: items.length, items: items });
-      delete merged.next_offset;
-      if (byteLength(JSON.stringify(merged)) > RESULT_BYTES) return null;
-      return { query: merged.query, result: merged };
+      found.sort(function (a, b) { return a.items.length - b.items.length; });
+      var seen = new Set(), merged = [];
+      found.forEach(function (f) { f.items.forEach(function (item) { if (!seen.has(item.id) && merged.length < PAGE) { seen.add(item.id); merged.push(item); } }); });
+      var query = found.map(function (f) { return f.query; }).join(" or ");
+      var out = Object.assign({}, found[0].result, { query: query, offset: 0, total: merged.length, items: merged });
+      delete out.next_offset;
+      if (byteLength(JSON.stringify(out)) > RESULT_BYTES) return null;
+      return { query: query, result: out };
     }
     return null;
   }
@@ -856,10 +875,11 @@
         broadened = await broaden(tool, args, options.signal, turnMs);
         if (broadened) {
           result = broadened.result;
-          // Measured: a message that opened with "No item contains every word" read
-          // as a verdict, and the model answered "no match" over the right items.
-          result.message = "Found " + result.total + " items for the shorter search " + broadened.query +
-            ". Present the ones that fit the request.";
+          // Measured: opening with "No item contains every word" read as a verdict
+          // (the model rejected the right items); "Present the ones that fit" made it
+          // accept unrelated ones. This wording asks it to judge each description.
+          result.message = "Found " + result.total + " items containing only " + broadened.query +
+            ". They may not fit: present only items whose description fits the request; if none does, say this list has no match.";
           result.items.forEach(function (row) { collectRows(row, rows); });
         }
       }

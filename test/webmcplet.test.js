@@ -195,7 +195,7 @@ test("the assistant searches again with fewer words when a long query finds noth
     { action: "answer", text: "r1 fits.", ids: ["r1"] }]);
   const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "Find a skill that trims video.", names: fixture().items.map(i => i.name) });
   assert.equal(outcome.trace[0].broadened, "video trims");
-  assert.match(model.prompts[1].input, /Found 1 items for the shorter search video trims/);
+  assert.match(model.prompts[1].input, /Found 1 items containing only video trims\. They may not fit/);
   assert.match(model.prompts[1].input, /"total":1/);
   assert.deepEqual(outcome.rows.map(r => r.name), ["Video Editor"]);
 });
