@@ -5,9 +5,10 @@ Each release names the SHA-256 of `webmcplet.js`. Compare it with
 
 ## 0.4.2
 
-`webmcplet.js` SHA-256 `0a5ba74fe2c5068655a638252cc4f968d092721010a965b48ac5746b1869352a`
+`webmcplet.js` SHA-256 `b59a2d15c75e350ad237e2a65d3209bd34e10dfb61f0f1990c3e8155cab9cee9`
 
-- When the assistant's search of several words finds nothing, the assistant searches again with fewer words: the most words that still find items, merged narrowest first. Retries leave out common words such as "for", words that alone match more than a page of items, and items where a word matches only inside another word. The model reads "Found N items containing only … They may not fit" and judges each description. Measured on the Composio showcase, the model had answered "no match" after one search.
+- When the assistant's search of several words finds nothing, the assistant searches again with fewer words and gives the model the narrowest search that finds items. Retries leave out common words such as "for", words that alone (or in singular or plural) match more than a page of items, and items where a word matches only inside another word. The model reads "Found N items containing only … They may not fit" and judges each description.
+- When nothing matches even with fewer words, the model is asked once to search again with a synonym or a broader term before answering.
 - The assistant asks the model for keywords instead of running an empty search, which had listed the first page of the list as matches.
 - With the assistant on, the panel's footer notes that AI responses depend on what the list's data includes and how well it describes each item.
 

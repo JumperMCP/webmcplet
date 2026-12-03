@@ -213,6 +213,7 @@ test("a query whose words each find nothing is not broadened", async () => {
   const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "Book flights.", names: fixture().items.map(i => i.name) });
   assert.equal(outcome.trace[0].broadened, undefined);
   assert.match(model.prompts[1].input, /"total":0/);
+  assert.match(model.prompts[1].input, /a synonym or a broader term/);
 });
 
 test("the assistant withholds text naming an item the tools did not return", async () => {

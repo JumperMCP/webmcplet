@@ -747,7 +747,7 @@
   // A search the model phrased too long finds nothing: every item must contain
   // every word. In testing the model answered "no match" instead of searching
   // again, so the assistant retries with fewer words itself: the most words that
-  // still find something, merged narrowest first. Measured on the Composio
+  // still find something, the narrowest such query. Measured on the Composio
   // showcase (86 skills), so the retries leave out:
   // - common words such as "for" or "my";
   // - words that alone match more than a page of items, such as "skill" there;
@@ -769,10 +769,16 @@
     var all = args.query.split(/\s+/).filter(Boolean);
     var tokens = all.filter(function (t) { return !FILLER.has(fold(t)); });
     if (tokens.length > 6) return null;
+    // A word is broad when it, or its singular or plural, matches more than a page
+    // ("skills" is as broad as "skill" on a list of skills).
     var specific = [];
     for (var i = 0; i < tokens.length; i++) {
-      var alone = await search(tokens[i]);
-      if (alone && alone.total <= PAGE) specific.push(tokens[i]);
+      var forms = [tokens[i], /s$/i.test(tokens[i]) ? tokens[i].slice(0, -1) : tokens[i] + "s"], broad = false;
+      for (var f = 0; f < forms.length && !broad; f++) {
+        var alone = forms[f].length > 1 ? await search(forms[f]) : null;
+        if (alone && alone.total > PAGE) broad = true;
+      }
+      if (!broad) specific.push(tokens[i]);
     }
     for (var size = Math.min(specific.length, all.length - 1); size >= 1; size--) {
       var found = [];
@@ -788,11 +794,11 @@
         if (items.length) found.push({ query: kept.join(" "), items: items, result: result });
       }
       if (!found.length) continue;
+      // One query, not a merge: a mixed result ("pdf or form") made the model reject
+      // even the right first item. The narrowest query is taken.
       found.sort(function (a, b) { return a.items.length - b.items.length; });
-      var seen = new Set(), merged = [];
-      found.forEach(function (f) { f.items.forEach(function (item) { if (!seen.has(item.id) && merged.length < PAGE) { seen.add(item.id); merged.push(item); } }); });
-      var query = found.map(function (f) { return f.query; }).join(" or ");
-      var out = Object.assign({}, found[0].result, { query: query, offset: 0, total: merged.length, items: merged });
+      var best = found[0], query = best.query;
+      var out = Object.assign({}, best.result, { query: query, offset: 0, total: best.items.length, items: best.items });
       delete out.next_offset;
       if (byteLength(JSON.stringify(out)) > RESULT_BYTES) return null;
       return { query: query, result: out };
@@ -809,7 +815,7 @@
     var session = options.session, available = options.tools, refs = conversation.refs || Refs(), rows = conversation.rows || new Map(), views = new Map();
     var count = requestedCount(options.request);
     var constraint = actionSchema(available, count), maxTurns = options.maxTurns || MAX_TURNS, turnMs = options.turnMs || TURN_MS;
-    var trace = [], input = recap(conversation.turns, refs) + options.request, retried = false;
+    var trace = [], input = recap(conversation.turns, refs) + options.request, retried = false, nudged = false;
     function report(entry) { trace.push(entry); if (options.onStep) options.onStep(entry); }
     for (var turn = 0; turn < maxTurns; turn++) {
       if (options.signal && options.signal.aborted) return { status: "cancelled", rows: [], trace: trace };
@@ -873,6 +879,12 @@
       var broadened = null;
       if (result && result.ok === true && result.total === 0 && /_find$/.test(tool.name) && typeof args.query === "string") {
         broadened = await broaden(tool, args, options.signal, turnMs);
+        if (!broadened && !nudged) {
+          nudged = true;
+          // Measured: the model answered "no match" after one search, even where a
+          // word for the same thing finds the item ("spreadsheet" for "Excel").
+          result.message = "Nothing matches these words. Before answering, search once more with a different word for the same thing: a synonym or a broader term.";
+        }
         if (broadened) {
           result = broadened.result;
           // Measured: opening with "No item contains every word" read as a verdict
