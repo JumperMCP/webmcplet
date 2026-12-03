@@ -6,19 +6,20 @@
 # https://jumpermcp.github.io/webmcplet/composio/. Composio has not adopted it;
 # the video says so on screen.
 #
-# Released silent (Vy, 2026-12-02): each scene shows its own `caption` once,
-# as the scene starts. The `vo` lines still time the scenes and their cues.
+# Voiced again (Vy, 2026-12-03), with the short captions kept: each scene shows
+# its own `caption` once, as the scene starts. The `vo` lines are spoken and time
+# the scenes and their cues.
 #
 # Read-aloud copy for recording: launch-video/narration-showcase-read-aloud.md
 # in the project files (keep it in step with the vo lines here).
 
 extends: script.yaml
 
+# Voice settings come from script.yaml (Kokoro, af_heart); these words are added
+# to its pronunciation list.
 voice:
   pronounce:
-    WebMCPlet: Web M C P-let
-    WebMCP: Web M C P
-    Jumper MCP: Jumper M C P
+    Jumper MCP: Jumper MCP
     README: read me
     Composio: Com-poh-zee-oh
 

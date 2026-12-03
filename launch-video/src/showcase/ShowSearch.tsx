@@ -4,6 +4,7 @@ import { BrowserWindow, BAR } from "../components/BrowserWindow";
 import { Camera } from "../components/Camera";
 import { HandNote } from "../components/HandNote";
 import { CornerButton } from "../components/Panel";
+import { Click } from "../components/Pointer";
 import { Rough, Sketch } from "../components/Rough";
 import sc from "../generated/showcase.json";
 import { colors, fonts } from "../theme";
@@ -14,6 +15,8 @@ import { CompanionPage, Fit, ownPage } from "./Pages";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const q = sc.queries.visitor;
 const section = sc.showcase.sections.find((s) => s.id === q.find.items[0]?.sections[0]);
+// Centre of the toolbar's Search button inside the window (page at scale 1).
+const SEARCH_AT = { x: 316, y: 42 };
 const P = { x: 230, y: 120, w: 1040, h: 620 };
 
 const Box: React.FC<{ children: React.ReactNode; hot?: number; style?: React.CSSProperties }> = ({ children, hot = 0, style }) => (
@@ -39,8 +42,9 @@ export const ShowSearch: React.FC<SceneProps> = ({ scene }) => {
       { f: visitors + 6, x: 960, y: 500, zoom: 1.0 },
     ]}>
       <BrowserWindow {...WIN} url={ownPage} seed={281}>
-        <Fit w={WIN.w}><CompanionPage pressed={press} glow={interpolate(frame, [visitors - 40, visitors - 30], [0, 1], clamp) * (1 - open)} /></Fit>
+        <Fit w={WIN.w}><CompanionPage pressed={press} /></Fit>
         <CornerButton x={WIN.w - 120} y={WIN.h - BAR - 110} />
+        <Click x={SEARCH_AT.x} y={SEARCH_AT.y} from={visitors - 34} at={visitors - 10} size={90} />
         {open > 0.01 && (
           <div style={{ position: "absolute", left: P.x, top: P.y, width: P.w, height: P.h, opacity: Math.min(1, open * 1.5), transform: `translateY(${(1 - open) * 50}px)` }}>
             <div style={{ position: "absolute", inset: 0, background: colors.page, boxShadow: `12px 12px 0 ${colors.ink}`, padding: "26px 36px", fontFamily: fonts.mono, color: colors.ink }}>

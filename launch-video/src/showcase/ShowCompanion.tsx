@@ -3,6 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BrowserWindow } from "../components/BrowserWindow";
 import { Camera } from "../components/Camera";
 import { Tick } from "../components/HandNote";
+import { Circle } from "../components/Pointer";
 import { Rough, Sketch } from "../components/Rough";
 import sc from "../generated/showcase.json";
 import { colors, fonts } from "../theme";
@@ -68,6 +69,7 @@ export const ShowCompanion: React.FC<SceneProps> = ({ scene }) => {
         <Sketch width={SET.w} height={SET.h}><Rough shape={{ kind: "rect", x: 0, y: 0, w: SET.w, h: SET.h }} strokeWidth={3} seed={231} /></Sketch>
         <div style={{ position: "absolute", right: 30, top: 22, fontFamily: fonts.hand, fontSize: 44, color: colors.accent, transform: "rotate(-4deg)", opacity: interpolate(frame, [pages + 26, pages + 36], [0, 1], clamp) }}>once</div>
       </div>
+      <Circle cx={SET.x + 300} cy={SET.y + 156} w={430} h={110} at={pages + 22} seed={361} />
       <Tick at={pages + 24} x={SET.x + SET.w - 170} y={SET.y + SET.h - 70} scale={1.2} seed={233} />
 
       {/* The workflow step. */}

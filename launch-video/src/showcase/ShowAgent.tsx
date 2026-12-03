@@ -3,6 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BrowserWindow } from "../components/BrowserWindow";
 import { Camera } from "../components/Camera";
 import { Bot, Person, Speech, Thought } from "../components/Personas";
+import { Circle } from "../components/Pointer";
 import sc from "../generated/showcase.json";
 import { colors, fonts } from "../theme";
 import { cue } from "../scenes/layout";
@@ -79,6 +80,9 @@ export const ShowAgent: React.FC<SceneProps> = ({ scene }) => {
           </div>
         </div>
       </Thought>
+
+      {/* The tools the page offers, circled as the agent uses them. */}
+      <Circle cx={TH.x + PANE.x + PANE.w - 126} cy={TH.y + PANE.y + 145} w={320} h={190} at={searches - 4} seed={351} />
 
       <Speech x={400} y={690} w={1120} h={200} tx={BOT.x - 110} ty={BOT.y - 60} p={sp(opens + 40)} fontSize={50}>
         For the stack we're working on, <Link>{q.get?.name}</Link> is the best fit. Want me to install it for this current project?

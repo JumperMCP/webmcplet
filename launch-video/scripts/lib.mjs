@@ -24,7 +24,8 @@ export function readScript(file = scriptArg()) {
   const own = YAML.parse(fs.readFileSync(at(file), "utf8"));
   if (!own.extends) return own;
   const { scenes, queries, ...base } = readScript(own.extends);
-  return { ...base, ...own, voice: { ...base.voice, ...own.voice } };
+  const voice = { ...base.voice, ...own.voice, pronounce: { ...base.voice?.pronounce, ...own.voice?.pronounce } };
+  return { ...base, ...own, voice };
 }
 
 export function sha256(data) {
