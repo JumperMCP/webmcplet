@@ -195,9 +195,16 @@ test("the assistant searches again with fewer words when a long query finds noth
     { action: "answer", text: "r1 fits.", ids: ["r1"] }]);
   const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "Find a skill that trims video.", names: fixture().items.map(i => i.name) });
   assert.equal(outcome.trace[0].broadened, "video trims");
-  assert.match(model.prompts[1].input, /No item contains every word of \\"skill video trims\\"/);
+  assert.match(model.prompts[1].input, /Found 1 items for the shorter search video trims/);
   assert.match(model.prompts[1].input, /"total":1/);
   assert.deepEqual(outcome.rows.map(r => r.name), ["Video Editor"]);
+});
+
+test("the assistant asks for keywords instead of an empty search", async () => {
+  const model = session([{ action: "call", tool: "list_find", args: {} }, { action: "answer", text: "No match.", ids: [] }]);
+  const outcome = await W.assistant.ask({ session: model, tools: W.tools(fixture(), {}), request: "x" });
+  assert.equal(model.prompts[1].input, "Search with keywords from the request.");
+  assert.deepEqual(outcome.trace[0], { invalid: "empty_query" });
 });
 
 test("a query whose words each find nothing is not broadened", async () => {

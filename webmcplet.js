@@ -766,13 +766,14 @@
         if (isObject(result) && result.ok === true && result.total > 0 && Array.isArray(result.items)) found.push({ query: query, result: result });
       }
       if (!found.length) continue;
+      // A query matching more than a page of items, such as "skill" on a list of
+      // skills, says little about the request; it is left out.
+      found = found.filter(function (f) { return f.result.total <= PAGE; });
+      if (!found.length) continue;
       found.sort(function (a, b) { return a.result.total - b.result.total; });
-      // A word that matches more than a page of items, such as "skill" on a list of
-      // skills, says little; keep it only when nothing narrower matched.
-      if (found[0].result.total <= PAGE) found = found.filter(function (f) { return f.result.total <= PAGE; });
       var seen = new Set(), items = [];
       found.forEach(function (f) { f.result.items.forEach(function (item) { if (!seen.has(item.id) && items.length < PAGE) { seen.add(item.id); items.push(item); } }); });
-      var merged = Object.assign({}, found[0].result, { query: found.map(function (f) { return f.query; }).join(" | "), offset: 0, total: items.length, items: items });
+      var merged = Object.assign({}, found[0].result, { query: found.map(function (f) { return f.query; }).join(" or "), offset: 0, total: items.length, items: items });
       delete merged.next_offset;
       if (byteLength(JSON.stringify(merged)) > RESULT_BYTES) return null;
       return { query: merged.query, result: merged };
@@ -825,6 +826,11 @@
         input = "Invalid arguments. Use a smaller request."; continue;
       }
       var args = refs.reveal(action.args);
+      // An empty search lists the first page of the list, which the model then
+      // presented as matches; the assistant searches with keywords instead.
+      if (/_find$/.test(tool.name) && !(typeof args.query === "string" && args.query.trim())) {
+        report({ invalid: "empty_query" }); input = "Search with keywords from the request."; continue;
+      }
       var result;
       try {
         result = await timedCall(tool, args, options.signal, turnMs);
@@ -850,8 +856,10 @@
         broadened = await broaden(tool, args, options.signal, turnMs);
         if (broadened) {
           result = broadened.result;
-          result.message = "No item contains every word of \"" + args.query + "\". These items match fewer words (" + broadened.query +
-            "); present only the ones that fit the request.";
+          // Measured: a message that opened with "No item contains every word" read
+          // as a verdict, and the model answered "no match" over the right items.
+          result.message = "Found " + result.total + " items for the shorter search " + broadened.query +
+            ". Present the ones that fit the request.";
           result.items.forEach(function (row) { collectRows(row, rows); });
         }
       }
