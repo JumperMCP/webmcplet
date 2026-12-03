@@ -34,8 +34,8 @@ export const AgentTools: React.FC<SceneProps> = ({ scene }) => {
   const sp = (f: number, damping = 14) => spring({ frame: frame - f, fps, config: { damping } });
   const visits = cue(scene, "It visits", 0.25);
   const finds = cue(scene, "finds the WebMCP", 0.38);
-  const calls = cue(scene, "calls the list", 0.5);
-  const answer = cue(scene, "The answer", 0.68);
+  const calls = cue(scene, "and calls the list", 0.5);
+  const answer = cue(scene, "Your result", 0.68);
   const call = `${q.call.tool}(${JSON.stringify(q.call.args)})`;
   const typed = Math.floor(interpolate(frame, [calls, calls + 24], [0, call.length], clamp));
   const lift = sp(calls + 28, 16);

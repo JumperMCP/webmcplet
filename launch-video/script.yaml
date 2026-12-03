@@ -139,9 +139,9 @@ scenes:
   - id: s08-agent-tools
     component: AgentTools
     caption: "Non-hallucinated answer based on trusted data."
-    captionAt: "The answer"
+    captionAt: "Your result"
     pad: 1.6
-    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, finds the WebMCP tools, and calls the list's own search. Your result is based on trusted, verifiable data.
+    vo: Ask your AI agent, / you don't even have to open the list. // It visits the page, / finds the WebMCP tools, / and calls the list's own search. // Your result is based on trusted, verifiable data.
     picture: You ask; in the agent's thinking bubble its own browser opens the list, finds the tools and calls list_find; the agent answers.
     hold: 2
 
