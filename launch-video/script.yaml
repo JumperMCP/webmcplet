@@ -165,7 +165,7 @@ scenes:
     pad: 2.9
     minSeconds: 24 # the card wall needs time to read
     vo: It works for any list. // Ask a real question, / get the truth. / Not a scraped guess. // It's a win-win for curated data. / The Awesome List keeps being awesome. // WebMCPlet brings the agentic web.
-    caption:
+    caption: ""
     visit: [Awesome Beancount, Awesome Frontend GIS, Open Source macOS Apps]
 
   - id: s11-real-list

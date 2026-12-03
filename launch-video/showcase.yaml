@@ -20,7 +20,7 @@ extends: script.yaml
 voice:
   pronounce:
     Jumper MCP: Jumper MCP
-    README: read me
+    README: readme
     Composio: Com-poh-zee-oh
 
 # Queries the scenes show. `npm run showcase-data` runs each through WebMCPlet's
@@ -32,20 +32,20 @@ queries:
 scenes:
   - id: c01-readme
     component: ShowReadme
-    caption: "Awesome Claude Skills by Composio lives as a README on GitHub."
-    vo: "This is Awesome Claude Skills, by Composio. // Like most Awesome Lists, / it lives as a README on GitHub."
+    caption: '"Awesome Claude Skills" by Composio lives as a README on GitHub.'
+    vo: "This is Awesome Claude Skills, by Composio. // Like most Awesome Lists, / it's README on GitHub."
     pad: 0.8
 
   - id: c02-limits
     component: ShowLimits
     caption: "GitHub won't run scripts in a README: no search, no agent tools."
-    vo: "A README is made for reading. // GitHub won't run a script inside it. / So there's no search, / and no tools for your agent."
+    vo: "A README is static. // Scripts won't run in it - / no search widget, / and no tools for your agent."
     note: "scripts don't run here"
 
   - id: c03-solution
     component: ShowSolution
     caption: ""
-    vo: "The answer is a companion page."
+    vo: "A companion page solves this problem."
     minSeconds: 4.5
 
   - id: c03-companion
@@ -57,7 +57,7 @@ scenes:
   - id: c04-same
     component: ShowSame
     caption: "Original README and companion page hold the same data."
-    vo: "The README links to the companion page. // At first glance, / the page is the same README. / Same banner, / same sections, / same links."
+    vo: "Redirect users from your README to the new page. // At first glance, / the page is the same README. / Same banner, sections, and links."
     note: "nothing to maintain twice"
     pad: 1.6
 
@@ -69,13 +69,13 @@ scenes:
   - id: c06-agent
     component: ShowAgent
     caption: "Agents find WebMCP tools on the page and open the right skill."
-    vo: "And their agents find WebMCP tools. // Ask for a skill to test a web app. / The agent searches the list, / and opens that skill's own instructions."
+    vo: "And their agents find WebMCP tools. // On Composio's page, ask for a skill for web app testing. / The agent searches the list, / finds the best match, / and continues the chat based and that skill's own instructions."
     pad: 2.2
 
   - id: c07-uplift
     component: ShowUplift
-    caption: "That's the uplift Jumper MCP builds for curated lists."
-    vo: "Same list, / one-time setup. // Far more useful, / to people and to their agents. // That's the uplift Jumper MCP builds for curated lists."
+    caption: "That's the uplift Jumper MCP brings to curated lists."
+    vo: "This one-time setup jumpstarts your list. // It will be more useful, / to people and to their agents. // That's the uplift Jumper MCP brings to curated lists."
     pad: 2.8
     highlight: "That's the uplift"
 

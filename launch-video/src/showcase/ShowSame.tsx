@@ -17,7 +17,7 @@ const R = { x: 990, y: 150, w: 860, h: 800 };
 // same banner, same sections, same links, marked in both as they are named.
 export const ShowSame: React.FC<SceneProps> = ({ scene }) => {
   const frame = useCurrentFrame();
-  const link = cue(scene, "Then they link", 0.05);
+  const link = cue(scene, "Redirect users", 0.05);
   const glance = cue(scene, "At first glance", 0.35);
   const fade = (f: number) => interpolate(frame, [f, f + 10], [0, 1], clamp);
   const marks = { banner: fade(cue(scene, "Same banner", 0.55)), sections: fade(cue(scene, "same sections", 0.7)), links: fade(cue(scene, "same links", 0.82)) };
