@@ -96,7 +96,7 @@ function timeline(file, out) {
     const frames = body + Math.round((scene.hold ?? 0) * fps);
     const entry = {
       id: scene.id, component: scene.component, from: start, frames, body,
-      voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav,
+      voice: hasWav ? voice.file : null, voiceFrom: Math.round(LEAD_IN * fps), estimated: !hasWav && !!scene.vo,
       vo: written(scene.vo), note: scene.note ?? null, picture: scene.picture ?? null,
       visit: scene.visit ?? [], label: scene.label ?? null, highlight: scene.highlight ?? null, captions: scene.caption !== undefined ? sceneCaption(scene.caption, fps, captionStart(scene, list, fps)) : captionsFor(list, fps), phrases: phrasesFor(list, fps),
     };

@@ -20,6 +20,11 @@ export const scriptArg = () => {
  * (fps, size, voice, watermark) and replaces only what it sets itself, so the
  * showcase video speaks and looks like the launch video.
  */
+// The videos built from this folder. Stages that take `--script <file>` run on
+// that one; otherwise on all of them.
+export const SCRIPTS = ["script.yaml", "showcase.yaml"];
+export const scripts = () => (process.argv.includes("--script") ? [scriptArg()] : SCRIPTS);
+
 export function readScript(file = scriptArg()) {
   const own = YAML.parse(fs.readFileSync(at(file), "utf8"));
   if (!own.extends) return own;

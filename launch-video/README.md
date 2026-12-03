@@ -12,9 +12,10 @@ Needs Node.js 20 or later (`brew install node`).
 ```sh
 cd launch-video
 npm install          # Remotion, rough.js, and Kokoro as a fallback voice
-npm run voice        # speak each line with the local TTS server (see Voice)
+npm run voice        # speak each line of both videos (see Voice); -- --all re-speaks every line
 npm run studio       # preview in the browser, scrub, hot reload
 npm run render       # out/webmcplet-launch.mp4, 1920x1080, 30 fps
+npm run render:all   # both videos: launch, then the showcase
 ```
 
 Screenshots for the finale (`npm run lists -- --shots`) use your installed Google
@@ -41,9 +42,9 @@ stills and render run first, builds the list data when it is missing.
 | Script | edit by hand | | `script.yaml` |
 | Data | `npm run data` | pinned Awesome Open\* README, `../build.cjs`, `../webmcplet.js` | `src/generated/data.json` |
 | Lists | `npm run lists` (`-- --shots` on your Mac) | `lists.yaml`, each list's README at its current commit | `src/generated/lists.json`, `public/lists/*.jpg` |
-| Voice | `npm run voice` | `script.yaml` | `public/voice/*.wav`, `public/voice/manifest.json` |
-| Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, voice manifest | `src/generated/timeline.json` |
-| Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png` |
+| Voice | `npm run voice` (`-- --script <file>` for one video) | `script.yaml`, `showcase.yaml` | `public/voice/*.wav`, `public/voice/manifest.json` |
+| Timeline | `npm run timeline` (runs before studio, stills, render) | `script.yaml`, `showcase.yaml`, voice manifest | `src/generated/timeline.json`, `timeline-showcase.json` |
+| Stills | `npm run stills` | everything above | `out/stills/*.png`, `out/stills/contact.png`, `out/stills/showcase/*.png` |
 | Render | `npm run render` | everything above | `out/webmcplet-launch.mp4` |
 
 - **Script** (`script.yaml`): one entry per scene: the component that draws it, the
@@ -107,12 +108,13 @@ A second, shorter video from the same setup: Composio's Awesome Claude Skills
 before (a README on GitHub) and after (the companion page the WebMCPlet Action
 builds), based on the independent showcase at
 https://jumpermcp.github.io/webmcplet/composio/. Its script is `showcase.yaml`,
-which takes fps, size, voice and watermark from `script.yaml`; its scenes are in
-`src/showcase/`.
+which takes fps, size, voice, handwriting font and watermark from `script.yaml`;
+its scenes are in `src/showcase/`. Both videos share `src/theme.ts` (colors and
+fonts) and the components in `src/components/`, so a change there shows in both.
 
 ```sh
 npm run showcase-data      # the showcase's list.json, run through WebMCPlet's search
-npm run voice:showcase     # voice lines, or record them (recorded: true per scene)
+npm run voice:showcase     # this video's lines only (npm run voice does both)
 npm run render:showcase    # out/webmcplet-showcase.mp4
 ```
 

@@ -1,8 +1,9 @@
 // Stage: voice. Speaks each scene's `vo` line and writes public/voice/<scene>.wav
 // plus public/voice/manifest.json.
 //
-//   npm run voice            # changed phrases only
-//   npm run voice -- --all   # every phrase again
+//   npm run voice                          # both videos, changed phrases only
+//   npm run voice -- --all                 # both videos, every phrase again
+//   npm run voice -- --script showcase.yaml  # one video only
 //
 // Beats: in `vo`, " / " is a short pause and " // " a long one (lengths in
 // script.yaml `voice.beats`); " /1.5/ " is a pause of exactly 1.5 s. Each phrase between beats is spoken on its own and
@@ -28,10 +29,9 @@
 // `recorded: true` on that scene; this script then leaves it alone.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
-import { at, readJson, readScript, sha256, writeJson } from "./lib.mjs";
+import { at, readJson, readScript, scripts, sha256, writeJson } from "./lib.mjs";
 import { phrases, spoken } from "./phrases.mjs";
 
-const script = readScript();
 const all = process.argv.includes("--all");
 const manifestPath = at("public", "voice", "manifest.json");
 const manifest = readJson(manifestPath, {});
@@ -91,13 +91,10 @@ function writeWav(fmt, data) {
 
 const wavSeconds = (file) => { const w = readWav(fs.readFileSync(file)); return w.data.length / w.byteRate; };
 
-const base = script.voice;
-const beats = { short: 0.35, long: 0.8, ...(base.beats || {}) };
-const polish = base.polish === false ? null : { highpass: 80, mud: -2, presence: 3, air: 4, loudness: -16, ...(base.polish || {}) };
 let ffmpegMissing = false;
 
 // Filters a finished line in place. Length is unchanged, so caption timing holds.
-function polishWav(file) {
+function polishWav(file, polish) {
   if (!polish || ffmpegMissing) return;
   const rate = readWav(fs.readFileSync(file)).fmt.readUInt32LE(4);
   const af = [
@@ -118,8 +115,14 @@ function polishWav(file) {
   fs.copyFileSync(tmp, file);
 }
 
+for (const scriptFile of scripts()) {
+const script = readScript(scriptFile);
+const base = script.voice;
+const beats = { short: 0.35, long: 0.8, ...(base.beats || {}) };
+const polish = base.polish === false ? null : { highpass: 80, mud: -2, presence: 3, air: 4, loudness: -16, ...(base.polish || {}) };
 const speak = engines[base.engine];
 if (!speak) throw new Error(`Unknown voice engine "${base.engine}"; use chatterbox or kokoro.`);
+console.log(`${scriptFile}:`);
 
 for (const scene of script.scenes) {
   if (!scene.vo) continue; // a silent scene
@@ -157,8 +160,9 @@ for (const scene of script.scenes) {
     }
   }
   fs.writeFileSync(file, writeWav(fmt, Buffer.concat(pcm)));
-  polishWav(file);
+  polishWav(file, polish);
   manifest[scene.id] = { file: `voice/${scene.id}.wav`, seconds: t, hash: sceneHash, segments };
   console.log(`wrote ${scene.id}.wav (${t.toFixed(1)} s, ${parts.length} phrases)`);
+}
 }
 writeJson(manifestPath, manifest);
