@@ -1,0 +1,106 @@
+# Lists for the finale card wall, from the WebMCPlet outreach sheet (verified 2026-11-30).
+# `npm run lists` resolves each repository's current commit (or a pinned `revision`), imports its README with
+# build.cjs and runs `section`/`query` through WebMCPlet's search; `--shots` also
+# screenshots `site` (run on a machine that can reach the sites).
+lists:
+  - name: Awesome Beancount
+    priority: First
+    repo: siddhantgoel/awesome-beancount
+    site: https://awesome-beancount.com
+    question: 'Which importers are listed for German banks?'
+    section: 'Germany'
+  - name: Awesome Frontend GIS
+    priority: First
+    repo: joewdavies/awesome-frontend-gis
+    site: https://joewdavies.github.io/awesome-frontend-gis/
+    question: 'Which LiDAR libraries work with point clouds?'
+    section: 'LiDAR'
+    query: 'point cloud'
+  - name: Open Source macOS Apps
+    priority: First
+    repo: serhii-londar/open-source-mac-os-apps
+    site: https://serhii-londar.github.io/open-source-mac-os-apps/
+    question: 'Which listed apps can back up a Mac?'
+    section: 'Backup'
+    query: 'backup'
+  - name: Awesome Computational Design
+    priority: First
+    repo: CameronBrooks11/awesome-computational-design
+    site: https://cameronbrooks11.github.io/awesome-computational-design/
+    question: 'Find the mesh tools in the mesh-processing section.'
+    section: 'Meshing & mesh processing'
+    query: 'mesh'
+  - name: Awesome Digital Humanities
+    priority: First
+    repo: dh-tech/awesome-digital-humanities
+    site: https://dh-tech.adho.org/awesome-digital-humanities/
+    question: 'Which corpus linguistics tools can a humanities researcher try?'
+    section: 'Corpus linguistics'
+    query: 'corpus'
+  - name: Awesome IIIF
+    priority: Next
+    repo: IIIF/awesome-iiif
+    site: https://iiif.github.io/awesome-iiif/
+    question: 'Find image viewers in the IIIF Viewers section.'
+    section: 'IIIF Viewers'
+    query: 'viewer'
+  - name: Awesome Acoustic Projects
+    priority: Next
+    repo: Nitnelav/awesome-acoustic
+    site: https://nitnelav.github.io/awesome-acoustic/
+    question: 'Which projects cover room acoustics?'
+    section: 'Room Acoustics'
+    query: 'room'
+  - name: Awesome micro:bit
+    priority: Next
+    repo: carlosperate/awesome-microbit
+    site: https://awesomemicrobit.embeddedlog.com/
+    question: 'Which classroom environments can a teacher use?'
+    section: 'Classroom Environments'
+  - name: Awesome JMeter
+    priority: Next
+    repo: aliesbelik/awesome-jmeter
+    site: https://aliesbelik.github.io/awesome-jmeter/
+    question: 'Show the scripting resources for JMeter.'
+    section: 'Scripting'
+  - name: Awesome UI Component Library
+    priority: Next
+    repo: anubhavsrivastava/awesome-ui-component-library
+    site: https://anubhavsrivastava.github.io/awesome-ui-component-library/
+    question: 'Which libraries are listed under Web Components?'
+    section: 'Web Components'
+  - name: Awesome Ruby
+    priority: Next
+    repo: markets/awesome-ruby
+    site: https://awesome-ruby.com
+    question: 'Which Ruby libraries in Spreadsheets and Documents mention Excel?'
+    section: 'Spreadsheets and Documents'
+    query: 'Excel'
+  - name: Awesome Go
+    priority: Next
+    repo: avelino/awesome-go
+    site: https://awesome-go.com
+    question: 'Which Go packages handle database schema migrations?'
+    section: 'Database Schema Migration'
+    query: 'migration'
+  - name: Awesome Home Assistant
+    priority: Next
+    repo: frenck/awesome-home-assistant
+    site: https://www.awesome-ha.com/
+    question: 'Which dashboard cards mention energy?'
+    section: 'Dashboard Cards'
+    query: 'energy'
+  - name: Awesome Docker
+    priority: Next
+    repo: veggiemonk/awesome-docker
+    site: https://average.joe.dev/awesome-docker/
+    question: 'Find Docker container testing tools.'
+    section: 'Testing'
+    query: 'test'
+  - name: Awesome Nix
+    priority: Next
+    repo: nix-community/awesome-nix
+    site: https://nix-community.github.io/awesome-nix/
+    question: 'Which deployment tools are listed for Nix?'
+    section: 'Deployment Tools'
+    query: 'deploy'

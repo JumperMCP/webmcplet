@@ -1,0 +1,39 @@
+{
+  "name": "webmcplet-launch-video",
+  "private": true,
+  "type": "module",
+  "description": "The WebMCPlet launch video, rendered from code. See README.md.",
+  "scripts": {
+    "data": "node scripts/data.mjs",
+    "lists": "node scripts/lists.mjs",
+    "voice": "node scripts/voice.mjs",
+    "timeline": "node scripts/timeline.mjs",
+    "studio": "node scripts/timeline.mjs && remotion studio src/index.ts",
+    "stills": "node scripts/timeline.mjs && node scripts/stills.mjs",
+    "render": "node scripts/timeline.mjs && remotion render src/index.ts LaunchVideo out/webmcplet-launch.mp4 && remotion render src/index.ts ShowcaseVideo out/webmcplet-showcase.mp4",
+    "render:launch": "node scripts/timeline.mjs && remotion render src/index.ts LaunchVideo out/webmcplet-launch.mp4",
+    "showcase-data": "node scripts/showcase-data.mjs",
+    "voice:showcase": "node scripts/voice.mjs --script showcase.yaml",
+    "render:showcase": "node scripts/timeline.mjs && remotion render src/index.ts ShowcaseVideo out/webmcplet-showcase.mp4",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "remotion": "4.0.539",
+    "roughjs": "4.6.6",
+    "yaml": "2.8.1"
+  },
+  "optionalDependencies": {
+    "kokoro-js": "1.2.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "playwright": "1.64.0",
+    "typescript": "5.9.2"
+  }
+}
