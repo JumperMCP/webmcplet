@@ -89,7 +89,7 @@ export const ReadmePage: React.FC<{ marks?: Marks; linkLine?: number }> = (p) =>
 
 /** The rectangular Search button on the page's toolbar: the same blue as the corner button. */
 export const SearchButton: React.FC<{ pressed?: number; glow?: number }> = ({ pressed = 0, glow = 0 }) => (
-  <div style={{ display: "inline-block", background: "rgb(0, 123, 255)", color: "#fff", fontFamily: fonts.title, fontWeight: 700, fontSize: 28, padding: "8px 24px",
+  <div style={{ display: "inline-block", background: colors.button, color: "#fff", fontFamily: fonts.title, fontWeight: 700, fontSize: 28, padding: "8px 24px",
     transform: `scale(${1 - pressed * 0.08})`, boxShadow: `${4 + glow * 4}px ${4 + glow * 4}px 0 ${glow > 0 ? colors.accent : colors.ink}` }}>Search</div>
 );
 
@@ -100,7 +100,7 @@ export const SearchButton: React.FC<{ pressed?: number; glow?: number }> = ({ pr
 export const CompanionPage: React.FC<{ marks?: Marks; pressed?: number; glow?: number; toolbar?: number }> = ({ marks, pressed, glow, toolbar = 1 }) => (
   <div style={{ background: colors.page }}>
     <div style={{ height: 84 * toolbar, overflow: "hidden", borderBottom: `2px solid ${colors.paperShade}` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 34, padding: "16px 60px", fontFamily: fonts.title, fontSize: 28, fontWeight: 600, color: "rgb(0, 90, 200)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 34, padding: "16px 60px", fontFamily: fonts.title, fontSize: 28, fontWeight: 600, color: colors.link }}>
         <span style={{ textDecoration: "underline", textUnderlineOffset: 6 }}>Contents</span>
         <SearchButton pressed={pressed} glow={glow} />
         <span style={{ flex: 1 }} />

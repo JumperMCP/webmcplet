@@ -51,7 +51,7 @@ export const ShowSearch: React.FC<SceneProps> = ({ scene }) => {
               <div style={{ fontFamily: fonts.title, fontWeight: 700, fontSize: 36 }}>{sc.showcase.title}</div>
               <div style={{ display: "flex", gap: 14, marginTop: 18 }}>
                 <Box style={{ flex: 1 }}>{q.query.slice(0, typed)}<span style={{ opacity: Math.floor(frame / 8) % 2 ? 1 : 0 }}>▌</span></Box>
-                <Box style={{ background: "rgb(0, 123, 255)", color: "#fff", fontFamily: fonts.title, fontWeight: 700 }}>Search</Box>
+                <Box style={{ background: colors.button, color: "#fff", fontFamily: fonts.title, fontWeight: 700 }}>Search</Box>
               </div>
               <div style={{ display: "flex", gap: 14, marginTop: 14, alignItems: "center", fontSize: 22 }}>
                 <span>Section</span>

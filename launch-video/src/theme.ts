@@ -46,6 +46,8 @@ export const colors = {
   code: "#0B2546", // --rs-blueprint (Prussian)
   codeText: "#F0F5F8",
   slop: "#8E9AA5",
+  button: "rgb(0, 123, 255)", // WebMCPlet's own blue: the corner button and the page's Search button
+  link: "rgb(0, 90, 200)", // links on a served page's toolbar
 };
 
 export const fonts = {

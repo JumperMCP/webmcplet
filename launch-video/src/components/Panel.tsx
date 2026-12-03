@@ -40,7 +40,7 @@ export const ResultRow: React.FC<{ name: string; description: string; p: number 
  */
 export const SEARCH_BTN = 76;
 export const CornerButton: React.FC<{ x: number; y: number; scale?: number; pressed?: number; size?: number }> = ({ x, y, scale = 1, pressed = 0, size = SEARCH_BTN }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: size, height: size, transform: `scale(${scale * (1 - pressed * 0.1)})`, background: "rgb(0, 123, 255)", borderRadius: size * 0.13,
+  <div style={{ position: "absolute", left: x, top: y, width: size, height: size, transform: `scale(${scale * (1 - pressed * 0.1)})`, background: colors.button, borderRadius: size * 0.13,
     display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `${size * 0.06}px ${size * 0.06}px 0 ${colors.ink}` }}>
     <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round">
       <circle cx="10" cy="10" r="6.5" />

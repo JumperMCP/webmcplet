@@ -4,6 +4,8 @@
 //   npm run stills                 # each scene at 80% of its length
 //   npm run stills -- --at 0.5     # another moment
 //
+// The showcase video's scenes go to out/stills/showcase/ (no contact sheet).
+//
 // Set REMOTION_BROWSER to a Chrome binary to skip Remotion's own download.
 import fs from "node:fs";
 import { bundle } from "@remotion/bundler";
@@ -24,6 +26,15 @@ for (const [n, scene] of timeline.scenes.entries()) {
   const output = `${dir}/${String(n + 1).padStart(2, "0")}-${scene.id}.png`;
   await renderStill({ serveUrl, composition, output, frame: Math.floor(scene.frames * fraction), browserExecutable });
   files.push(output);
+  console.log("wrote " + output.slice(at().length + 1));
+}
+
+const showcase = readJson(at("src", "generated", "timeline-showcase.json"));
+fs.mkdirSync(`${dir}/showcase`, { recursive: true });
+for (const [n, scene] of showcase.scenes.entries()) {
+  const composition = await selectComposition({ serveUrl, id: scene.id, browserExecutable });
+  const output = `${dir}/showcase/${String(n + 1).padStart(2, "0")}-${scene.id}.png`;
+  await renderStill({ serveUrl, composition, output, frame: Math.floor(scene.frames * fraction), browserExecutable });
   console.log("wrote " + output.slice(at().length + 1));
 }
 

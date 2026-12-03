@@ -14,6 +14,7 @@
     "showcase-data": "node scripts/showcase-data.mjs",
     "voice:showcase": "node scripts/voice.mjs --script showcase.yaml",
     "render:showcase": "node scripts/timeline.mjs && remotion render src/index.ts ShowcaseVideo out/webmcplet-showcase.mp4",
+    "render:all": "npm run render && npm run render:showcase",
     "check": "tsc --noEmit"
   },
   "dependencies": {
