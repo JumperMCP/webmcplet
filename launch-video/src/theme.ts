@@ -1,3 +1,4 @@
+// handwritten
 import { loadFont as loadArchitectsDaughter } from "@remotion/google-fonts/ArchitectsDaughter";
 import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 import { loadFont as loadGochiHand } from "@remotion/google-fonts/GochiHand";
@@ -6,9 +7,13 @@ import { loadFont as loadKalam } from "@remotion/google-fonts/Kalam";
 import { loadFont as loadPatrickHand } from "@remotion/google-fonts/PatrickHand";
 import { loadFont as loadShadowsIntoLight } from "@remotion/google-fonts/ShadowsIntoLight";
 import { loadFont as loadYuyu } from "@remotion/google-fonts/Yuyu";
-import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
-import { loadFont as loadGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadCoveredBy } from "@remotion/google-fonts/CoveredByYourGrace";
+// mono
+import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont as loadMplus } from "@remotion/google-fonts/MPLUS1Code";
+// regular text
+import { loadFont as loadPatuaOne } from "@remotion/google-fonts/PatuaOne";
+import { loadFont as loadGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import timeline from "./generated/timeline.json";
 
 // The handwriting font for notes, bubbles and labels: `handFont` in script.yaml.
@@ -45,6 +50,6 @@ export const colors = {
 
 export const fonts = {
   hand: (HAND_FONTS[handFont] ?? HAND_FONTS.Caveat)(),
-  mono: loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily,
-  title: loadGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] }).fontFamily,
+  mono: loadMplus("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily,
+  title: loadPatuaOne("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
 };
