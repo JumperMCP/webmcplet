@@ -10,6 +10,7 @@ import { loadFont as loadYuyu } from "@remotion/google-fonts/Yuyu";
 import { loadFont as loadCoveredBy } from "@remotion/google-fonts/CoveredByYourGrace";
 // mono
 import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont as loadShareTech } from "@remotion/google-fonts/ShareTechMono";
 import { loadFont as loadMplus } from "@remotion/google-fonts/MPLUS1Code";
 // regular text
 import { loadFont as loadPatuaOne } from "@remotion/google-fonts/PatuaOne";
@@ -52,6 +53,6 @@ export const colors = {
 
 export const fonts = {
   hand: (HAND_FONTS[handFont] ?? HAND_FONTS.Caveat)(),
-  mono: loadMplus("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily,
+  mono: loadShareTech("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
   title: loadPatuaOne("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
 };
