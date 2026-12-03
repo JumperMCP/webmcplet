@@ -33,13 +33,13 @@ scenes:
   - id: c01-readme
     component: ShowReadme
     caption: '"Awesome Claude Skills" by Composio lives as a README on GitHub.'
-    vo: "This is Awesome Claude Skills, by Composio. // Like most Awesome Lists, / it's README on GitHub."
+    vo: "This is the Awesome Claude Skills list, by Composio. // Like most Awesome Lists, / it's a README on GitHub."
     pad: 0.8
 
   - id: c02-limits
     component: ShowLimits
     caption: "GitHub won't run scripts in a README: no search, no agent tools."
-    vo: "A README is static. // Scripts won't run in it - / no search widget, / and no tools for your agent."
+    vo: "A README is static. // Scripts won't run in it - / that means no search widget, / and no tools for your agent."
     note: "scripts don't run here"
 
   - id: c03-solution
@@ -69,13 +69,13 @@ scenes:
   - id: c06-agent
     component: ShowAgent
     caption: "Agents find WebMCP tools on the page and open the right skill."
-    vo: "And their agents find WebMCP tools. // On Composio's page, ask for a skill for web app testing. / The agent searches the list, / finds the best match, / and continues the chat based and that skill's own instructions."
+    vo: "And their agents find WebMCP tools. // On Composio's page, ask for a skill for web app testing. / The agent searches the list, / finds the best match, / and continues the chat based on that skill's own instructions."
     pad: 2.2
 
   - id: c07-uplift
     component: ShowUplift
     caption: "That's the uplift Jumper MCP brings to curated lists."
-    vo: "This one-time setup jumpstarts your list. // It will be more useful, / to people and to their agents. // That's the uplift Jumper MCP brings to curated lists."
+    vo: "This jumpstarts your list. // It will be more useful, / to people and to their agents. // That's the uplift Jumper MCP brings to curated lists."
     pad: 2.8
     highlight: "That's the uplift"
 

@@ -67,7 +67,7 @@ export const SearchPanel: React.FC<SceneProps> = ({ scene }) => {
           </svg>
         )}
       </BrowserWindow>
-      <HandNote text="accurate search results " at={at(F, 0.62)} x={1160} y={30} size={52} rotate={-3} />
+      <HandNote text="accurate search results " at={at(F, 0.62)} x={1160} y={35} size={52} rotate={-3} />
       <div style={{ position: "absolute", left: 1400, top: 72, fontFamily: fonts.hand, fontSize: 34, color: colors.inkSoft, opacity: interpolate(frame, [at(F, 0.68), at(F, 0.74)], [0, 1], clamp) }}>
         &nbsp;browser search found {q.pagePhraseMatches}
       </div>
