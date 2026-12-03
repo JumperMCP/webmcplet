@@ -9,8 +9,8 @@ const { renderReadme, renderPage } = require('./readme.cjs');
 
 const repository = 'https://github.com/ComposioHQ/awesome-claude-skills';
 const revision = 'be2a406907dbc61b73e6827ded415c96139d13a2';
-const version = '0.4.1';
-const digest = 'a3d8706fa5ed3d5e1f42766cbc60b679d07edab773d64d6793d71b9c1d9c777f';
+const version = '0.4.2';
+const digest = 'eb4a508c0011f6552fcba8df3eac12cd80216c7dd691a874404a3bf1aada6c05';
 const actionDigest = '042b910b6ccbe6b46d0022b7f6340f95f192cab058045ca94126d6bb26c5f329';
 const [checkout, release, output, pageUrl, mode] = process.argv.slice(2);
 if (!checkout || !release || !output || !pageUrl || (mode && mode !== '--directory')) {
@@ -38,7 +38,7 @@ try {
   const entry = 'scripts/action-build.cjs';
   const releasedEntry = path.resolve(release, entry);
   const action = fs.existsSync(releasedEntry) ? releasedEntry : path.resolve(__dirname, '../..', entry);
-  if (sha(action) !== actionDigest) throw Error('Supply the v0.4.1 scripts/action-build.cjs alongside the released CLI.');
+  if (sha(action) !== actionDigest) throw Error('Supply the v0.4.2 scripts/action-build.cjs alongside the released CLI.');
   const install = path.join(temp, 'action');
   fs.mkdirSync(path.join(install, 'scripts'), { recursive: true });
   fs.copyFileSync(action, path.join(install, entry));
