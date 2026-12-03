@@ -6,8 +6,8 @@ The two pages show what a maintainer can publish from the [same Composio README]
 
 | Edition | What the build publishes |
 | --- | --- |
-| README with search | The complete README as static HTML, including the banner, contents, entries, setup instructions, code samples and license. The v0.4.2 Action indexes the Skills section, yielding 86 distinct entries in 11 sections. WebMCPlet adds search and three read-only browser tools. |
-| Default Action output | The v0.4.2 composite Action’s unmodified site, using its default import scope. It includes 99 entries in 16 sections, including resources outside Skills. |
+| README with search | The complete README as static HTML, including the banner, contents, entries, setup instructions, code samples and license. The v0.4.3 Action indexes the Skills section, yielding 86 distinct entries in 11 sections. WebMCPlet adds search and three read-only browser tools. |
+| Default Action output | The v0.4.3 composite Action’s unmodified site, using its default import scope. It includes 99 entries in 16 sections, including resources outside Skills. |
 
 Follow **Contents → Development & Code Tools → Webapp Testing** in the README, enter **Webapp Testing** in **Search**, or ask a WebMCP-enabled browser agent to find the instructions. All three routes open the same pinned `webapp-testing/SKILL.md`. The corner button and the rectangular button open the same panel. In the footer, **Let your agent search → Run example** calls the released handlers and shows their responses even in a browser without native WebMCP.
 
@@ -15,7 +15,7 @@ The article retains all 78 automation entries whose relative destinations are mi
 
 ## Build locally
 
-From the WebMCPlet repository root, supply a Composio Git checkout containing the pinned revision and either an extracted v0.4.2 release or the v0.4.2 source checkout.
+From the WebMCPlet repository root, supply a Composio Git checkout containing the pinned revision and either an extracted v0.4.3 release or the v0.4.3 source checkout.
 
 ```sh
 npm ci --prefix showcase/composio --ignore-scripts
@@ -37,4 +37,4 @@ node showcase/composio/check.cjs http://127.0.0.1:8000/composio/ public/composio
 
 The check browses the static README with JavaScript disabled, runs the three native tools, searches the panel, and verifies the default edition. Its optional second argument records the browser run.
 
-Pull requests build a downloadable preview. To publish both routes, select GitHub Actions as the Pages source and run **Composio showcase** on `main`. The workflow verifies the public v0.4.2 archive checksum before building.
+Pull requests build a downloadable preview. To publish both routes, select GitHub Actions as the Pages source and run **Composio showcase** on `main`. The workflow verifies the public v0.4.3 archive checksum before building.
