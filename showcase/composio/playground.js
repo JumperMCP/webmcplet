@@ -4,7 +4,7 @@
   const run = document.querySelector('#run-example');
   const output = document.querySelector('#example-result');
   const message = document.querySelector('#example-status');
-  const input = { query: 'Webapp Testing' };
+  const input = { query: run.dataset.query || 'Webapp Testing' };
   const ready = await window.WebMCPlet?.ready;
   if (!ready?.tools) {
     message.textContent = 'The tools could not load. Reload the page to try again.';
@@ -39,11 +39,11 @@
       const found = await tools.get('list_find').execute(input);
       if (!found.ok) throw new Error(found.message);
       const item = found.items.find(entry => entry.name === input.query);
-      if (!item) throw new Error('This search found no matching skill.');
+      if (!item) throw new Error('This search found no matching entry.');
       const detail = await tools.get('list_get').execute({ id: item.id });
       if (!detail.ok) throw new Error(detail.message);
-      const href = window.WebMCPlet.safeUrl(detail.fields.instructions);
-      if (!href) throw new Error('This entry has no recorded instructions.');
+      const href = window.WebMCPlet.safeUrl(run.dataset.query ? detail.url : detail.fields.instructions);
+      if (!href) throw new Error('This entry has no recorded destination.');
 
       document.querySelector('#result-name').textContent = detail.name;
       document.querySelector('#result-description').textContent = detail.description;
@@ -53,10 +53,10 @@
         '→ ' + JSON.stringify({ total: found.total, id: item.id }, null, 2),
         '',
         'list_get(' + JSON.stringify({ id: item.id }) + ')',
-        '→ ' + JSON.stringify({ name: detail.name, instructions: href, source: detail.list.source_url }, null, 2)
+        '→ ' + JSON.stringify({ name: detail.name, [run.dataset.query ? "url" : "instructions"]: href, source: detail.list.source_url }, null, 2)
       ].join('\n');
       output.hidden = false;
-      message.textContent = 'Found the skill and its instructions.';
+      message.textContent = run.dataset.query ? 'Found the repository.' : 'Found the skill and its instructions.';
     } catch (error) {
       message.textContent = error.message || 'The example could not finish. Try again.';
     } finally {

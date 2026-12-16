@@ -1,7 +1,10 @@
-name: Composio showcase
+name: WebMCPlet showcases
 on:
   pull_request:
-    paths: ['showcase/composio/**', '.github/workflows/composio.yml']
+    paths: ['showcase/**', '.github/workflows/composio.yml']
+  push:
+    branches: [main]
+    paths: ['showcase/cfe/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +21,12 @@ jobs:
           ref: be2a406907dbc61b73e6827ded415c96139d13a2
           path: source
           persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nishaj0/claude-for-everything
+          ref: 62753272836fa3520fe98c835e8cfcbdae7e3ded
+          path: cfe-source
+          persist-credentials: false
       - name: Check out the pinned v0.4.3 Action
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -27,7 +36,7 @@ jobs:
       - name: Install release
         run: |
           mkdir -p install
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
             cd install
             base=https://github.com/JumperMCP/webmcplet/releases/download/v0.4.3
             curl -fsSLO "$base/webmcplet-v0.4.3.tar.gz"
@@ -45,23 +54,25 @@ jobs:
           cp release-source/scripts/action-build.cjs install/scripts/
           npm ci --prefix showcase/composio --ignore-scripts
           node showcase/composio/build.cjs source install public/composio https://jumpermcp.github.io/webmcplet/composio/
+          node showcase/cfe/build.cjs cfe-source install public/cfe
           npm ci
           npx --no-install playwright install --with-deps chromium
           python3 -m http.server --directory public --bind 127.0.0.1 8000 &
           server=$!
           trap 'kill "$server"' EXIT
           node showcase/composio/check.cjs http://127.0.0.1:8000/composio/ public/composio
+          node showcase/cfe/check.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: composio-preview
           path: public/
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: public/
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
