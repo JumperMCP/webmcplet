@@ -4,7 +4,7 @@ on:
     paths: ['showcase/**', '.github/workflows/composio.yml']
   push:
     branches: [main]
-    paths: ['showcase/cfe/**']
+    paths: ['showcase/cfe/**', 'showcase/robotics/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -55,6 +55,8 @@ jobs:
           npm ci --prefix showcase/composio --ignore-scripts
           node showcase/composio/build.cjs source install public/composio https://jumpermcp.github.io/webmcplet/composio/
           node showcase/cfe/build.cjs cfe-source install public/cfe
+          mkdir -p public/robotics
+          cp showcase/robotics/index.html public/robotics/
           npm ci
           npx --no-install playwright install --with-deps chromium
           python3 -m http.server --directory public --bind 127.0.0.1 8000 &
@@ -62,6 +64,7 @@ jobs:
           trap 'kill "$server"' EXIT
           node showcase/composio/check.cjs http://127.0.0.1:8000/composio/ public/composio
           node showcase/cfe/check.cjs
+          node showcase/robotics/check.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: composio-preview
